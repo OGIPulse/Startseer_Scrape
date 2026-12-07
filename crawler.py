@@ -1,5 +1,5 @@
 from __future__ import annotations
-import asyncio, csv, json, os, re, hashlib
+import asyncio, csv, json, os, re, hashlib, gc
 from collections import deque
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urldefrag, unquote
@@ -12,16 +12,16 @@ START_URL = os.getenv("KB_START_URL", "https://kb.solo.cloud/StarSteer")
 ALLOWED_HOSTS = {x.strip().lower() for x in os.getenv("KB_ALLOWED_HOSTS", "kb.solo.cloud").split(",") if x.strip()}
 MAX_PAGES_RAW = os.getenv("MAX_PAGES", "5000").strip().replace("\\\\", "").replace("\\", "").strip()
 try:
-    MAX_PAGES = int(MAX_PAGES_RAW or "500")
+    MAX_PAGES = int(MAX_PAGES_RAW or "100")
     if MAX_PAGES < 1:
         raise ValueError
 except ValueError:
     print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 500.", flush=True)
-    MAX_PAGES = 500
-# Keep initial GitHub-hosted runs bounded until memory behavior is verified.
-if MAX_PAGES > 500:
-    print(f"WARNING: MAX_PAGES={MAX_PAGES} exceeds the safe initial cap; limiting this run to 500 pages.", flush=True)
-    MAX_PAGES = 500
+    MAX_PAGES = 100
+# Run in small resumable batches to protect the hosted runner.
+if MAX_PAGES > 100:
+    print(f"WARNING: MAX_PAGES={MAX_PAGES} exceeds the safe batch cap; limiting this run to 100 pages.", flush=True)
+    MAX_PAGES = 100
 DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "documentation"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
@@ -419,7 +419,19 @@ async def main():
         f"{base.scheme}://{base.netloc}{path}" for path in sorted(STARSTEER_ROOT_PATHS)
         if path.lower() != (urlparse(START_URL).path or "").lower()
     ]
-    queue=deque(seed_urls); seen=set(); failures=[]; pages=0; assets=0
+    state_file = OUTPUT / "crawl_state.json"
+    if state_file.exists():
+        try:
+            saved_state = json.loads(state_file.read_text(encoding="utf-8"))
+            queue = deque(saved_state.get("queue", []))
+            seen = set(saved_state.get("seen", []))
+            print(f"[RESUME] Restoring crawl checkpoint: {len(seen)} visited URLs, {len(queue)} queued URLs.", flush=True)
+        except Exception as exc:
+            print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the seven seed sections.", flush=True)
+            queue = deque(seed_urls); seen = set()
+    else:
+        queue = deque(seed_urls); seen = set()
+    failures=[]; pages=0; assets=0
     (OUTPUT/"pages").mkdir(exist_ok=True); (OUTPUT/"assets").mkdir(exist_ok=True)
     async with async_playwright() as p:
         browser=await p.chromium.launch(headless=True)
@@ -538,17 +550,22 @@ async def main():
                 pages+=1
                 print(f"[{pages}] {final_url}",flush=True)
                 await asyncio.sleep(DELAY)
-                # Recycle the page periodically. This preserves authenticated
-                # cookies in the browser context while releasing accumulated DOM
-                # and renderer memory that previously caused Playwright's Node
-                # driver to crash during long crawls.
-                if pages % 15 == 0:
+                # Save progress and recycle the renderer every five pages.
+                if pages % 5 == 0:
+                    state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue)}, indent=2), encoding="utf-8")
                     await page.close()
                     page = await context.new_page()
+                    gc.collect()
             except Exception as e:
                 failures.append({"url":url,"error":str(e)})
                 print(f"[ERROR] {url}: {e}",flush=True)
         await browser.close()
+    if queue:
+        state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue)}, indent=2), encoding="utf-8")
+        print(f"[CHECKPOINT] Saved {len(queue)} remaining URLs for the next run.", flush=True)
+    else:
+        state_file.unlink(missing_ok=True)
+        print("[COMPLETE] All discovered documentation URLs have been processed.", flush=True)
     report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
