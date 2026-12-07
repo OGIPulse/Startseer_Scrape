@@ -199,24 +199,30 @@ async def detect_verification_challenge(page):
 
 
 async def wait_for_auth_stage(page, stage, timeout_ms=90000):
-    """Poll for the next legitimate SSO state instead of relying on fixed sleeps."""
+    """Poll for the expected next SSO state instead of relying on fixed sleeps."""
     deadline = asyncio.get_running_loop().time() + timeout_ms / 1000
     while asyncio.get_running_loop().time() < deadline:
         challenge = await detect_verification_challenge(page)
         if challenge:
             return "verification", challenge
-        password_frame, password_field = await visible_password_input(page)
-        if password_field is not None:
-            return "password", (password_frame, password_field)
-        login_frame, login_field = await visible_login_input(page)
-        if login_field is not None:
-            return "login", (login_frame, login_field)
+
         host = (urlparse(page.url).hostname or "").lower()
         path = urlparse(page.url).path.lower()
         if host in ALLOWED_HOSTS and not any(
             marker in path for marker in ("login", "signin", "password", "sso")
         ):
             return "authenticated", None
+
+        if stage != "after_password":
+            password_frame, password_field = await visible_password_input(page)
+            if password_field is not None:
+                return "password", (password_frame, password_field)
+
+        if stage == "initial":
+            login_frame, login_field = await visible_login_input(page)
+            if login_field is not None:
+                return "login", (login_frame, login_field)
+
         await page.wait_for_timeout(750)
     return "timeout", None
 
