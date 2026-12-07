@@ -18,6 +18,10 @@ try:
 except ValueError:
     print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 500.", flush=True)
     MAX_PAGES = 500
+# Keep initial GitHub-hosted runs bounded until memory behavior is verified.
+if MAX_PAGES > 500:
+    print(f"WARNING: MAX_PAGES={MAX_PAGES} exceeds the safe initial cap; limiting this run to 500 pages.", flush=True)
+    MAX_PAGES = 500
 DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "output"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
