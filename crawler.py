@@ -324,6 +324,25 @@ async def wait_for_auth_stage(page, stage, timeout_ms=90000):
     return "timeout", None
 
 
+async def confirm_kb_access(page):
+    """Re-open the configured KB entry point and verify the final response."""
+    response = await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
+    try:
+        await page.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:
+        pass
+    final_host = (urlparse(page.url).hostname or "").lower()
+    if (response is not None and response.status >= 400) or final_host not in ALLOWED_HOSTS or any(
+        marker in page.url.lower() for marker in ("login", "signin", "sso", "/password")
+    ):
+        await save_auth_diagnostics(page, "KB access check failed after SSO reported success")
+        status = response.status if response is not None else "unknown"
+        raise RuntimeError(
+            f"Final KB access check failed (HTTP {status}, URL: {page.url!r}). "
+            "See documentation/diagnostics/auth_debug.json and auth_page.png."
+        )
+
+
 async def authenticate(page):
     """Follow Solo's redirect/SPA flow and stop safely for human verification."""
     AUTH_EVENTS.clear()
@@ -359,7 +378,8 @@ async def authenticate(page):
 
     state, payload = await wait_for_auth_stage(page, "initial", timeout_ms=120000)
     if state == "authenticated":
-        print("[AUTH] Existing session is authenticated; KB access detected.", flush=True)
+        await confirm_kb_access(page)
+        print("[AUTH] Existing session is authenticated; KB access confirmed.", flush=True)
         return
     if state == "verification":
         await save_auth_diagnostics(page, "Human verification challenge detected before credential entry")
@@ -395,7 +415,8 @@ async def authenticate(page):
                 f"(current URL: {page.url!r}). See the diagnostic artifact."
             )
         if state == "authenticated":
-            print("[AUTH] KB access granted after Login step.", flush=True)
+            await confirm_kb_access(page)
+            print("[AUTH] KB access granted after Login step and verified.", flush=True)
             return
 
     if state != "password":
@@ -425,21 +446,7 @@ async def authenticate(page):
             "Check credentials, account status, and the diagnostic artifact."
         )
 
-    # Confirm that the KB itself is reachable, not merely that the URL changed.
-    await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    try:
-        await page.wait_for_load_state("networkidle", timeout=15000)
-    except Exception:
-        pass
-    final_host = (urlparse(page.url).hostname or "").lower()
-    if final_host not in ALLOWED_HOSTS or any(
-        marker in page.url.lower() for marker in ("login", "signin", "sso", "/password")
-    ):
-        await save_auth_diagnostics(page, "KB access check failed after SSO reported success")
-        raise RuntimeError(
-            f"Final KB access check failed (URL: {page.url!r}). "
-            "See documentation/diagnostics/auth_debug.json and auth_page.png."
-        )
+    await confirm_kb_access(page)
     print(f"[AUTH] Authenticated KB access confirmed: {page.url}", flush=True)
 
 async def main():
