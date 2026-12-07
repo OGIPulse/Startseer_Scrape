@@ -60,5 +60,6 @@ jobs:
           path: |
             output/crawl_report.md
             output/failed_pages.csv
+            output/diagnostics/**
           if-no-files-found: ignore
           retention-days: 14
