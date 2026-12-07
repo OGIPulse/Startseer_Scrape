@@ -7,7 +7,7 @@ on:
     - cron: "17 2 * * 1"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: starsteer-kb-crawl
@@ -41,26 +41,12 @@ jobs:
           OUTPUT_DIR: output
           NODE_OPTIONS: --max-old-space-size=1024
         run: python crawler.py
-      - name: Commit crawl output
-        if: success()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/
-          if ! git diff --cached --quiet; then
-            git commit -m "Update StarSteer KB crawl"
-            git push
-          else
-            echo "No output changes to commit."
-          fi
-      - name: Upload crawl diagnostics
+      - name: Upload complete crawl (pages, images, videos, documents, reports)\n
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: starsteer-kb-crawl-diagnostics
-          path: |
-            output/crawl_report.md
-            output/failed_pages.csv
-            output/diagnostics/**
-          if-no-files-found: ignore
-          retention-days: 14
+          name: starsteer-kb-complete-crawl
+          path: output/**
+          if-no-files-found: warn
+          compression-level: 6
+          retention-days: 30
