@@ -37,117 +37,186 @@ def allowed(url: str) -> bool:
     p = urlparse(url)
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
 
+async def auth_frames(page):
+    """Return the top-level page and all current child frames."""
+    return list(page.frames)
+
+
+async def visible_login_input(page):
+    """Find a visible non-password input in the main document or any iframe."""
+    for frame in await auth_frames(page):
+        try:
+            inputs = frame.locator("input")
+            count = await inputs.count()
+            for i in range(min(count, 30)):
+                field = inputs.nth(i)
+                try:
+                    if not await field.is_visible():
+                        continue
+                    typ = (await field.get_attribute("type") or "text").lower()
+                    if typ in {"hidden", "password", "submit", "button", "checkbox", "radio", "file"}:
+                        continue
+                    return frame, field
+                except Exception:
+                    continue
+        except Exception:
+            continue
+    return None, None
+
+
+async def visible_password_input(page):
+    for frame in await auth_frames(page):
+        try:
+            field = frame.locator('input[type="password"]').first
+            if await field.is_visible():
+                return frame, field
+        except Exception:
+            continue
+    return None, None
+
+
+async def click_named_button(frame, names):
+    for name in names:
+        try:
+            button = frame.get_by_role("button", name=re.compile(name, re.I)).first
+            if await button.is_visible(timeout=500):
+                await button.click()
+                return True
+        except Exception:
+            pass
+    for selector in ['input[type="submit"]', 'button[type="submit"]']:
+        try:
+            button = frame.locator(selector).first
+            if await button.is_visible(timeout=500):
+                await button.click()
+                return True
+        except Exception:
+            pass
+    return False
+
+
+async def save_auth_diagnostics(page, reason):
+    """Save a privacy-conscious page snapshot without input values or full HTML."""
+    diag = OUTPUT / "diagnostics"
+    diag.mkdir(parents=True, exist_ok=True)
+    details = {"reason": reason, "page_url": page.url, "frames": []}
+    for index, frame in enumerate(await auth_frames(page)):
+        item = {"index": index, "url": frame.url, "inputs": [], "buttons": []}
+        try:
+            item["title"] = await frame.title()
+        except Exception:
+            item["title"] = ""
+        try:
+            inputs = frame.locator("input")
+            for i in range(min(await inputs.count(), 40)):
+                el = inputs.nth(i)
+                try:
+                    item["inputs"].append({
+                        "type": await el.get_attribute("type"),
+                        "name": await el.get_attribute("name"),
+                        "id": await el.get_attribute("id"),
+                        "placeholder": await el.get_attribute("placeholder"),
+                        "aria_label": await el.get_attribute("aria-label"),
+                        "visible": await el.is_visible(),
+                    })
+                except Exception:
+                    pass
+        except Exception:
+            pass
+        try:
+            buttons = frame.locator("button")
+            for i in range(min(await buttons.count(), 30)):
+                el = buttons.nth(i)
+                try:
+                    item["buttons"].append({
+                        "text": (await el.inner_text())[:120],
+                        "type": await el.get_attribute("type"),
+                        "visible": await el.is_visible(),
+                    })
+                except Exception:
+                    pass
+        except Exception:
+            pass
+        try:
+            item["body_text"] = (await frame.locator("body").inner_text())[:3000]
+        except Exception:
+            item["body_text"] = ""
+        details["frames"].append(item)
+    (diag / "auth_debug.json").write_text(json.dumps(details, indent=2), encoding="utf-8")
+    try:
+        await page.screenshot(
+            path=str(diag / "auth_page.png"),
+            full_page=True,
+            timeout=15000,
+            style="input, textarea { color: transparent !important; text-shadow: none !important; }",
+        )
+    except Exception:
+            pass
+
+
 async def authenticate(page):
-    """Authenticate through the Solo SSO's two-step Login -> Password flow."""
+    """Authenticate through Solo SSO's two-step Login -> Password flow."""
     await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    await page.wait_for_timeout(1200)
+    await page.wait_for_timeout(3000)
 
     if not USERNAME or not PASSWORD:
         raise RuntimeError("Missing ROGII_USERNAME or ROGII_PASSWORD repository secrets.")
 
-    # The KB may already be accessible if this browser context has a valid session.
     if urlparse(page.url).hostname in ALLOWED_HOSTS and not any(
         k in page.url.lower() for k in ("login", "signin", "sso")
     ):
         return
 
-    # Step 1: Solo SSO asks for the Login/email only, then presents a Next button.
-    user = None
-    user_selectors = [
-        'input[type="email"]',
-        'input[autocomplete="username"]',
-        'input[name*="login" i]',
-        'input[id*="login" i]',
-        'input[name*="email" i]',
-        'input[id*="email" i]',
-        'input[type="text"]',
-    ]
-    for selector in user_selectors:
-        try:
-            candidate = page.locator(selector).first
-            if await candidate.is_visible(timeout=1000):
-                user = candidate
-                break
-        except Exception:
-            pass
-
+    # Solo's login widget may be hosted in a child iframe, so inspect all frames.
+    login_frame, user = await visible_login_input(page)
     if user is None:
+        await save_auth_diagnostics(page, "No visible non-password login input found")
         raise RuntimeError(
-            f"Could not find the Solo SSO Login field on {page.url}. "
-            "The login page may have changed or may require interactive verification."
+            f"Could not find a visible Login input in the Solo SSO page or its frames "
+            f"(URL: {page.url!r}). Authentication diagnostics were saved to "
+            "output/diagnostics/auth_debug.json and auth_page.png."
         )
 
     await user.fill(USERNAME)
-
-    next_clicked = False
-    for selector in [
-        'button:has-text("Next")',
-        'input[type="submit"][value*="Next" i]',
-        'button[type="submit"]',
-        'button:has-text("Continue")',
-    ]:
-        try:
-            candidate = page.locator(selector).first
-            if await candidate.is_visible(timeout=1000):
-                await candidate.click()
-                next_clicked = True
-                break
-        except Exception:
-            pass
-    if not next_clicked:
+    clicked = await click_named_button(login_frame, ["Next", "Continue"])
+    if not clicked:
         await user.press("Enter")
 
-    # Step 2: wait for the separate /password page and its password input.
-    password_field = page.locator('input[type="password"]').first
-    try:
-        await password_field.wait_for(state="visible", timeout=25000)
-    except Exception:
-        current = page.url
-        title = await page.title()
+    # The password page can replace the top-level document or load in a frame.
+    password_frame = None
+    password_field = None
+    for _ in range(50):
+        password_frame, password_field = await visible_password_input(page)
+        if password_field is not None:
+            break
+        await page.wait_for_timeout(500)
+
+    if password_field is None:
+        await save_auth_diagnostics(page, "Password input did not appear after Login submission")
         raise RuntimeError(
-            f"Solo SSO did not show the password form after submitting Login "
-            f"(current URL: {current!r}, page title: {title!r}). "
-            "Check whether the account requires an extra verification step or whether "
-            "the SSO page has changed."
+            f"Solo SSO did not display a visible password input after submitting Login "
+            f"(URL: {page.url!r}). See output/diagnostics/auth_debug.json and auth_page.png."
         )
 
     await password_field.fill(PASSWORD)
-
-    password_submitted = False
-    for selector in [
-        'button[type="submit"]',
-        'input[type="submit"]',
-        'button:has-text("Sign in")',
-        'button:has-text("Log in")',
-        'button:has-text("Login")',
-        'button:has-text("Continue")',
-        'button:has-text("Next")',
-    ]:
-        try:
-            candidate = page.locator(selector).first
-            if await candidate.is_visible(timeout=1000):
-                await candidate.click()
-                password_submitted = True
-                break
-        except Exception:
-            pass
-    if not password_submitted:
+    clicked = await click_named_button(
+        password_frame, ["Sign in", "Log in", "Login", "Continue", "Next"]
+    )
+    if not clicked:
         await password_field.press("Enter")
 
-    await page.wait_for_timeout(3500)
-
-    # Verify the session by requesting the original KB URL. A remaining SSO
-    # redirect means authentication is incomplete (e.g. MFA or account prompt).
+    await page.wait_for_timeout(4000)
     await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    await page.wait_for_timeout(1500)
+    await page.wait_for_timeout(2000)
     final_host = (urlparse(page.url).hostname or "").lower()
     if final_host not in ALLOWED_HOSTS or any(
         k in page.url.lower() for k in ("login", "signin", "sso", "/password")
     ):
+        await save_auth_diagnostics(page, "Authentication did not reach the Knowledge Base")
         raise RuntimeError(
             f"Solo SSO did not grant access to the StarSteer Knowledge Base "
-            f"(final URL: {page.url!r}). The account may require MFA, CAPTCHA, "
-            "or another interactive approval step; the crawler will not bypass it."
+            f"(final URL: {page.url!r}). Check MFA, CAPTCHA, account approval, or credentials. "
+            "See output/diagnostics/auth_debug.json and auth_page.png."
         )
 
 async def main():
