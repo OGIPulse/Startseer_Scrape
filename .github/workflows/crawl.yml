@@ -58,7 +58,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: starsteer-kb-complete-crawl
-          path: output/**
+          path: documentation/**
           if-no-files-found: warn
           compression-level: 6
           retention-days: 30
