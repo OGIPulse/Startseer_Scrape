@@ -10,7 +10,14 @@ from playwright.async_api import async_playwright
 
 START_URL = os.getenv("KB_START_URL", "https://kb.solo.cloud/StarSteer")
 ALLOWED_HOSTS = {x.strip().lower() for x in os.getenv("KB_ALLOWED_HOSTS", "kb.solo.cloud").split(",") if x.strip()}
-MAX_PAGES = int(os.getenv("MAX_PAGES", "5000"))
+MAX_PAGES_RAW = os.getenv("MAX_PAGES", "5000").strip().replace("\\\\", "").replace("\\", "").strip()
+try:
+    MAX_PAGES = int(MAX_PAGES_RAW or "5000")
+    if MAX_PAGES < 1:
+        raise ValueError
+except ValueError:
+    print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 5000.", flush=True)
+    MAX_PAGES = 5000
 DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "output"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
