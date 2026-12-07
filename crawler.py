@@ -16,7 +16,7 @@ try:
     if MAX_PAGES < 1:
         raise ValueError
 except ValueError:
-    print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 500.", flush=True)
+    print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 100.", flush=True)
     MAX_PAGES = 100
 # Run in small resumable batches to protect the hosted runner.
 if MAX_PAGES > 100:
@@ -58,6 +58,13 @@ STARSTEER_ROOT_PATHS = {
     "/starsteer+what+s+new",
 }
 def in_starsteer_tree(url: str) -> bool:
+    """Host gate for URLs discovered from StarSteer article-body links.
+
+    Solo KB pages use flat URL paths, so path-prefix filtering would miss valid
+    chapters. Scope is therefore established by the seven explicit seed pages
+    plus links extracted only from recognized documentation-body containers.
+    Global navigation, sidebars, breadcrumbs, and footer links are excluded.
+    """
     return allowed(url)
 
 def documentation_anchors(soup):

@@ -2,9 +2,6 @@ name: StarSteer KB crawl
 
 on:
   workflow_dispatch:
-  # Optional weekly refresh. Remove this schedule if you only want manual runs.
-  schedule:
-    - cron: "17 2 * * 1"
 
 permissions:
   contents: write
