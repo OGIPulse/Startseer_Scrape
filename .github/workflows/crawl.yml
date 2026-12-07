@@ -41,7 +41,7 @@ jobs:
           OUTPUT_DIR: output
           NODE_OPTIONS: --max-old-space-size=1024
         run: python crawler.py
-      - name: Upload complete crawl (pages, images, videos, documents, reports)\n
+      - name: Upload complete crawl (pages, images, videos, documents, reports)
         if: always()
         uses: actions/upload-artifact@v4
         with:
