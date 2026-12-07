@@ -38,6 +38,7 @@ Optional repository variables:
 - `KB_START_URL` — default `https://kb.solo.cloud/StarSteer`
 - `KB_ALLOWED_HOSTS` — default `kb.solo.cloud`
 - `MAX_PAGES` — requested batch size; the crawler enforces a hard maximum of 100 per run.
+- `MAX_ASSET_BYTES` — maximum size of an individual downloaded attachment/media file; defaults to 50 MiB. Larger files are recorded as failed assets rather than loaded into runner memory or committed.
 
 GitHub Free includes a limited Actions allowance for private repositories. Check **Settings → Billing and licensing → Usage** before running; this workflow does not enable paid overages.
 
@@ -52,9 +53,9 @@ Successful runs commit crawler output to `documentation/` and also upload a ZIP 
 - `documentation/crawl_report.md` — crawl summary
 - `documentation/failed_pages.csv` — failed page and asset requests
 - `documentation/diagnostics/*` — authentication or redirect diagnostics when generated
-- `documentation/crawl_state.json` — resumable queue when a batch is incomplete
+- `documentation/crawl_state.json` — resumable queue and failed-page retry list when a batch is incomplete
 
-If authentication fails, the workflow skips the repository commit but still uploads the diagnostics artifact.
+If authentication fails, the workflow skips the repository commit but still uploads the diagnostics artifact. Page URLs are marked visited only after their Markdown and HTML copies are saved; failed pages are retained for retry in the next batch.
 
 ## Local Windows run
 
