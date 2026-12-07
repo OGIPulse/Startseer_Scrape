@@ -23,7 +23,7 @@ if MAX_PAGES > 500:
     print(f"WARNING: MAX_PAGES={MAX_PAGES} exceeds the safe initial cap; limiting this run to 500 pages.", flush=True)
     MAX_PAGES = 500
 DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
-OUTPUT = Path(os.getenv("OUTPUT_DIR", "output"))
+OUTPUT = Path(os.getenv("OUTPUT_DIR", "documentation"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
 PASSWORD = os.getenv("ROGII_PASSWORD", "")
 ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".zip",".csv",".txt",".mp4",".webm",".mov",".m4v",".avi",".mp3",".wav",".m4a",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff"}
