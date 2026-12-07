@@ -36,6 +36,7 @@ jobs:
           MAX_PAGES: ${{ vars.MAX_PAGES || '100' }}
           CRAWL_DELAY: "0.8"
           OUTPUT_DIR: documentation
+          MAX_ASSET_BYTES: "52428800"
         run: python crawler.py
       - name: Commit documentation into the repository
         if: success()
