@@ -42,6 +42,41 @@ def allowed(url: str) -> bool:
     p = urlparse(url)
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
 
+# Crawl only the StarSteer documentation branch. These are the six child
+# sections linked from the StarSteer landing page; descendants are discovered
+# only from links in page content (never global Solo navigation).
+STARSTEER_ROOT_PATHS = {
+    "/starsteer",
+    "/starsteer+quick+start+guide",
+    "/starsteer+manual",
+    "/python+script+database",
+    "/webinar+recordings",
+    "/best+geosteering+practices",
+    "/starsteer+what+s+new",
+}
+NON_DOCUMENTATION_PATHS = {
+    "/", "/solo+status", "/solo+feed", "/projects", "/well+streaming",
+}
+def in_starsteer_tree(url: str) -> bool:
+    p = urlparse(url)
+    if not allowed(url):
+        return False
+    path = unquote(p.path or "/").rstrip("/").lower() or "/"
+    return path not in NON_DOCUMENTATION_PATHS
+
+def is_global_navigation_link(anchor) -> bool:
+    for parent in [anchor, *anchor.parents]:
+        if getattr(parent, "name", None) in {"nav", "header", "footer", "aside"}:
+            return True
+        role = (getattr(parent, "get", lambda *_: "")("role", "") or "").lower()
+        ident = " ".join([
+            str(getattr(parent, "get", lambda *_: "")("id", "") or ""),
+            " ".join(getattr(parent, "get", lambda *_: "")("class", []) or []),
+        ]).lower()
+        if role == "navigation" or any(word in ident for word in ("sidebar", "site-nav", "global-nav", "breadcrumb", "toolbar")):
+            return True
+    return False
+
 async def auth_frames(page):
     """Return the top-level page and all current child frames."""
     return list(page.frames)
@@ -410,7 +445,7 @@ async def main():
                 soup=BeautifulSoup(html,"html.parser")
                 # Collect links before removing navigation/footer: some KB pages
                 # expose their only child-page links in those rendered regions.
-                discovered_hrefs = [a.get("href") for a in soup.find_all("a", href=True)]
+                discovered_hrefs = [(a.get("href"), is_global_navigation_link(a)) for a in soup.find_all("a", href=True)]
                 for tag in soup(["script","style","noscript","nav","footer"]): tag.decompose()
                 title=(soup.title.get_text(" ",strip=True) if soup.title else final_url)
                 md=to_markdown(str(soup), heading_style="ATX")
@@ -418,11 +453,12 @@ async def main():
                 (OUTPUT/"pages"/(stem+".md")).write_text(f"# {title}\n\nSource: {final_url}\n\n{md}",encoding="utf-8")
                 (OUTPUT/"pages"/(stem+".html")).write_text(html,encoding="utf-8")
                 links=[]
-                for href in discovered_hrefs:
+                for href, is_global_nav in discovered_hrefs:
+                    if is_global_nav or not href: continue
                     target=urldefrag(urljoin(final_url,href))[0]
                     if target.startswith(SKIP_SCHEMES): continue
                     ext=Path(urlparse(target).path).suffix.lower()
-                    if allowed(target) and ext not in ATTACHMENTS and target not in seen: queue.append(target)
+                    if in_starsteer_tree(target) and ext not in ATTACHMENTS and target not in seen: queue.append(target)
                     elif ext in ATTACHMENTS and urlparse(target).scheme=="https":
                         links.append(target)
                 for i, asset_url in enumerate(dict.fromkeys(links)):
