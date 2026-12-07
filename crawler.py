@@ -25,6 +25,7 @@ PASSWORD = os.getenv("ROGII_PASSWORD", "")
 ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".zip",".csv",".txt",".mp4",".webm"}
 SKIP_SCHEMES = ("mailto:", "tel:", "javascript:", "data:")
 OUTPUT.mkdir(parents=True, exist_ok=True)
+AUTH_EVENTS = []
 
 def safe_name(url: str) -> str:
     p = urlparse(url)
@@ -99,7 +100,25 @@ async def save_auth_diagnostics(page, reason):
     """Save a privacy-conscious page snapshot without input values or full HTML."""
     diag = OUTPUT / "diagnostics"
     diag.mkdir(parents=True, exist_ok=True)
-    details = {"reason": reason, "page_url": page.url, "frames": []}
+    details = {"reason": reason, "page_url": page.url, "frames": [], "network_and_console_events": AUTH_EVENTS[-100:]}
+    try:
+        details["auth_app_state"] = await page.evaluate("""() => {
+            const root = document.querySelector('#auth-app');
+            const scripts = Array.from(document.scripts).map(s => ({src: s.src, loaded: !!s.src}));
+            const resources = performance.getEntriesByType('resource')
+                .filter(r => /sso\\.solo\\.cloud|\\/js\\//i.test(r.name))
+                .slice(-60).map(r => ({name: r.name, duration_ms: Math.round(r.duration), transfer_size: r.transferSize || 0}));
+            return {
+                ready_state: document.readyState,
+                root_exists: !!root,
+                root_children: root ? root.childElementCount : 0,
+                root_text: root ? (root.innerText || '').slice(0, 1500) : '',
+                scripts,
+                resources
+            };
+        }""")
+    except Exception as exc:
+        details["auth_app_state_error"] = str(exc)
     for index, frame in enumerate(await auth_frames(page)):
         item = {"index": index, "url": frame.url, "inputs": [], "buttons": []}
         try:
@@ -155,9 +174,39 @@ async def save_auth_diagnostics(page, reason):
 
 
 async def authenticate(page):
-    """Authenticate through Solo SSO's two-step Login -> Password flow."""
+    """Authenticate through Solo SSO after its JavaScript application has rendered."""
+    AUTH_EVENTS.clear()
+    page.on("console", lambda msg: AUTH_EVENTS.append({"type": "console", "level": msg.type, "text": msg.text[:500]}))
+    page.on("pageerror", lambda exc: AUTH_EVENTS.append({"type": "pageerror", "text": str(exc)[:1000]}))
+    page.on("requestfailed", lambda req: AUTH_EVENTS.append({
+        "type": "requestfailed", "url": req.url[:700],
+        "failure": (req.failure or "unknown")[:500]
+    }))
+    page.on("response", lambda resp: AUTH_EVENTS.append({
+        "type": "response", "status": resp.status, "url": resp.url[:700]
+    }) if urlparse(resp.url).hostname in {"sso.solo.cloud"} and (
+        "/js/" in resp.url or "/assets/" in resp.url or resp.status >= 400
+    ) else None)
+
     await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    await page.wait_for_timeout(3000)
+    # Solo Auth is a JavaScript SPA. The initial HTML contains an empty #auth-app
+    # mount point; the Login form is injected only after its deferred bundles run.
+    try:
+        await page.wait_for_load_state("load", timeout=20000)
+    except Exception:
+        AUTH_EVENTS.append({"type": "wait", "text": "Timed out waiting for window load; continuing to SPA render wait."})
+    try:
+        await page.wait_for_function(
+            """() => {
+                const root = document.querySelector('#auth-app');
+                return !!root && (root.childElementCount > 0 || (root.innerText || '').trim().length > 0);
+            }""",
+            timeout=30000,
+        )
+        await page.wait_for_timeout(1500)
+    except Exception:
+        AUTH_EVENTS.append({"type": "wait", "text": "Solo #auth-app did not render within 30 seconds."})
+        await page.wait_for_timeout(2000)
 
     if not USERNAME or not PASSWORD:
         raise RuntimeError("Missing ROGII_USERNAME or ROGII_PASSWORD repository secrets.")
