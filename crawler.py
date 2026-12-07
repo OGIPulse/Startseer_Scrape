@@ -522,6 +522,8 @@ async def main():
                         "url": url,
                         "error": f"Redirected outside allowed hosts: {final_url} (HTTP {status})"
                     })
+                    if url not in page_failures:
+                        page_failures.append(url)
                     print(f"[REDIRECT-BLOCKED] {url} -> {final_url}; host is outside KB_ALLOWED_HOSTS={sorted(ALLOWED_HOSTS)}", flush=True)
                     continue
                 html=await page.content()
