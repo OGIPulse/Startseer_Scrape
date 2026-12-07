@@ -30,8 +30,12 @@ AUTH_EVENTS = []
 def safe_name(url: str) -> str:
     p = urlparse(url)
     raw = (p.netloc + p.path).strip("/")
-    raw = re.sub(r"[^A-Za-z0-9._/-]+", "_", unquote(raw)) or "home"
-    if p.query: raw += "_" + hashlib.sha1(p.query.encode()).hexdigest()[:8]
+    # Keep each page as one flat filename. URL path separators must not
+    # become filesystem directories (e.g. kb.solo.cloud/StarSteer.md).
+    raw = re.sub(r"[^A-Za-z0-9._-]+", "_", unquote(raw))
+    raw = re.sub(r"_+", "_", raw).strip("._-") or "home"
+    if p.query:
+        raw += "_" + hashlib.sha1(p.query.encode()).hexdigest()[:8]
     return raw[:180]
 
 def allowed(url: str) -> bool:
