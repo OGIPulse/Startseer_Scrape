@@ -26,7 +26,7 @@ DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "output"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
 PASSWORD = os.getenv("ROGII_PASSWORD", "")
-ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".zip",".csv",".txt",".mp4",".webm"}
+ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".zip",".csv",".txt",".mp4",".webm",".mov",".m4v",".avi",".mp3",".wav",".m4a",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff"}
 SKIP_SCHEMES = ("mailto:", "tel:", "javascript:", "data:")
 OUTPUT.mkdir(parents=True, exist_ok=True)
 AUTH_EVENTS = []
@@ -413,7 +413,7 @@ async def authenticate(page):
 
 async def main():
     crawl_started_at = datetime.now(timezone.utc).isoformat()
-    # Seed only the StarSteer landing page and its six confirmed sections.
+    # Seed the StarSteer landing page and the six additional sections supplied by the user.
     base = urlparse(START_URL)
     seed_urls = [START_URL] + [
         f"{base.scheme}://{base.netloc}{path}" for path in sorted(STARSTEER_ROOT_PATHS)
@@ -507,20 +507,44 @@ async def main():
                         dest=OUTPUT/"assets"/(hashlib.sha1(asset_url.encode()).hexdigest()[:10]+"_"+name)
                         dest.write_bytes(data); assets+=1
                     except Exception as e: failures.append({"url":asset_url,"error":str(e)})
-                for img in soup.find_all("img",src=True):
-                    src=urljoin(final_url,img["src"])
-                    if not src.startswith("https://"): continue
+                # Download embedded images, responsive image candidates, video/audio
+                # sources and poster frames in addition to linked attachments.
+                media_urls = set()
+                for tag in soup.find_all(["img", "source", "video", "audio"]):
+                    for attr in ("src", "poster"):
+                        value = tag.get(attr)
+                        if value:
+                            media_urls.add(urljoin(final_url, value))
+                    srcset = tag.get("srcset")
+                    if srcset:
+                        for candidate in srcset.split(","):
+                            value = candidate.strip().split(" ")[0]
+                            if value:
+                                media_urls.add(urljoin(final_url, value))
+                for media_url in sorted(media_urls):
+                    if not media_url.startswith("https://"):
+                        continue
                     try:
-                        resp=await context.request.get(src,timeout=30000)
+                        resp = await context.request.get(media_url, timeout=45000)
                         if resp.ok:
-                            name=Path(urlparse(src).path).name or "image"
-                            name=re.sub(r"[^A-Za-z0-9._-]","_",name)[:100]
-                            dest=OUTPUT/"assets"/(hashlib.sha1(src.encode()).hexdigest()[:10]+"_"+name)
-                            if not dest.exists(): dest.write_bytes(await resp.body()); assets+=1
-                    except Exception as e: failures.append({"url":src,"error":str(e)})
+                            name = Path(urlparse(media_url).path).name or "media"
+                            name = re.sub(r"[^A-Za-z0-9._-]", "_", name)[:120]
+                            dest = OUTPUT/"assets"/(hashlib.sha1(media_url.encode()).hexdigest()[:10]+"_"+name)
+                            if not dest.exists():
+                                dest.write_bytes(await resp.body())
+                                assets += 1
+                    except Exception as e:
+                        failures.append({"url":media_url,"error":str(e)})
                 pages+=1
                 print(f"[{pages}] {final_url}",flush=True)
                 await asyncio.sleep(DELAY)
+                # Recycle the page periodically. This preserves authenticated
+                # cookies in the browser context while releasing accumulated DOM
+                # and renderer memory that previously caused Playwright's Node
+                # driver to crash during long crawls.
+                if pages % 15 == 0:
+                    await page.close()
+                    page = await context.new_page()
             except Exception as e:
                 failures.append({"url":url,"error":str(e)})
                 print(f"[ERROR] {url}: {e}",flush=True)
