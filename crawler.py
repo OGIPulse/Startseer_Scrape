@@ -12,12 +12,12 @@ START_URL = os.getenv("KB_START_URL", "https://kb.solo.cloud/StarSteer")
 ALLOWED_HOSTS = {x.strip().lower() for x in os.getenv("KB_ALLOWED_HOSTS", "kb.solo.cloud").split(",") if x.strip()}
 MAX_PAGES_RAW = os.getenv("MAX_PAGES", "5000").strip().replace("\\\\", "").replace("\\", "").strip()
 try:
-    MAX_PAGES = int(MAX_PAGES_RAW or "5000")
+    MAX_PAGES = int(MAX_PAGES_RAW or "500")
     if MAX_PAGES < 1:
         raise ValueError
 except ValueError:
-    print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 5000.", flush=True)
-    MAX_PAGES = 5000
+    print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 500.", flush=True)
+    MAX_PAGES = 500
 DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "output"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
@@ -342,6 +342,7 @@ async def authenticate(page):
     print(f"[AUTH] Authenticated KB access confirmed: {page.url}", flush=True)
 
 async def main():
+    crawl_started_at = datetime.now(timezone.utc).isoformat()
     queue=deque([START_URL]); seen=set(); failures=[]; pages=0; assets=0
     (OUTPUT/"pages").mkdir(exist_ok=True); (OUTPUT/"assets").mkdir(exist_ok=True)
     async with async_playwright() as p:
@@ -356,11 +357,19 @@ async def main():
             try:
                 response=await page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 if response and response.status >= 400: raise RuntimeError(f"HTTP {response.status}")
-                await page.wait_for_timeout(400)
+                # Give client-rendered knowledge-base content time to hydrate.
+                try:
+                    await page.wait_for_load_state("networkidle", timeout=10000)
+                except Exception:
+                    pass
+                await page.wait_for_timeout(900)
                 final_url=urldefrag(page.url)[0]
                 if not allowed(final_url): continue
                 html=await page.content()
                 soup=BeautifulSoup(html,"html.parser")
+                # Collect links before removing navigation/footer: some KB pages
+                # expose their only child-page links in those rendered regions.
+                discovered_hrefs = [a.get("href") for a in soup.find_all("a", href=True)]
                 for tag in soup(["script","style","noscript","nav","footer"]): tag.decompose()
                 title=(soup.title.get_text(" ",strip=True) if soup.title else final_url)
                 md=to_markdown(str(soup), heading_style="ATX")
@@ -368,8 +377,8 @@ async def main():
                 (OUTPUT/"pages"/(stem+".md")).write_text(f"# {title}\n\nSource: {final_url}\n\n{md}",encoding="utf-8")
                 (OUTPUT/"pages"/(stem+".html")).write_text(html,encoding="utf-8")
                 links=[]
-                for a in soup.find_all("a",href=True):
-                    target=urldefrag(urljoin(final_url,a["href"]))[0]
+                for href in discovered_hrefs:
+                    target=urldefrag(urljoin(final_url,href))[0]
                     if target.startswith(SKIP_SCHEMES): continue
                     ext=Path(urlparse(target).path).suffix.lower()
                     if allowed(target) and ext not in ATTACHMENTS and target not in seen: queue.append(target)
@@ -403,7 +412,7 @@ async def main():
                 failures.append({"url":url,"error":str(e)})
                 print(f"[ERROR] {url}: {e}",flush=True)
         await browser.close()
-    report={"started_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue)}
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
