@@ -27,6 +27,8 @@ OUTPUT = Path(os.getenv("OUTPUT_DIR", "documentation"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
 PASSWORD = os.getenv("ROGII_PASSWORD", "")
 ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".zip",".csv",".txt",".mp4",".webm",".mov",".m4v",".avi",".mp3",".wav",".m4a",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff"}
+# Keep large media from exhausting runner memory or exceeding GitHub's file-size limit.
+MAX_ASSET_BYTES = int(os.getenv("MAX_ASSET_BYTES", str(50 * 1024 * 1024)))
 SKIP_SCHEMES = ("mailto:", "tel:", "javascript:", "data:")
 OUTPUT.mkdir(parents=True, exist_ok=True)
 AUTH_EVENTS = []
@@ -45,6 +47,28 @@ def safe_name(url: str) -> str:
 def allowed(url: str) -> bool:
     p = urlparse(url)
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
+
+
+async def save_asset(context, asset_url: str, fallback_name: str = "asset") -> bool:
+    """Download one asset with a strict size guard; return True when newly saved."""
+    if not asset_url.startswith("https://"):
+        return False
+    response = await context.request.get(asset_url, timeout=60000)
+    if not response.ok:
+        raise RuntimeError(f"HTTP {response.status} while downloading asset")
+    declared_size = int(response.headers.get("content-length", "0") or 0)
+    if declared_size > MAX_ASSET_BYTES:
+        raise RuntimeError(f"Asset exceeds MAX_ASSET_BYTES ({declared_size} bytes)")
+    data = await response.body()
+    if len(data) > MAX_ASSET_BYTES:
+        raise RuntimeError(f"Asset exceeds MAX_ASSET_BYTES ({len(data)} bytes)")
+    raw_name = Path(urlparse(asset_url).path).name or fallback_name
+    name = re.sub(r"[^A-Za-z0-9._-]", "_", raw_name)[:120]
+    destination = OUTPUT / "assets" / (hashlib.sha1(asset_url.encode()).hexdigest()[:10] + "_" + name)
+    if destination.exists():
+        return False
+    destination.write_bytes(data)
+    return True
 
 # Explicit StarSteer entry points confirmed by the user. Solo KB uses
 # flat page URLs (not nested paths), so host-only filtering is NOT sufficient.
@@ -300,6 +324,25 @@ async def wait_for_auth_stage(page, stage, timeout_ms=90000):
     return "timeout", None
 
 
+async def confirm_kb_access(page):
+    """Re-open the configured KB entry point and verify the final response."""
+    response = await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
+    try:
+        await page.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:
+        pass
+    final_host = (urlparse(page.url).hostname or "").lower()
+    if (response is not None and response.status >= 400) or final_host not in ALLOWED_HOSTS or any(
+        marker in page.url.lower() for marker in ("login", "signin", "sso", "/password")
+    ):
+        await save_auth_diagnostics(page, "KB access check failed after SSO reported success")
+        status = response.status if response is not None else "unknown"
+        raise RuntimeError(
+            f"Final KB access check failed (HTTP {status}, URL: {page.url!r}). "
+            "See documentation/diagnostics/auth_debug.json and auth_page.png."
+        )
+
+
 async def authenticate(page):
     """Follow Solo's redirect/SPA flow and stop safely for human verification."""
     AUTH_EVENTS.clear()
@@ -335,13 +378,14 @@ async def authenticate(page):
 
     state, payload = await wait_for_auth_stage(page, "initial", timeout_ms=120000)
     if state == "authenticated":
-        print("[AUTH] Existing session is authenticated; KB access detected.", flush=True)
+        await confirm_kb_access(page)
+        print("[AUTH] Existing session is authenticated; KB access confirmed.", flush=True)
         return
     if state == "verification":
         await save_auth_diagnostics(page, "Human verification challenge detected before credential entry")
         raise RuntimeError(
             "Solo SSO requires human verification (CAPTCHA/MFA/security check). "
-            "The crawler will not bypass it. See output/diagnostics/auth_debug.json and auth_page.png."
+            "The crawler will not bypass it. See documentation/diagnostics/auth_debug.json and auth_page.png."
         )
     if state == "timeout":
         await save_auth_diagnostics(page, "Timed out waiting for the Solo login/password interface")
@@ -371,7 +415,8 @@ async def authenticate(page):
                 f"(current URL: {page.url!r}). See the diagnostic artifact."
             )
         if state == "authenticated":
-            print("[AUTH] KB access granted after Login step.", flush=True)
+            await confirm_kb_access(page)
+            print("[AUTH] KB access granted after Login step and verified.", flush=True)
             return
 
     if state != "password":
@@ -401,21 +446,7 @@ async def authenticate(page):
             "Check credentials, account status, and the diagnostic artifact."
         )
 
-    # Confirm that the KB itself is reachable, not merely that the URL changed.
-    await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    try:
-        await page.wait_for_load_state("networkidle", timeout=15000)
-    except Exception:
-        pass
-    final_host = (urlparse(page.url).hostname or "").lower()
-    if final_host not in ALLOWED_HOSTS or any(
-        marker in page.url.lower() for marker in ("login", "signin", "sso", "/password")
-    ):
-        await save_auth_diagnostics(page, "KB access check failed after SSO reported success")
-        raise RuntimeError(
-            f"Final KB access check failed (URL: {page.url!r}). "
-            "See output/diagnostics/auth_debug.json and auth_page.png."
-        )
+    await confirm_kb_access(page)
     print(f"[AUTH] Authenticated KB access confirmed: {page.url}", flush=True)
 
 async def main():
@@ -431,6 +462,7 @@ async def main():
         try:
             saved_state = json.loads(state_file.read_text(encoding="utf-8"))
             queue = deque(saved_state.get("queue", []))
+            queue.extend(saved_state.get("retry", []))
             seen = set(saved_state.get("seen", []))
             print(f"[RESUME] Restoring crawl checkpoint: {len(seen)} visited URLs, {len(queue)} queued URLs.", flush=True)
         except Exception as exc:
@@ -438,7 +470,7 @@ async def main():
             queue = deque(seed_urls); seen = set()
     else:
         queue = deque(seed_urls); seen = set()
-    failures=[]; pages=0; assets=0
+    failures=[]; page_failures=[]; pages=0; assets=0
     (OUTPUT/"pages").mkdir(exist_ok=True); (OUTPUT/"assets").mkdir(exist_ok=True)
     async with async_playwright() as p:
         browser=await p.chromium.launch(headless=True)
@@ -448,7 +480,6 @@ async def main():
         while queue and pages < MAX_PAGES:
             url=urldefrag(queue.popleft())[0]
             if url in seen or not allowed(url): continue
-            seen.add(url)
             try:
                 response=await page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 status = response.status if response else None
@@ -491,6 +522,8 @@ async def main():
                         "url": url,
                         "error": f"Redirected outside allowed hosts: {final_url} (HTTP {status})"
                     })
+                    if url not in page_failures:
+                        page_failures.append(url)
                     print(f"[REDIRECT-BLOCKED] {url} -> {final_url}; host is outside KB_ALLOWED_HOSTS={sorted(ALLOWED_HOSTS)}", flush=True)
                     continue
                 html=await page.content()
@@ -507,6 +540,8 @@ async def main():
                 stem=safe_name(final_url)
                 (OUTPUT/"pages"/(stem+".md")).write_text(f"# {title}\n\nSource: {final_url}\n\n{md}",encoding="utf-8")
                 (OUTPUT/"pages"/(stem+".html")).write_text(html,encoding="utf-8")
+                # Only mark the page visited after both page copies are persisted.
+                seen.add(url)
                 links=[]
                 for href, is_global_nav in discovered_hrefs:
                     if is_global_nav or not href: continue
@@ -518,14 +553,10 @@ async def main():
                         links.append(target)
                 for i, asset_url in enumerate(dict.fromkeys(links)):
                     try:
-                        resp=await context.request.get(asset_url,timeout=60000)
-                        if not resp.ok: continue
-                        data=await resp.body()
-                        name=Path(urlparse(asset_url).path).name or f"attachment_{i}"
-                        name=re.sub(r"[^A-Za-z0-9._-]","_",name)[:120]
-                        dest=OUTPUT/"assets"/(hashlib.sha1(asset_url.encode()).hexdigest()[:10]+"_"+name)
-                        dest.write_bytes(data); assets+=1
-                    except Exception as e: failures.append({"url":asset_url,"error":str(e)})
+                        if await save_asset(context, asset_url, f"attachment_{i}"):
+                            assets += 1
+                    except Exception as e:
+                        failures.append({"url":asset_url,"error":str(e)})
                 # Download embedded images, responsive image candidates, video/audio
                 # sources and poster frames in addition to linked attachments.
                 media_urls = set()
@@ -544,14 +575,8 @@ async def main():
                     if not media_url.startswith("https://"):
                         continue
                     try:
-                        resp = await context.request.get(media_url, timeout=45000)
-                        if resp.ok:
-                            name = Path(urlparse(media_url).path).name or "media"
-                            name = re.sub(r"[^A-Za-z0-9._-]", "_", name)[:120]
-                            dest = OUTPUT/"assets"/(hashlib.sha1(media_url.encode()).hexdigest()[:10]+"_"+name)
-                            if not dest.exists():
-                                dest.write_bytes(await resp.body())
-                                assets += 1
+                        if await save_asset(context, media_url, "media"):
+                            assets += 1
                     except Exception as e:
                         failures.append({"url":media_url,"error":str(e)})
                 pages+=1
@@ -559,21 +584,23 @@ async def main():
                 await asyncio.sleep(DELAY)
                 # Save progress and recycle the renderer every five pages.
                 if pages % 5 == 0:
-                    state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue)}, indent=2), encoding="utf-8")
+                    state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
                     await page.close()
                     page = await context.new_page()
                     gc.collect()
             except Exception as e:
                 failures.append({"url":url,"error":str(e)})
+                if url not in page_failures and url not in seen:
+                    page_failures.append(url)
                 print(f"[ERROR] {url}: {e}",flush=True)
         await browser.close()
-    if queue:
-        state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue)}, indent=2), encoding="utf-8")
-        print(f"[CHECKPOINT] Saved {len(queue)} remaining URLs for the next run.", flush=True)
+    if queue or page_failures:
+        state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+        print(f"[CHECKPOINT] Saved {len(queue)} queued URLs and {len(page_failures)} failed pages for retry on the next run.", flush=True)
     else:
         state_file.unlink(missing_ok=True)
         print("[COMPLETE] All discovered documentation URLs have been processed.", flush=True)
-    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue)}
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
