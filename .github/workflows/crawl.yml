@@ -36,7 +36,7 @@ jobs:
           ROGII_PASSWORD: ${{ secrets.ROGII_PASSWORD }}
           KB_START_URL: ${{ vars.KB_START_URL || 'https://kb.solo.cloud/StarSteer' }}
           KB_ALLOWED_HOSTS: ${{ vars.KB_ALLOWED_HOSTS || 'kb.solo.cloud' }}
-          MAX_PAGES: ${{ vars.MAX_PAGES || '5000' }}
+          MAX_PAGES: ${{ vars.MAX_PAGES || '500' }}
           CRAWL_DELAY: "0.8"
           OUTPUT_DIR: output
         run: python crawler.py
