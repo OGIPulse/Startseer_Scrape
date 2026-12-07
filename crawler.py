@@ -173,11 +173,63 @@ async def save_auth_diagnostics(page, reason):
             pass
 
 
+async def detect_verification_challenge(page):
+    """Detect common human-verification challenges; never attempt to solve or bypass them."""
+    markers = []
+    for frame in page.frames:
+        u = (frame.url or "").lower()
+        if any(host in u for host in (
+            "recaptcha", "hcaptcha", "challenges.cloudflare.com", "turnstile"
+        )):
+            markers.append("verification iframe: " + u[:300])
+    try:
+        text = (await page.locator("body").inner_text(timeout=1500)).lower()
+        for phrase in (
+            "verify you are human", "verify that you are human",
+            "i'm not a robot", "im not a robot", "security check",
+            "complete the captcha", "captcha", "unusual traffic",
+            "one-time passcode", "verification code", "authenticator",
+            "approve sign-in", "multi-factor"
+        ):
+            if phrase in text:
+                markers.append("page text contains: " + phrase)
+    except Exception:
+        pass
+    return list(dict.fromkeys(markers))
+
+
+async def wait_for_auth_stage(page, stage, timeout_ms=90000):
+    """Poll for the next legitimate SSO state instead of relying on fixed sleeps."""
+    deadline = asyncio.get_running_loop().time() + timeout_ms / 1000
+    while asyncio.get_running_loop().time() < deadline:
+        challenge = await detect_verification_challenge(page)
+        if challenge:
+            return "verification", challenge
+        password_frame, password_field = await visible_password_input(page)
+        if password_field is not None:
+            return "password", (password_frame, password_field)
+        login_frame, login_field = await visible_login_input(page)
+        if login_field is not None:
+            return "login", (login_frame, login_field)
+        host = (urlparse(page.url).hostname or "").lower()
+        path = urlparse(page.url).path.lower()
+        if host in ALLOWED_HOSTS and not any(
+            marker in path for marker in ("login", "signin", "password", "sso")
+        ):
+            return "authenticated", None
+        await page.wait_for_timeout(750)
+    return "timeout", None
+
+
 async def authenticate(page):
-    """Authenticate through Solo SSO after its JavaScript application has rendered."""
+    """Follow Solo's redirect/SPA flow and stop safely for human verification."""
     AUTH_EVENTS.clear()
-    page.on("console", lambda msg: AUTH_EVENTS.append({"type": "console", "level": msg.type, "text": msg.text[:500]}))
-    page.on("pageerror", lambda exc: AUTH_EVENTS.append({"type": "pageerror", "text": str(exc)[:1000]}))
+    page.on("console", lambda msg: AUTH_EVENTS.append({
+        "type": "console", "level": msg.type, "text": msg.text[:500]
+    }))
+    page.on("pageerror", lambda exc: AUTH_EVENTS.append({
+        "type": "pageerror", "text": str(exc)[:1000]
+    }))
     page.on("requestfailed", lambda req: AUTH_EVENTS.append({
         "type": "requestfailed", "url": req.url[:700],
         "failure": (req.failure or "unknown")[:500]
@@ -188,85 +240,96 @@ async def authenticate(page):
         "/js/" in resp.url or "/assets/" in resp.url or resp.status >= 400
     ) else None)
 
-    await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    # Solo Auth is a JavaScript SPA. The initial HTML contains an empty #auth-app
-    # mount point; the Login form is injected only after its deferred bundles run.
-    try:
-        await page.wait_for_load_state("load", timeout=20000)
-    except Exception:
-        AUTH_EVENTS.append({"type": "wait", "text": "Timed out waiting for window load; continuing to SPA render wait."})
-    try:
-        await page.wait_for_function(
-            """() => {
-                const root = document.querySelector('#auth-app');
-                return !!root && (root.childElementCount > 0 || (root.innerText || '').trim().length > 0);
-            }""",
-            timeout=30000,
-        )
-        await page.wait_for_timeout(1500)
-    except Exception:
-        AUTH_EVENTS.append({"type": "wait", "text": "Solo #auth-app did not render within 30 seconds."})
-        await page.wait_for_timeout(2000)
-
     if not USERNAME or not PASSWORD:
         raise RuntimeError("Missing ROGII_USERNAME or ROGII_PASSWORD repository secrets.")
 
-    if urlparse(page.url).hostname in ALLOWED_HOSTS and not any(
-        k in page.url.lower() for k in ("login", "signin", "sso")
-    ):
+    await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
+    AUTH_EVENTS.append({"type": "navigation", "text": "Opened KB start URL; waiting for Solo SSO redirect and rendered login state."})
+
+    state, payload = await wait_for_auth_stage(page, "initial", timeout_ms=120000)
+    if state == "authenticated":
+        print("[AUTH] Existing session is authenticated; KB access detected.", flush=True)
         return
-
-    # Solo's login widget may be hosted in a child iframe, so inspect all frames.
-    login_frame, user = await visible_login_input(page)
-    if user is None:
-        await save_auth_diagnostics(page, "No visible non-password login input found")
+    if state == "verification":
+        await save_auth_diagnostics(page, "Human verification challenge detected before credential entry")
         raise RuntimeError(
-            f"Could not find a visible Login input in the Solo SSO page or its frames "
-            f"(URL: {page.url!r}). Authentication diagnostics were saved to "
-            "output/diagnostics/auth_debug.json and auth_page.png."
+            "Solo SSO requires human verification (CAPTCHA/MFA/security check). "
+            "The crawler will not bypass it. See output/diagnostics/auth_debug.json and auth_page.png."
+        )
+    if state == "timeout":
+        await save_auth_diagnostics(page, "Timed out waiting for the Solo login/password interface")
+        raise RuntimeError(
+            f"Solo SSO did not present a recognizable login state within 120 seconds "
+            f"(current URL: {page.url!r}). Check the diagnostic artifact."
         )
 
-    await user.fill(USERNAME)
-    clicked = await click_named_button(login_frame, ["Next", "Continue"])
-    if not clicked:
-        await user.press("Enter")
+    # Some Solo tenants show password directly; others ask for email/Login first.
+    if state == "login":
+        login_frame, user_field = payload
+        await user_field.fill(USERNAME)
+        if not await click_named_button(login_frame, ["Next", "Continue"]):
+            await user_field.press("Enter")
 
-    # The password page can replace the top-level document or load in a frame.
-    password_frame = None
-    password_field = None
-    for _ in range(50):
-        password_frame, password_field = await visible_password_input(page)
-        if password_field is not None:
-            break
-        await page.wait_for_timeout(500)
+        state, payload = await wait_for_auth_stage(page, "after_login", timeout_ms=90000)
+        if state == "verification":
+            await save_auth_diagnostics(page, "Human verification challenge appeared after Login submission")
+            raise RuntimeError(
+                "Solo SSO requested human verification after the Login step. "
+                "No CAPTCHA/MFA bypass was attempted. See the diagnostic artifact."
+            )
+        if state == "timeout":
+            await save_auth_diagnostics(page, "Password step did not appear after Login submission")
+            raise RuntimeError(
+                f"Solo SSO did not show the password step within 90 seconds "
+                f"(current URL: {page.url!r}). See the diagnostic artifact."
+            )
+        if state == "authenticated":
+            print("[AUTH] KB access granted after Login step.", flush=True)
+            return
 
-    if password_field is None:
-        await save_auth_diagnostics(page, "Password input did not appear after Login submission")
-        raise RuntimeError(
-            f"Solo SSO did not display a visible password input after submitting Login "
-            f"(URL: {page.url!r}). See output/diagnostics/auth_debug.json and auth_page.png."
-        )
+    if state != "password":
+        await save_auth_diagnostics(page, "Unexpected Solo SSO state before password submission")
+        raise RuntimeError(f"Unexpected Solo SSO state {state!r} at {page.url!r}.")
 
+    password_frame, password_field = payload
     await password_field.fill(PASSWORD)
-    clicked = await click_named_button(
+    if not await click_named_button(
         password_frame, ["Sign in", "Log in", "Login", "Continue", "Next"]
-    )
-    if not clicked:
+    ):
         await password_field.press("Enter")
 
-    await page.wait_for_timeout(4000)
+    state, payload = await wait_for_auth_stage(page, "after_password", timeout_ms=120000)
+    if state == "verification":
+        await save_auth_diagnostics(page, "Human verification challenge appeared after password submission")
+        raise RuntimeError(
+            "Solo SSO requires human verification after password submission "
+            "(CAPTCHA/MFA/security check). GitHub Actions cannot complete an interactive challenge "
+            "and the crawler will not bypass it. See the diagnostic artifact."
+        )
+    if state != "authenticated":
+        await save_auth_diagnostics(page, "Authentication did not reach the StarSteer Knowledge Base")
+        raise RuntimeError(
+            f"Solo SSO did not grant KB access within 120 seconds "
+            f"(state: {state}; current URL: {page.url!r}). "
+            "Check credentials, account status, and the diagnostic artifact."
+        )
+
+    # Confirm that the KB itself is reachable, not merely that the URL changed.
     await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    await page.wait_for_timeout(2000)
+    try:
+        await page.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:
+        pass
     final_host = (urlparse(page.url).hostname or "").lower()
     if final_host not in ALLOWED_HOSTS or any(
-        k in page.url.lower() for k in ("login", "signin", "sso", "/password")
+        marker in page.url.lower() for marker in ("login", "signin", "sso", "/password")
     ):
-        await save_auth_diagnostics(page, "Authentication did not reach the Knowledge Base")
+        await save_auth_diagnostics(page, "KB access check failed after SSO reported success")
         raise RuntimeError(
-            f"Solo SSO did not grant access to the StarSteer Knowledge Base "
-            f"(final URL: {page.url!r}). Check MFA, CAPTCHA, account approval, or credentials. "
+            f"Final KB access check failed (URL: {page.url!r}). "
             "See output/diagnostics/auth_debug.json and auth_page.png."
         )
+    print(f"[AUTH] Authenticated KB access confirmed: {page.url}", flush=True)
 
 async def main():
     queue=deque([START_URL]); seen=set(); failures=[]; pages=0; assets=0
