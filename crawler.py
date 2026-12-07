@@ -38,43 +38,117 @@ def allowed(url: str) -> bool:
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
 
 async def authenticate(page):
+    """Authenticate through the Solo SSO's two-step Login -> Password flow."""
     await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    await page.wait_for_timeout(1500)
+    await page.wait_for_timeout(1200)
+
     if not USERNAME or not PASSWORD:
         raise RuntimeError("Missing ROGII_USERNAME or ROGII_PASSWORD repository secrets.")
-    # If the knowledge base already opened as an authenticated session, continue.
-    if urlparse(page.url).hostname in ALLOWED_HOSTS and not any(k in page.url.lower() for k in ("login","signin","sso")):
+
+    # The KB may already be accessible if this browser context has a valid session.
+    if urlparse(page.url).hostname in ALLOWED_HOSTS and not any(
+        k in page.url.lower() for k in ("login", "signin", "sso")
+    ):
         return
-    user_selectors = ['input[type="email"]','input[name*="email" i]','input[name*="user" i]','input[id*="email" i]','input[autocomplete="username"]']
-    pass_selectors = ['input[type="password"]','input[name*="password" i]','input[autocomplete="current-password"]']
+
+    # Step 1: Solo SSO asks for the Login/email only, then presents a Next button.
     user = None
-    for s in user_selectors:
+    user_selectors = [
+        'input[type="email"]',
+        'input[autocomplete="username"]',
+        'input[name*="login" i]',
+        'input[id*="login" i]',
+        'input[name*="email" i]',
+        'input[id*="email" i]',
+        'input[type="text"]',
+    ]
+    for selector in user_selectors:
         try:
-            loc=page.locator(s).first
-            if await loc.is_visible(timeout=1200): user=loc; break
-        except Exception: pass
-    pwd = None
-    for s in pass_selectors:
-        try:
-            loc=page.locator(s).first
-            if await loc.is_visible(timeout=1200): pwd=loc; break
-        except Exception: pass
-    if not user or not pwd:
-        raise RuntimeError("Could not identify the ROGII/SSO login form. MFA/CAPTCHA or a changed login page may require local interactive authentication.")
+            candidate = page.locator(selector).first
+            if await candidate.is_visible(timeout=1000):
+                user = candidate
+                break
+        except Exception:
+            pass
+
+    if user is None:
+        raise RuntimeError(
+            f"Could not find the Solo SSO Login field on {page.url}. "
+            "The login page may have changed or may require interactive verification."
+        )
+
     await user.fill(USERNAME)
-    await pwd.fill(PASSWORD)
-    submitted=False
-    for s in ['button[type="submit"]','input[type="submit"]','button:has-text("Sign in")','button:has-text("Log in")','button:has-text("Login")']:
+
+    next_clicked = False
+    for selector in [
+        'button:has-text("Next")',
+        'input[type="submit"][value*="Next" i]',
+        'button[type="submit"]',
+        'button:has-text("Continue")',
+    ]:
         try:
-            loc=page.locator(s).first
-            if await loc.is_visible(timeout=1000): await loc.click(); submitted=True; break
-        except Exception: pass
-    if not submitted: await pwd.press("Enter")
-    try: await page.wait_for_load_state("domcontentloaded", timeout=30000)
-    except Exception: pass
-    await page.wait_for_timeout(2500)
-    if urlparse(page.url).hostname not in ALLOWED_HOSTS or any(k in page.url.lower() for k in ("login","signin")):
-        raise RuntimeError("Authentication did not reach the StarSteer knowledge base. Check SSO, MFA, CAPTCHA and the configured secrets.")
+            candidate = page.locator(selector).first
+            if await candidate.is_visible(timeout=1000):
+                await candidate.click()
+                next_clicked = True
+                break
+        except Exception:
+            pass
+    if not next_clicked:
+        await user.press("Enter")
+
+    # Step 2: wait for the separate /password page and its password input.
+    password_field = page.locator('input[type="password"]').first
+    try:
+        await password_field.wait_for(state="visible", timeout=25000)
+    except Exception:
+        current = page.url
+        title = await page.title()
+        raise RuntimeError(
+            f"Solo SSO did not show the password form after submitting Login "
+            f"(current URL: {current!r}, page title: {title!r}). "
+            "Check whether the account requires an extra verification step or whether "
+            "the SSO page has changed."
+        )
+
+    await password_field.fill(PASSWORD)
+
+    password_submitted = False
+    for selector in [
+        'button[type="submit"]',
+        'input[type="submit"]',
+        'button:has-text("Sign in")',
+        'button:has-text("Log in")',
+        'button:has-text("Login")',
+        'button:has-text("Continue")',
+        'button:has-text("Next")',
+    ]:
+        try:
+            candidate = page.locator(selector).first
+            if await candidate.is_visible(timeout=1000):
+                await candidate.click()
+                password_submitted = True
+                break
+        except Exception:
+            pass
+    if not password_submitted:
+        await password_field.press("Enter")
+
+    await page.wait_for_timeout(3500)
+
+    # Verify the session by requesting the original KB URL. A remaining SSO
+    # redirect means authentication is incomplete (e.g. MFA or account prompt).
+    await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
+    await page.wait_for_timeout(1500)
+    final_host = (urlparse(page.url).hostname or "").lower()
+    if final_host not in ALLOWED_HOSTS or any(
+        k in page.url.lower() for k in ("login", "signin", "sso", "/password")
+    ):
+        raise RuntimeError(
+            f"Solo SSO did not grant access to the StarSteer Knowledge Base "
+            f"(final URL: {page.url!r}). The account may require MFA, CAPTCHA, "
+            "or another interactive approval step; the crawler will not bypass it."
+        )
 
 async def main():
     queue=deque([START_URL]); seen=set(); failures=[]; pages=0; assets=0
