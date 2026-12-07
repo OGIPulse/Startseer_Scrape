@@ -254,7 +254,15 @@ async def authenticate(page):
         raise RuntimeError("Missing ROGII_USERNAME or ROGII_PASSWORD repository secrets.")
 
     await page.goto(START_URL, wait_until="domcontentloaded", timeout=60000)
-    AUTH_EVENTS.append({"type": "navigation", "text": "Opened KB start URL; waiting for Solo SSO redirect and rendered login state."})
+    # The KB may initially return HTTP 200 while client-side code redirects an
+    # unauthenticated browser to Solo SSO. Do not classify the session from the
+    # first URL: allow redirects and the SSO SPA to settle before checking state.
+    try:
+        await page.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:
+        pass
+    await page.wait_for_timeout(2500)
+    AUTH_EVENTS.append({"type": "navigation", "text": f"Opened KB start URL; after redirect-settle wait current URL is {page.url!r}."})
 
     state, payload = await wait_for_auth_stage(page, "initial", timeout_ms=120000)
     if state == "authenticated":
