@@ -51,7 +51,7 @@ def allowed(url: str) -> bool:
 
 async def save_asset(context, asset_url: str, fallback_name: str = "asset") -> bool:
     """Download one asset with a strict size guard; return True when newly saved."""
-    if not allowed(asset_url):
+    if not asset_url.startswith("https://"):
         return False
     response = await context.request.get(asset_url, timeout=60000)
     if not response.ok:
