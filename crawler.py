@@ -356,15 +356,48 @@ async def main():
             seen.add(url)
             try:
                 response=await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                if response and response.status >= 400: raise RuntimeError(f"HTTP {response.status}")
+                status = response.status if response else None
+                response_url = response.url if response else page.url
+                print(f"[PAGE] requested={url} status={status} response_url={response_url} final_url={page.url}", flush=True)
+                if response and response.status >= 400:
+                    raise RuntimeError(f"HTTP {response.status} for {response.url}")
                 # Give client-rendered knowledge-base content time to hydrate.
                 try:
                     await page.wait_for_load_state("networkidle", timeout=10000)
                 except Exception:
                     pass
-                await page.wait_for_timeout(900)
+                await page.wait_for_timeout(1200)
                 final_url=urldefrag(page.url)[0]
-                if not allowed(final_url): continue
+                if not allowed(final_url):
+                    # Never silently discard redirects: this is the most likely
+                    # explanation when authentication passes but pages_saved=0.
+                    try:
+                        redirect_title = await page.title()
+                    except Exception:
+                        redirect_title = ""
+                    try:
+                        redirect_text = (await page.locator("body").inner_text(timeout=5000))[:2500]
+                    except Exception:
+                        redirect_text = ""
+                    diag = OUTPUT / "diagnostics"
+                    diag.mkdir(parents=True, exist_ok=True)
+                    redirect_info = {
+                        "requested_url": url,
+                        "response_status": status,
+                        "response_url": response_url,
+                        "final_url": final_url,
+                        "page_title": redirect_title,
+                        "body_text_excerpt": redirect_text,
+                    }
+                    (diag / "page_access_debug.json").write_text(
+                        json.dumps(redirect_info, indent=2), encoding="utf-8"
+                    )
+                    failures.append({
+                        "url": url,
+                        "error": f"Redirected outside allowed hosts: {final_url} (HTTP {status})"
+                    })
+                    print(f"[REDIRECT-BLOCKED] {url} -> {final_url}; host is outside KB_ALLOWED_HOSTS={sorted(ALLOWED_HOSTS)}", flush=True)
+                    continue
                 html=await page.content()
                 soup=BeautifulSoup(html,"html.parser")
                 # Collect links before removing navigation/footer: some KB pages
@@ -412,7 +445,7 @@ async def main():
                 failures.append({"url":url,"error":str(e)})
                 print(f"[ERROR] {url}: {e}",flush=True)
         await browser.close()
-    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue)}
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
