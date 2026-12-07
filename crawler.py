@@ -42,9 +42,8 @@ def allowed(url: str) -> bool:
     p = urlparse(url)
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
 
-# Crawl only the StarSteer documentation branch. These are the six child
-# sections linked from the StarSteer landing page; descendants are discovered
-# only from links in page content (never global Solo navigation).
+# Explicit StarSteer entry points confirmed by the user. Solo KB uses
+# flat page URLs (not nested paths), so host-only filtering is NOT sufficient.
 STARSTEER_ROOT_PATHS = {
     "/starsteer",
     "/starsteer+quick+start+guide",
@@ -54,15 +53,39 @@ STARSTEER_ROOT_PATHS = {
     "/best+geosteering+practices",
     "/starsteer+what+s+new",
 }
-NON_DOCUMENTATION_PATHS = {
-    "/", "/solo+status", "/solo+feed", "/projects", "/well+streaming",
-}
 def in_starsteer_tree(url: str) -> bool:
-    p = urlparse(url)
-    if not allowed(url):
-        return False
-    path = unquote(p.path or "/").rstrip("/").lower() or "/"
-    return path not in NON_DOCUMENTATION_PATHS
+    return allowed(url)
+
+def documentation_anchors(soup):
+    """Return links inside the article/document body only; never site-wide navigation."""
+    selectors = (
+        "main", "article", '[role="main"]', "#content", "#main-content",
+        ".wiki-content", ".page-content", ".article-content",
+        ".main-content", ".markdown-body", ".document-content",
+    )
+    roots = []
+    for selector in selectors:
+        try:
+            roots.extend(soup.select(selector))
+        except Exception:
+            pass
+    # Deduplicate nested/overlapping content roots while preserving order.
+    unique = []
+    seen_ids = set()
+    for root in roots:
+        marker = id(root)
+        if marker not in seen_ids:
+            seen_ids.add(marker)
+            unique.append(root)
+    anchors = []
+    seen_anchors = set()
+    for root in unique:
+        for anchor in root.find_all("a", href=True):
+            marker = id(anchor)
+            if marker not in seen_anchors and not is_global_navigation_link(anchor):
+                seen_anchors.add(marker)
+                anchors.append(anchor)
+    return anchors
 
 def is_global_navigation_link(anchor) -> bool:
     for parent in [anchor, *anchor.parents]:
@@ -386,7 +409,13 @@ async def authenticate(page):
 
 async def main():
     crawl_started_at = datetime.now(timezone.utc).isoformat()
-    queue=deque([START_URL]); seen=set(); failures=[]; pages=0; assets=0
+    # Seed only the StarSteer landing page and its six confirmed sections.
+    base = urlparse(START_URL)
+    seed_urls = [START_URL] + [
+        f"{base.scheme}://{base.netloc}{path}" for path in sorted(STARSTEER_ROOT_PATHS)
+        if path.lower() != (urlparse(START_URL).path or "").lower()
+    ]
+    queue=deque(seed_urls); seen=set(); failures=[]; pages=0; assets=0
     (OUTPUT/"pages").mkdir(exist_ok=True); (OUTPUT/"assets").mkdir(exist_ok=True)
     async with async_playwright() as p:
         browser=await p.chromium.launch(headless=True)
@@ -445,7 +474,10 @@ async def main():
                 soup=BeautifulSoup(html,"html.parser")
                 # Collect links before removing navigation/footer: some KB pages
                 # expose their only child-page links in those rendered regions.
-                discovered_hrefs = [(a.get("href"), is_global_navigation_link(a)) for a in soup.find_all("a", href=True)]
+                content_anchors = documentation_anchors(soup)
+                discovered_hrefs = [(a.get("href"), False) for a in content_anchors]
+                if not content_anchors:
+                    print(f"[SCOPE-WARNING] No recognized article-content container on {final_url}; not following page links.", flush=True)
                 for tag in soup(["script","style","noscript","nav","footer"]): tag.decompose()
                 title=(soup.title.get_text(" ",strip=True) if soup.title else final_url)
                 md=to_markdown(str(soup), heading_style="ATX")
