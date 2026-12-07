@@ -39,6 +39,7 @@ jobs:
           MAX_PAGES: ${{ vars.MAX_PAGES || '500' }}
           CRAWL_DELAY: "0.8"
           OUTPUT_DIR: output
+          NODE_OPTIONS: --max-old-space-size=1024
         run: python crawler.py
       - name: Commit crawl output
         if: success()
