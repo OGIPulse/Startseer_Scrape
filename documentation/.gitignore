@@ -2,3 +2,6 @@ assets/
 pages/*.html
 diagnostics/
 *.part
+media_manifest.json
+crawl_state.json
+failed_pages.csv
