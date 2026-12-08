@@ -81,59 +81,97 @@ STARSTEER_ROOT_PATHS = {
     "/best+geosteering+practices",
     "/starsteer+what+s+new",
 }
-def in_starsteer_tree(url: str) -> bool:
-    """Host gate for URLs discovered from StarSteer article-body links.
-
-    Solo KB pages use flat URL paths, so path-prefix filtering would miss valid
-    chapters. Scope is therefore established by the seven explicit seed pages
-    plus links extracted only from recognized documentation-body containers.
-    Global navigation, sidebars, breadcrumbs, and footer links are excluded.
-    """
-    return allowed(url)
-
-def documentation_anchors(soup):
-    """Return links inside the article/document body only; never site-wide navigation."""
-    selectors = (
-        "main", "article", '[role="main"]', "#content", "#main-content",
-        ".wiki-content", ".page-content", ".article-content",
-        ".main-content", ".markdown-body", ".document-content",
-    )
-    roots = []
-    for selector in selectors:
-        try:
-            roots.extend(soup.select(selector))
-        except Exception:
-            pass
-    # Deduplicate nested/overlapping content roots while preserving order.
-    unique = []
-    seen_ids = set()
-    for root in roots:
-        marker = id(root)
-        if marker not in seen_ids:
-            seen_ids.add(marker)
-            unique.append(root)
-    anchors = []
-    seen_anchors = set()
-    for root in unique:
-        for anchor in root.find_all("a", href=True):
-            marker = id(anchor)
-            if marker not in seen_anchors and not is_global_navigation_link(anchor):
-                seen_anchors.add(marker)
-                anchors.append(anchor)
-    return anchors
-
-def is_global_navigation_link(anchor) -> bool:
-    for parent in [anchor, *anchor.parents]:
-        if getattr(parent, "name", None) in {"nav", "header", "footer", "aside"}:
+def is_global_navigation_node(node) -> bool:
+    for parent in [node, *getattr(node, "parents", [])]:
+        if getattr(parent, "name", None) in {"header", "footer", "nav", "aside"}:
             return True
-        role = (getattr(parent, "get", lambda *_: "")("role", "") or "").lower()
-        ident = " ".join([
-            str(getattr(parent, "get", lambda *_: "")("id", "") or ""),
-            " ".join(getattr(parent, "get", lambda *_: "")("class", []) or []),
+        getter = getattr(parent, "get", None)
+        if not getter:
+            continue
+        role = str(getter("role", "") or "").lower()
+        marker = " ".join([
+            str(getter("id", "") or ""),
+            *(str(x) for x in (getter("class", []) or [])),
         ]).lower()
-        if role == "navigation" or any(word in ident for word in ("sidebar", "site-nav", "global-nav", "breadcrumb", "toolbar")):
+        if role == "navigation" or re.search(
+            r"(?:^|[\\s_-])(sidebar|site[-_]?nav|global[-_]?nav|primary[-_]?nav|breadcrumb|toolbar|site[-_]?menu|global[-_]?menu)(?:$|[\\s_-])",
+            marker,
+        ):
             return True
     return False
+
+
+def in_starsteer_tree(url: str) -> bool:
+    """Host gate for links discovered inside a validated StarSteer article body."""
+    if not allowed(url):
+        return False
+    path = (urlparse(url).path or "/").rstrip("/").lower()
+    return path not in {"/", "/solo+status", "/solo+feed", "/projects", "/well+streaming", "/data+sources"}
+
+
+def documentation_anchors(soup):
+    """Score varied Solo Cloud DOM containers and select the strongest article body."""
+    candidates = []
+    for selector in (
+        "article", '[itemprop="articleBody"]', '[role="main"]',
+        ".wiki-content", ".page-content", ".article-content",
+        ".document-content", ".markdown-body", "#main-content", "#content", "main",
+    ):
+        try:
+            candidates.extend(soup.select(selector))
+        except Exception:
+            pass
+    for node in soup.find_all(["div", "section"], limit=2500):
+        if node.find(["h1", "h2", "h3", "p", "table"]) or node.get("itemprop") == "articleBody":
+            candidates.append(node)
+
+    unique, seen_ids = [], set()
+    for node in candidates:
+        if id(node) not in seen_ids and not is_global_navigation_node(node):
+            seen_ids.add(id(node))
+            unique.append(node)
+
+    scored = []
+    for node in unique:
+        text_len = len(node.get_text(" ", strip=True))
+        paragraphs = len(node.find_all("p"))
+        headings = len(node.find_all(["h1", "h2", "h3", "h4"]))
+        tables = len(node.find_all("table"))
+        images = len(node.find_all("img"))
+        anchors = [a for a in node.find_all("a", href=True) if not is_global_navigation_node(a)]
+        link_chars = sum(len(a.get_text(" ", strip=True)) for a in anchors)
+        ident = " ".join([
+            str(node.get("id", "") or ""),
+            " ".join(str(x) for x in (node.get("class", []) or [])),
+            str(node.get("itemprop", "") or ""),
+        ]).lower()
+        semantic_bonus = 1800 if re.search(r"(article|document|wiki|markdown|content|page-body|pagebody|knowledge)", ident) else 0
+        score = (
+            min(text_len, 12000) + paragraphs * 180 + headings * 260
+            + tables * 220 + images * 70 + semantic_bonus
+            - len(anchors) * 18 - min(link_chars, 3000) * 0.15
+        )
+        if text_len < 80 and paragraphs == 0 and headings == 0:
+            continue
+        scored.append((score, node, {
+            "tag": node.name, "id": node.get("id"), "classes": node.get("class", []),
+            "text_chars": text_len, "paragraphs": paragraphs, "headings": headings,
+            "tables": tables, "images": images, "body_links": len(anchors),
+            "score": round(score, 2),
+        }))
+    if not scored:
+        return None, [], {"selected": None, "candidates": []}
+    scored.sort(key=lambda item: item[0], reverse=True)
+    _, root, selected = scored[0]
+    anchors = [a for a in root.find_all("a", href=True) if not is_global_navigation_node(a)]
+    return root, anchors, {
+        "selected": selected,
+        "candidates": [item[2] for item in scored[:12]],
+        "sample_links": [
+            {"text": a.get_text(" ", strip=True)[:180], "href": a.get("href")}
+            for a in anchors[:100]
+        ],
+    }
 
 async def auth_frames(page):
     """Return the top-level page and all current child frames."""
@@ -461,10 +499,15 @@ async def main():
     if state_file.exists():
         try:
             saved_state = json.loads(state_file.read_text(encoding="utf-8"))
-            queue = deque(saved_state.get("queue", []))
-            queue.extend(saved_state.get("retry", []))
-            seen = set(saved_state.get("seen", []))
-            print(f"[RESUME] Restoring crawl checkpoint: {len(seen)} visited URLs, {len(queue)} queued URLs.", flush=True)
+            if saved_state.get("scope_version") != 2:
+                print("[RESUME-RESET] Discarding old host-wide checkpoint and restarting from the seven StarSteer seeds.", flush=True)
+                queue = deque(seed_urls)
+                seen = set()
+            else:
+                queue = deque(saved_state.get("queue", []))
+                queue.extend(saved_state.get("retry", []))
+                seen = set(saved_state.get("seen", []))
+                print(f"[RESUME] Restoring scope-v2 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
         except Exception as exc:
             print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the seven seed sections.", flush=True)
             queue = deque(seed_urls); seen = set()
@@ -528,28 +571,54 @@ async def main():
                     continue
                 html=await page.content()
                 soup=BeautifulSoup(html,"html.parser")
-                # Collect links before removing navigation/footer: some KB pages
-                # expose their only child-page links in those rendered regions.
-                content_anchors = documentation_anchors(soup)
-                discovered_hrefs = [(a.get("href"), False) for a in content_anchors]
-                if not content_anchors:
-                    print(f"[SCOPE-WARNING] No recognized article-content container on {final_url}; not following page links.", flush=True)
-                for tag in soup(["script","style","noscript","nav","footer"]): tag.decompose()
-                title=(soup.title.get_text(" ",strip=True) if soup.title else final_url)
-                md=to_markdown(str(soup), heading_style="ATX")
                 stem=safe_name(final_url)
-                (OUTPUT/"pages"/(stem+".md")).write_text(f"# {title}\n\nSource: {final_url}\n\n{md}",encoding="utf-8")
-                (OUTPUT/"pages"/(stem+".html")).write_text(html,encoding="utf-8")
-                # Only mark the page visited after both page copies are persisted.
+                content_root, content_anchors, scope_audit = documentation_anchors(soup)
+                diagnostics_dir = OUTPUT / "diagnostics"
+                diagnostics_dir.mkdir(parents=True, exist_ok=True)
+                (diagnostics_dir / f"scope_{stem}.json").write_text(
+                    json.dumps({
+                        "requested_url": url, "final_url": final_url,
+                        "page_title": soup.title.get_text(" ", strip=True) if soup.title else "",
+                        "scope": scope_audit,
+                    }, indent=2), encoding="utf-8",
+                )
+                if content_root is None:
+                    (diagnostics_dir / f"unparsed_{stem}.html").write_text(html, encoding="utf-8")
+                    if url not in page_failures:
+                        page_failures.append(url)
+                    print(f"[SCOPE-ERROR] No trustworthy article body found on {final_url}; raw HTML and DOM audit saved; URL retained for retry.", flush=True)
+                    continue
+
+                article_soup = BeautifulSoup(str(content_root), "html.parser")
+                for tag in article_soup(["script", "style", "noscript", "nav", "header", "footer", "aside"]):
+                    tag.decompose()
+                title = soup.title.get_text(" ", strip=True) if soup.title else final_url
+                article_text = article_soup.get_text(" ", strip=True)
+                if len(article_text) < 80:
+                    (diagnostics_dir / f"unparsed_{stem}.html").write_text(html, encoding="utf-8")
+                    if url not in page_failures:
+                        page_failures.append(url)
+                    print(f"[SCOPE-ERROR] Article body on {final_url} is too short to trust; raw HTML retained.", flush=True)
+                    continue
+                md = to_markdown(str(article_soup), heading_style="ATX")
+                (OUTPUT/"pages"/(stem+".md")).write_text(
+                    f"# {title}\\n\\nSource: {final_url}\\n\\n{md}", encoding="utf-8"
+                )
+                (OUTPUT/"pages"/(stem+".html")).write_text(html, encoding="utf-8")
                 seen.add(url)
                 links=[]
-                for href, is_global_nav in discovered_hrefs:
-                    if is_global_nav or not href: continue
-                    target=urldefrag(urljoin(final_url,href))[0]
-                    if target.startswith(SKIP_SCHEMES): continue
-                    ext=Path(urlparse(target).path).suffix.lower()
-                    if in_starsteer_tree(target) and ext not in ATTACHMENTS and target not in seen: queue.append(target)
-                    elif ext in ATTACHMENTS and urlparse(target).scheme=="https":
+                for anchor in content_anchors:
+                    href = anchor.get("href")
+                    if not href:
+                        continue
+                    target = urldefrag(urljoin(final_url, href))[0]
+                    if target.startswith(SKIP_SCHEMES):
+                        continue
+                    ext = Path(urlparse(target).path).suffix.lower()
+                    if in_starsteer_tree(target) and ext not in ATTACHMENTS and target not in seen:
+                        if target not in queue:
+                            queue.append(target)
+                    elif ext in ATTACHMENTS and urlparse(target).scheme == "https":
                         links.append(target)
                 for i, asset_url in enumerate(dict.fromkeys(links)):
                     try:
@@ -560,7 +629,7 @@ async def main():
                 # Download embedded images, responsive image candidates, video/audio
                 # sources and poster frames in addition to linked attachments.
                 media_urls = set()
-                for tag in soup.find_all(["img", "source", "video", "audio"]):
+                for tag in article_soup.find_all(["img", "source", "video", "audio"]):
                     for attr in ("src", "poster"):
                         value = tag.get(attr)
                         if value:
