@@ -1,0 +1,199 @@
+{
+  "requested_url": "https://kb.solo.cloud/5.+Introduction+to+Geosteering",
+  "final_url": "https://kb.solo.cloud/5.+Introduction+to+Geosteering",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageContentContainer"
+      ],
+      "text_chars": 19281,
+      "paragraphs": 85,
+      "headings": 8,
+      "tables": 0,
+      "images": 16,
+      "body_links": 1,
+      "score": 32280.8
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 19281,
+        "paragraphs": 85,
+        "headings": 8,
+        "tables": 0,
+        "images": 16,
+        "body_links": 1,
+        "score": 32280.8
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 19281,
+        "paragraphs": 85,
+        "headings": 8,
+        "tables": 0,
+        "images": 16,
+        "body_links": 1,
+        "score": 32280.8
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 19281,
+        "paragraphs": 85,
+        "headings": 8,
+        "tables": 0,
+        "images": 16,
+        "body_links": 1,
+        "score": 32280.8
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 19394,
+        "paragraphs": 85,
+        "headings": 8,
+        "tables": 0,
+        "images": 16,
+        "body_links": 5,
+        "score": 32198.9
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 36197,
+        "paragraphs": 85,
+        "headings": 8,
+        "tables": 0,
+        "images": 16,
+        "body_links": 628,
+        "score": 18746.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 36835,
+        "paragraphs": 85,
+        "headings": 8,
+        "tables": 0,
+        "images": 17,
+        "body_links": 647,
+        "score": 18474.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 36757,
+        "paragraphs": 85,
+        "headings": 8,
+        "tables": 0,
+        "images": 17,
+        "body_links": 647,
+        "score": 18474.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "two-equal"
+        ],
+        "text_chars": 2825,
+        "paragraphs": 11,
+        "headings": 0,
+        "tables": 0,
+        "images": 4,
+        "body_links": 0,
+        "score": 5085.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 2825,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 4625.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 2825,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 4625.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 1304,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 1664.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 1304,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 1664.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "DATA.zip",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1019117608/DATA.zip?version=1&modificationDate=1552800577092&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

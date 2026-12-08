@@ -1,0 +1,205 @@
+{
+  "requested_url": "https://kb.solo.cloud/StarSteer",
+  "final_url": "https://kb.solo.cloud/StarSteer",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 616,
+      "paragraphs": 13,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 10,
+      "score": 4536.1
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 616,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 10,
+        "score": 4536.1
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 564,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 8,
+        "score": 4524.3
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 564,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 8,
+        "score": 4524.3
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 564,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 8,
+        "score": 4524.3
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 564,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 8,
+        "score": 2724.3
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 564,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 8,
+        "score": 2724.3
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 564,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 8,
+        "score": 2724.3
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17419,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 633,
+        "score": 2496.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 18057,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 652,
+        "score": 2224.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17979,
+        "paragraphs": 13,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 652,
+        "score": 2224.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "https://software.rogii.com/starsteer/StarSteer.zip",
+        "href": "https://software.rogii.com/starsteer/StarSteer.zip"
+      },
+      {
+        "text": "https://software.rogii.com/starsteer/StarSteer.FlexNet.zip",
+        "href": "https://software.rogii.com/starsteer/StarSteer.FlexNet.zip"
+      },
+      {
+        "text": "Quick Start Guide",
+        "href": "/StarSteer+Quick+Start+Guide"
+      },
+      {
+        "text": "Help Manual",
+        "href": "/StarSteer+Manual"
+      },
+      {
+        "text": "Python Script Database",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "3rd Thursday Webinar Recordings",
+        "href": "/Webinar+Recordings"
+      },
+      {
+        "text": "Best GeoSteering Practices",
+        "href": "/Best+Geosteering+Practices"
+      },
+      {
+        "text": "StarSteer Release Notes",
+        "href": "/StarSteer+What+s+new"
+      }
+    ]
+  }
+}

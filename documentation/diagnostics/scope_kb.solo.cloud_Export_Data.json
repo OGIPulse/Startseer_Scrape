@@ -1,0 +1,179 @@
+{
+  "requested_url": "https://kb.solo.cloud/Export+Data",
+  "final_url": "https://kb.solo.cloud/Export+Data",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 458,
+      "paragraphs": 2,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 18,
+      "score": 2231.45
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 458,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 18,
+        "score": 2231.45
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 369,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 14,
+        "score": 2223.6
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 369,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 14,
+        "score": 2223.6
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17261,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 641,
+        "score": 372.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17899,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 660,
+        "score": 100.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17821,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 660,
+        "score": 100.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "***Batch Fault Data Export",
+        "href": "/Batch+Fault+Data+Export"
+      },
+      {
+        "text": "Export Log Averages",
+        "href": "/Export+Log+Averages"
+      },
+      {
+        "text": "Export logs",
+        "href": "/Export+logs"
+      },
+      {
+        "text": "Export well plan",
+        "href": "/Export+well+plan"
+      },
+      {
+        "text": "Export wells",
+        "href": "/Export+wells"
+      },
+      {
+        "text": "Log export - One file per well",
+        "href": "/Log+export+-+One+file+per+well"
+      },
+      {
+        "text": "Export Image log to LAS",
+        "href": "/Export+Image+log+to+LAS"
+      },
+      {
+        "text": "Universal Interpretation Export",
+        "href": "/Universal+Interpretation+Export"
+      },
+      {
+        "text": "Export Grid's in EarthVision format.",
+        "href": "/Export+Grid+s+in+EarthVision+format."
+      },
+      {
+        "text": "***Export Earth Model (Petrel points with attributes)",
+        "href": "/Export+Earth+Model+Petrel+points+with+attributes"
+      },
+      {
+        "text": "***Export Dynamic Logs",
+        "href": "/Export+Dynamic+Logs"
+      },
+      {
+        "text": "***Export Grids in Zmap Format",
+        "href": "/Export+Grids+in+Zmap+Format"
+      },
+      {
+        "text": "Export Typewells Data",
+        "href": "/Export+Typewells+Data"
+      },
+      {
+        "text": "***Export Earth Model segy",
+        "href": "/Export+Earth+Model+segy"
+      }
+    ]
+  }
+}

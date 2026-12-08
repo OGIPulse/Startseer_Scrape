@@ -1,0 +1,167 @@
+{
+  "requested_url": "https://kb.solo.cloud/Data+Analysis",
+  "final_url": "https://kb.solo.cloud/Data+Analysis",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 409,
+      "paragraphs": 2,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 15,
+      "score": 2243.65
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 409,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 15,
+        "score": 2243.65
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 318,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 11,
+        "score": 2233.8
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 318,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 11,
+        "score": 2233.8
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17212,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 638,
+        "score": 426.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17850,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 657,
+        "score": 154.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17772,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 657,
+        "score": 154.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Competitor Well Placement Analysis",
+        "href": "/Competitor+Well+Placement+Analysis"
+      },
+      {
+        "text": "Zone Log from Topset",
+        "href": "/Zone+Log+from+Topset"
+      },
+      {
+        "text": "Zone Log",
+        "href": "/Zone+Log"
+      },
+      {
+        "text": "***Average Wellbore Distance to Horizon",
+        "href": "/Average+Wellbore+Distance+to+Horizon"
+      },
+      {
+        "text": "***Blocked Log Input Completion Stage Scripts",
+        "href": "/Blocked+Log+Input+Completion+Stage+Scripts"
+      },
+      {
+        "text": "***Zone Statistics From Well Plan",
+        "href": "/Zone+Statistics+From+Well+Plan"
+      },
+      {
+        "text": "In zone score histogram",
+        "href": "/In+zone+score+histogram"
+      },
+      {
+        "text": "***Well Data Quality Summary",
+        "href": "/Well+Data+Quality+Summary"
+      },
+      {
+        "text": "Center to Center (C2C) Quick Look",
+        "href": "/Center+to+Center+C2C+Quick+Look"
+      },
+      {
+        "text": "Zone net to gross",
+        "href": "/Zone+net+to+gross"
+      },
+      {
+        "text": "***Well Data Quality Summary",
+        "href": "/Well+Data+Quality+Summary"
+      }
+    ]
+  }
+}

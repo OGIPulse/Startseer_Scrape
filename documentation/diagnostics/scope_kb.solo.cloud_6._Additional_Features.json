@@ -1,0 +1,159 @@
+{
+  "requested_url": "https://kb.solo.cloud/6.+Additional+Features",
+  "final_url": "https://kb.solo.cloud/6.+Additional+Features",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 304,
+      "paragraphs": 10,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 13,
+      "score": 3631.45
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 304,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 13,
+        "score": 3631.45
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 210,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 9,
+        "score": 3617.7
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 210,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 9,
+        "score": 3617.7
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17107,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 636,
+        "score": 1902.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17745,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 655,
+        "score": 1630.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17667,
+        "paragraphs": 10,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 655,
+        "score": 1630.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "StarSteer Manual",
+        "href": "/StarSteer+Manual"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "6.1 Pseudo Typewell",
+        "href": "/6.1+Pseudo+Typewell"
+      },
+      {
+        "text": "6.2 Reporting and print to PDF",
+        "href": "/6.2+Reporting+and+print+to+PDF"
+      },
+      {
+        "text": "6.3 Python Calculator",
+        "href": "/6.3+Python+Calculator"
+      },
+      {
+        "text": "6.4 Well Planing",
+        "href": "/6.4+Well+Planning"
+      },
+      {
+        "text": "6.5 Global Objects Template",
+        "href": "/6.5+Global+Object+Template"
+      },
+      {
+        "text": "6.6 Tips and Tricks",
+        "href": "/6.6+Tips+and+Tricks"
+      },
+      {
+        "text": "6.7 Well Workspaces",
+        "href": "/6.7+Well+Workspaces"
+      },
+      {
+        "text": "6.8 Custom Palettes",
+        "href": "/6.8+Custom+Palettes"
+      },
+      {
+        "text": "6.9 Coordinate System Conversion",
+        "href": "https://starsteer.atlassian.net/wiki/x/BoDmUQE"
+      }
+    ]
+  }
+}

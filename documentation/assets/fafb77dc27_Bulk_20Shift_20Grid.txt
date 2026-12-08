@@ -1,0 +1,22 @@
+# Grid Bulk Shift V 1.0 01/01/2020 Author AP
+
+# ***Requirements***
+# Minimum StarSteer Requirements StarSteer: 2019.4.38
+# Minimum Python Library Requirements: none
+
+# ***Description***
+# This script shifts the Z value of a given grid by a set amount. Positive Shift Values will increase the Z-value (i.e. higher elevation in the case of a Structural surface) while Negative Shift Values will decrease the Z-value. This script outputs a new shifted Grid, and leaves the original input Grid unchanged.
+
+# ***Input Data Requirements***
+# structure grid
+
+#Input
+InputGridName = "Structure_map"			#Define Grid to be shifted
+shiftVal = -50					#Define Shift Value
+
+#Output
+outputGridName = "Structure_Shifted"			#Define name of output Grid
+
+#Script
+InputGrid1 = Grids[InputGridName]
+Grids.create(outputGridName, InputGrid1 + shiftVal)	#Create shifted Grid

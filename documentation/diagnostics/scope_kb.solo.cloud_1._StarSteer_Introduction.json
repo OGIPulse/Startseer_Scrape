@@ -1,0 +1,298 @@
+{
+  "requested_url": "https://kb.solo.cloud/1.+StarSteer+Introduction",
+  "final_url": "https://kb.solo.cloud/1.+StarSteer+Introduction",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 2282,
+      "paragraphs": 6,
+      "headings": 2,
+      "tables": 0,
+      "images": 0,
+      "body_links": 26,
+      "score": 5137.95
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 2282,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 26,
+        "score": 5137.95
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 2174,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 22,
+        "score": 5111.85
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 2174,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 22,
+        "score": 5111.85
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 2174,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 22,
+        "score": 5111.85
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "two-equal"
+        ],
+        "text_chars": 2174,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 22,
+        "score": 3311.85
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 2174,
+        "paragraphs": 5,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 22,
+        "score": 3131.85
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 2174,
+        "paragraphs": 5,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 22,
+        "score": 3131.85
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 19085,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 0,
+        "body_links": 649,
+        "score": 1468.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 19723,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 1,
+        "body_links": 668,
+        "score": 1196.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 19645,
+        "paragraphs": 6,
+        "headings": 2,
+        "tables": 0,
+        "images": 1,
+        "body_links": 668,
+        "score": 1196.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 0,
+        "paragraphs": 1,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 180.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 0,
+        "paragraphs": 1,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 180.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "StarSteer Quick Start Guide",
+        "href": "/StarSteer+Quick+Start+Guide"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Geosteering Best Practices",
+        "href": "/Best+Geosteering+Practices"
+      },
+      {
+        "text": "Simultaneous Strat/model-based geosteering",
+        "href": "/5.2+Geosteering"
+      },
+      {
+        "text": "Multilog geosteering",
+        "href": "/5.2+Geosteering"
+      },
+      {
+        "text": "Multiwell geosteering",
+        "href": "/5.2+Geosteering"
+      },
+      {
+        "text": "I",
+        "href": "/5.5+Image+Log+Interpretation"
+      },
+      {
+        "text": "mage log integration/interpretation",
+        "href": "/5.5+Image+Log+Interpretation"
+      },
+      {
+        "text": "",
+        "href": "/5.5+Image+Log+Interpretation"
+      },
+      {
+        "text": "Stratigraphic thickness changes",
+        "href": "/5.2+Geosteering"
+      },
+      {
+        "text": "Grid updating on the fly",
+        "href": "/5.6+Mapping"
+      },
+      {
+        "text": "Log calculator",
+        "href": "/6.3+Python+Calculator"
+      },
+      {
+        "text": "Mud logs/Cuttings",
+        "href": "/2.6+Mudlogs"
+      },
+      {
+        "text": "MWD/Wireline logs",
+        "href": "/2.5+Logs"
+      },
+      {
+        "text": "Borehole image logs",
+        "href": "/2.11+Image+Logs"
+      },
+      {
+        "text": "Seismic backdrop",
+        "href": "/2.14+Image"
+      },
+      {
+        "text": "Grids/Geomodels",
+        "href": "/2.18+Grids"
+      },
+      {
+        "text": "Completion stage depths",
+        "href": "/2.+Completions+Data+Integration"
+      },
+      {
+        "text": "Section lines or Land layers",
+        "href": "/2.17+Polygons"
+      },
+      {
+        "text": "StarSteer Introduction",
+        "href": "/1.+StarSteer+Introduction"
+      },
+      {
+        "text": "StarSteer General Overview",
+        "href": "/2.+StarSteer+General+Overview"
+      },
+      {
+        "text": "Project Setup",
+        "href": "/3.+Project+Setup"
+      },
+      {
+        "text": "Typewell Referencing",
+        "href": "/4.+Typewell+Referencing"
+      },
+      {
+        "text": "Geosteering",
+        "href": "/5.+Introduction+to+Geosteering"
+      }
+    ]
+  }
+}

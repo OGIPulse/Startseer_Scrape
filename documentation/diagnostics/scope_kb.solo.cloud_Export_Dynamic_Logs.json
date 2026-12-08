@@ -1,0 +1,131 @@
+{
+  "requested_url": "https://kb.solo.cloud/Export+Dynamic+Logs",
+  "final_url": "https://kb.solo.cloud/Export+Dynamic+Logs",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 629,
+      "paragraphs": 5,
+      "headings": 0,
+      "tables": 0,
+      "images": 2,
+      "body_links": 6,
+      "score": 3349.9
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 629,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 6,
+        "score": 3349.9
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 515,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 1,
+        "score": 3337.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 515,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 1,
+        "score": 3337.0
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17432,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 629,
+        "score": 1268.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 18070,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 3,
+        "body_links": 648,
+        "score": 996.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17992,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 3,
+        "body_links": 648,
+        "score": 996.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Export Data",
+        "href": "/Export+Data"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4222058508/export_dynamic_logs.ssscript?version=2&modificationDate=1733252397634&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

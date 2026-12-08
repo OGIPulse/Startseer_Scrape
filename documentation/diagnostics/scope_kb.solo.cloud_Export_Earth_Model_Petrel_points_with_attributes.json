@@ -1,0 +1,131 @@
+{
+  "requested_url": "https://kb.solo.cloud/Export+Earth+Model+Petrel+points+with+attributes",
+  "final_url": "https://kb.solo.cloud/Export+Earth+Model+Petrel+points+with+attributes",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 258,
+      "paragraphs": 5,
+      "headings": 0,
+      "tables": 0,
+      "images": 1,
+      "body_links": 6,
+      "score": 2908.9
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 258,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 6,
+        "score": 2908.9
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 113,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 2865.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 113,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 2865.0
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17061,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 629,
+        "score": 1198.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17699,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 926.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17621,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 926.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Export Data",
+        "href": "/Export+Data"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4208296270/export_em_petrel_points_with_attributes.ssscript?version=2&modificationDate=1760452597913&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

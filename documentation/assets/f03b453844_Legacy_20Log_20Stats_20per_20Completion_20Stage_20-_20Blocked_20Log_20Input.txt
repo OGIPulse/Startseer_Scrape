@@ -1,0 +1,136 @@
+#Description --- This script takes as input a Blocked Log representing Stage Depths (created using the StarSteer Completions Design Template) and another Log with a measured property (such as GR or ROP). It then uses the depths referenced in the Stage Depths Log to calculate the Average of the second Log property across those depths.
+#The script outputs a new Blocked Log with the Block width representing Stage Depths and the average property as the height of the Block. The script also outputs a .csv file with the average property value on a per stage basis - as per convention, the output spreadsheet assumes the Toe Stage is Stage 1, with the Heel Stage being the last one.
+#Please note that some slight errors due to rounding of stage depths may occur!
+
+import math
+import numpy as np
+
+#Input
+InputWellName = ActiveLateralName
+StageLogName = "Stages"				#USER DEFINE Stage Depths Log created using Rogii Template
+PropLogName = "ROP"					#USER DEFINE Property Log for analysis
+Units = 1						#USER DEFINE 1 --> Imperial or 0 --> Metric
+
+#Output
+filePath = "C:/Users/Andrei/Desktop/Test/"				#USER DEFINE Output path for spreadsheet. Please be sure to use "/" instead of "\" and include an extra forward slash at the end of the file path
+
+OutputLogName = "Average_" + PropLogName + "_Block Curve"
+
+#Script
+#Create dummy log to use for resampling to constant sample rate
+def dummyLog(u, log):
+	temp = Log()
+
+	if u == 1:
+		for md in range(stageIntervals[totalStages][0], stageIntervals[1][1] + 1):
+			for x in range (0,2):
+				temp.addRow(md + (x*0.5), 0)
+
+	elif u == 0:
+		for md in range(stageIntervals[totalStages][0], stageIntervals[1][1] + 1):
+			for x in range (0,5):
+				temp.addRow(md + (x*0.2), 0)
+
+	return temp
+
+#Get average log value across stage range
+def getAvg(stage, log):
+	startIndex = log.indexByMD[stage[0]]
+	endIndex = log.indexByMD[stage[1]] + 1
+
+	sum = 0
+	count = 0
+
+	for i in range(startIndex, endIndex):
+		if math.isnan(log.value[i]) == False:
+			sum = sum + log.value[i]
+			count = count + 1
+
+	return sum/count
+
+def getStats(stage, log):
+	startIndex = log.indexByMD[stage[0]]
+	endIndex = log.indexByMD[stage[1]] + 1
+
+	array = []
+	for i in range(startIndex, endIndex):
+		if math.isnan(log.value[i]) == False:
+			array.append(log.value[i])
+
+	mean = np.mean(array)
+	stdDev = np.std(array)
+
+	stats = []
+	stats.append(mean)
+	stats.append(mean - stdDev)
+	stats.append(mean + stdDev)
+	stats.append(np.percentile(array, 10))
+	stats.append(np.percentile(array, 50))
+	stats.append(np.percentile(array, 90))
+
+	return stats
+
+InputWell = Wells[InputWellName]
+StageLog = InputWell.Logs[StageLogName]
+PropLog = InputWell.Logs[PropLogName]
+
+fileName = InputWellName + "_Average_" + PropLogName + "_per Stage.csv"
+separator = ","
+outputFile = open(filePath + fileName, 'w')
+
+#Define Stage Intervals
+totalStages = int(len(StageLog)/4)
+
+stageIntervals = {}
+
+i = 0
+stageNum = totalStages
+
+while i <= (len(StageLog) - 1):
+	if(StageLog.value[i] == 0):
+		i = i + 1
+	elif(StageLog.value[i] == 1):
+		stageIntervals[stageNum] = [round(StageLog.md[i]), round(StageLog.md[i + 1])] 
+		i = i + 2
+		stageNum = stageNum - 1 
+
+#Resample Property Log
+dummy = dummyLog(Units, PropLog)
+tempProp = PropLog.copy()
+tempProp.resample(dummy)
+
+#Calculate averages
+stageAverages = {}
+
+for k, v in stageIntervals.items():
+	stageAverages[k] = getAvg(v, tempProp)
+
+stageStats = {}
+
+for k, v in stageIntervals.items():
+	stageStats[k] = getStats(v, tempProp)
+
+#Create output log
+finalLog = Log()
+stageNum = totalStages
+stageCount = 1
+
+while stageCount <= totalStages:
+	finalLog.addRow(StageLog.md[(4 * stageCount) - 4], 0)
+	finalLog.addRow(StageLog.md[(4 * stageCount) - 3], stageAverages[stageNum])
+	finalLog.addRow(StageLog.md[(4 * stageCount) - 2], stageAverages[stageNum])	
+	finalLog.addRow(StageLog.md[(4 * stageCount) - 1], 0)
+
+	stageNum = stageNum - 1
+	stageCount = stageCount + 1
+
+Logs.create(InputWellName, OutputLogName, finalLog)
+
+#Write output file
+outputFile.write("Stage Number" + separator + "Average " + PropLogName + separator + "-1 Standard Deviation" + separator + "+1 Standard Deviation" + separator + "P10" + separator + "P50" + separator + "P90")
+
+for k, v in stageStats.items():
+	outputFile.write("\n")
+	outputFile.write(str(k) + separator + str(v[0]) + separator + str(v[1]) + separator + str(v[2]) + separator + str(v[3]) + separator + str(v[4]) + separator + str(v[5]))
+
+outputFile.close()

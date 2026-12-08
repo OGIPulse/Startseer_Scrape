@@ -1,0 +1,131 @@
+{
+  "requested_url": "https://kb.solo.cloud/Average+Log+Value+per+Well",
+  "final_url": "https://kb.solo.cloud/Average+Log+Value+per+Well",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 287,
+      "paragraphs": 6,
+      "headings": 0,
+      "tables": 0,
+      "images": 1,
+      "body_links": 6,
+      "score": 3117.45
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 287,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 6,
+        "score": 3117.45
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 163,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3095.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 163,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3095.0
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17090,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 629,
+        "score": 1378.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17728,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 1106.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17650,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 1106.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Log Operations",
+        "href": "/Log+Operations"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1742274620/Average%20Log%20Value%20per%20Well.txt?version=1&modificationDate=1650910498892&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

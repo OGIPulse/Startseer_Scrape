@@ -1,0 +1,63 @@
+#***DESCRIPTION*** 
+#This script exports the Fault information from a user defined list of wells into a single spreadsheet.
+#The user must define an Interpretation Key in order to select the correct Interpretation to export faults for.
+#If the Key is not found within any Interpretation name,
+#The last interpretation in the Object Tree for that particular Well will be used.
+
+from functools import partial
+precision = 3
+fmt = partial(round, ndigits = precision)
+
+#***INPUTS***
+WellNames = ["Copy of BT2", "BT2"]		#USER DEFINE Well names to be exported
+InterpretationKey = "1"			#USER DEFINE Interpretation Key
+
+OutputPath = "C:/Users/Andrei/Desktop/Test/"	#USER DEFINE Output folder
+FileName = "FAULTS_EXPORT.csv"		#OPTIONAL USER DEFINE Output file name
+sep = ","
+
+#***SCRIPT***
+f = open(OutputPath + FileName, 'w')
+
+#Write Header
+f.write("API" + sep + "Well Name" + sep + "KB" + sep + "Well VS" + sep + "X Pos" + sep + "Y Pos" + sep + "VS Pos" + sep + "MD" + sep + "INC" + sep + "AZI" + sep + "TVDSS" + sep + "Throw")
+
+wells = []
+allWells = []
+for w in Wells:
+	allWells.append(w.name)
+
+for name in WellNames:
+	if name not in allWells:
+		print (name + " can not be found in your Object Tree, please check the spelling. This well will be skipped for now.")
+		continue
+
+	wells.append(Wells[name])
+
+for well in wells:
+	for interpretation in well.Interpretations:
+		if InterpretationKey in interpretation.name:
+			interp = interpretation
+			break
+	
+		interp = interpretation
+
+	print ("Interpretation used for " + well.name + ":   " + interp.name)
+
+	for seg in interp.Segments:
+		if seg.boundaryType == SegmentBoundaryType.Fault:
+			segMD = seg.MD
+			md = str(fmt(segMD))
+			x = str(fmt(well.valueByMD[segMD].X))
+			y = str(fmt(well.valueByMD[segMD].Y))
+			vs = str(fmt(well.valueByMD[segMD].VS))
+			inc = str(fmt(well.valueByMD[segMD].Incl))
+			az = str(fmt(well.valueByMD[segMD].Az))
+			tvdss = str(fmt(well.valueByMD[segMD].Z))
+
+			f.write("\n")
+			f.write(well.API + sep + well.name + sep + str(fmt(well.KB)) + sep + str(fmt(well.AzimuthVS)) + sep + x + sep + y + sep + vs + sep + md + sep + inc + sep + az + sep + tvdss + sep + str(fmt(seg.throw)))
+
+f.close()
+
+print("Script complete, please check " + OutputPath + " for the output file.")

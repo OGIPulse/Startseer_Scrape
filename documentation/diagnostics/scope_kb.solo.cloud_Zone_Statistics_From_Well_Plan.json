@@ -1,0 +1,135 @@
+{
+  "requested_url": "https://kb.solo.cloud/Zone+Statistics+From+Well+Plan",
+  "final_url": "https://kb.solo.cloud/Zone+Statistics+From+Well+Plan",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 314,
+      "paragraphs": 7,
+      "headings": 1,
+      "tables": 0,
+      "images": 2,
+      "body_links": 7,
+      "score": 3636.6
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 314,
+        "paragraphs": 7,
+        "headings": 1,
+        "tables": 0,
+        "images": 2,
+        "body_links": 7,
+        "score": 3636.6
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 187,
+        "paragraphs": 7,
+        "headings": 1,
+        "tables": 0,
+        "images": 2,
+        "body_links": 2,
+        "score": 3611.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 187,
+        "paragraphs": 7,
+        "headings": 1,
+        "tables": 0,
+        "images": 2,
+        "body_links": 2,
+        "score": 3611.0
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17117,
+        "paragraphs": 7,
+        "headings": 1,
+        "tables": 0,
+        "images": 2,
+        "body_links": 630,
+        "score": 1870.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17755,
+        "paragraphs": 7,
+        "headings": 1,
+        "tables": 0,
+        "images": 3,
+        "body_links": 649,
+        "score": 1598.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17677,
+        "paragraphs": 7,
+        "headings": 1,
+        "tables": 0,
+        "images": 3,
+        "body_links": 649,
+        "score": 1598.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Data Analysis",
+        "href": "/Data+Analysis"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3332603905/zone_statistics_from_well_plan.ssscript?version=2&modificationDate=1733254134232&cacheVersion=1&api=v2"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3332603905/Zone%20statistics%20from%20Well%20Plan.ssscript?version=3&modificationDate=1710513003092&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

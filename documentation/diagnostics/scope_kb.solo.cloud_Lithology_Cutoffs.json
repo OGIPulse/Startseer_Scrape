@@ -1,0 +1,219 @@
+{
+  "requested_url": "https://kb.solo.cloud/Lithology+Cutoffs",
+  "final_url": "https://kb.solo.cloud/Lithology+Cutoffs",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 270,
+      "paragraphs": 6,
+      "headings": 0,
+      "tables": 0,
+      "images": 1,
+      "body_links": 6,
+      "score": 3100.45
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 270,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 6,
+        "score": 3100.45
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 158,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3090.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 158,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3090.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 158,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3090.0
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17073,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 629,
+        "score": 1378.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17711,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 1106.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17633,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 1106.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 158,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 878.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 158,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 878.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 158,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 878.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "two-equal"
+        ],
+        "text_chars": 0,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 412.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 0,
+        "paragraphs": 1,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 232.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Log Operations",
+        "href": "/Log+Operations"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3812458497/Lithology%20cutoffs.ssscript?version=2&modificationDate=1661958387152&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

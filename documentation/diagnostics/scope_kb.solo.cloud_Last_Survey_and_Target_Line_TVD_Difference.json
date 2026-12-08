@@ -1,0 +1,231 @@
+{
+  "requested_url": "https://kb.solo.cloud/Last+Survey+and+Target+Line+TVD+Difference",
+  "final_url": "https://kb.solo.cloud/Last+Survey+and+Target+Line+TVD+Difference",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 399,
+      "paragraphs": 8,
+      "headings": 3,
+      "tables": 0,
+      "images": 4,
+      "body_links": 9,
+      "score": 4526.35
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 399,
+        "paragraphs": 8,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 9,
+        "score": 4526.35
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 265,
+        "paragraphs": 8,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 4,
+        "score": 4493.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 265,
+        "paragraphs": 8,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 4,
+        "score": 4493.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 265,
+        "paragraphs": 8,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 4,
+        "score": 4493.0
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17202,
+        "paragraphs": 8,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 632,
+        "score": 2674.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17840,
+        "paragraphs": 8,
+        "headings": 3,
+        "tables": 0,
+        "images": 5,
+        "body_links": 651,
+        "score": 2402.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17762,
+        "paragraphs": 8,
+        "headings": 3,
+        "tables": 0,
+        "images": 5,
+        "body_links": 651,
+        "score": 2402.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "two-equal"
+        ],
+        "text_chars": 29,
+        "paragraphs": 3,
+        "headings": 3,
+        "tables": 0,
+        "images": 3,
+        "body_links": 3,
+        "score": 1505.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 235,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 1187.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 235,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 1187.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 235,
+        "paragraphs": 5,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 1187.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 15,
+        "paragraphs": 2,
+        "headings": 2,
+        "tables": 0,
+        "images": 2,
+        "body_links": 2,
+        "score": 999.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Drilling",
+        "href": "/Drilling"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443201104/Last%20survey%20and%20Target%20Line%20TVD%20difference.ssscript?version=1&modificationDate=1709647762787&cacheVersion=1&api=v2"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443201104/Release%20Notes%20--%20Last%20Survey%20and%20Target%20Line%20TVD%20Difference.txt?version=1&modificationDate=1591979401733&cacheVersion=1&api=v2"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443201104/Last%20Survey%20and%20Target%20Line%20TVD%20difference.txt?version=3&modificationDate=1650911287077&cacheVersion=1&api=v2"
+      },
+      {
+        "text": "",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443201104/Last%20Survey%20and%20Target%20Line%20TVD%20difference.txt?version=3&modificationDate=1650911287077&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

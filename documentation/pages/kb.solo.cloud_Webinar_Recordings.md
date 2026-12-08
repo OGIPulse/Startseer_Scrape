@@ -1,0 +1,88 @@
+# ROGII | Help Resources
+
+Source: https://kb.solo.cloud/Webinar+Recordings
+
+[StarSteer](/StarSteer)
+
+Join Email List[Submit ticket](https://starsteer.atlassian.net/servicedesk/customer/portal/1)
+
+Kaci Midoun
+
+Webinar Recordings
+
+ROGII U got a refresh, and we now have our very own [webinar channel](https://watch.getcontrast.io/rogii-university)! On our channel you can find recordings of our past events, and sign up for upcoming webinars.
+
+Short on time? Check out the [Webinar Supercuts on Youtube](https://www.youtube.com/playlist?list=PLUmuiHpn_cZ6_Gy3uc93lqurvQTSJRSYh).
+
+Below you will find legacy recordings of webinars in previous years. These webinars are open to all of our users. If you would like to get notified of upcoming webinars, please click the **Join Email List** icon at the top right!
+
+* [StarSteer 2025.3 What's New: January 15, 2026](/StarSteer+2025.3+What+s+New+January+15+2026)
+* [Lightning Round! November 20, 2025](/Lightning+Round+November+20+2025)
+* [Quarterly roundup: Solo New Release Features, Oct 9 2025](/Quarterly+roundup+Solo+New+Release+Features+Oct+9+2025)
+* [StarSteer 2025.2: New Release Features, Sept 18 2025](/StarSteer+2025.2+New+Release+Features+Sept+18+2025)
+* [Steering with Variable Thickness: July 17, 2025](/Steering+with+Variable+Thickness+July+17+2025)
+* [Introducing TLOG, June 19, 2025](/Introducing+TLOG+June+19+2025)
+* [StarSteer 2025.1: New Release Features, May 15 2025](/StarSteer+2025.1+New+Release+Features+May+15+2025)
+* [Lightning Round: Unique Python Scripts, February 6, 2025](/Lightning+Round+Unique+Python+Scripts+February+6+2025)
+* [StarSteer 2024.3: New Release Features, Jan 24, 2025](/StarSteer+2024.3+New+Release+Features+Jan+24+2025)
+* [Lightning Round! Oct 24, 2024](/Lightning+Round+Oct+24+2024)
+* [StarSteer 2024.2: New Release Features, Sept 26, 2024](/StarSteer+2024.2+New+Release+Features+Sept+26+2024)
+* [From Well Plats to Sticks in 3 Clicks - Converting your PDFs to StarSteer Well Plans, July 18 2024](/From+Well+Plats+to+Sticks+in+3+Clicks+-+Converting+your+PDFs+to+StarSteer+Well+Plans+July+18+2024)
+* [How to Quickly Build a Solo Project Using Data Manager & StarSteer June 27, 2024](/How+to+Quickly+Build+a+Solo+Project+Using+Data+Manager+StarSteer+June+27+2024)
+* [StarSteer Geoscience: Unconventional Workflows for Unconventional Thinkers May 16, 2024](/StarSteer+Geoscience+Unconventional+Workflows+for+Unconventional+Thinkers+May+16+2024)
+* [StarSteer 2024.1: New Release Features April 25, 2024](/StarSteer+2024.1+New+Release+Features+April+25+2024)
+* [Dealing with stratigraphic heterogeneity using StarSteer March 28, 2024](/Dealing+with+stratigraphic+heterogeneity+using+StarSteer+March+28+2024)
+* [Advanced Data Manager February 15, 2024](/Advanced+Data+Manager+February+15+2024)
+* [StarSteer New Release Features 2023.3 January 18, 2024](/StarSteer+New+Release+Features+2023.3+January+18+2024)
+* [StarSteer 2023.2 New Release Features : Oct 26, 2023](/StarSteer+2023.2+New+Release+Features+Oct+26+2023)
+* [Featured Geoscience Workflows using StarSteer 2023.1 June 22, 2023](/Featured+Geoscience+Workflows+using+StarSteer+2023.1+June+22+2023)
+* [StarSteer 2023.1 New Release Features May 18, 2023](/StarSteer+2023.1+New+Release+Features+May+18+2023)
+* [StarSteer Workflows: From One Well to the Next](/StarSteer+Workflows+From+One+Well+to+the+Next)
+* [StarSteer 2022.3: New Release Features](/StarSteer+2022.3+New+Release+Features)
+* [Python SDK: Integrating Python with Solo Cloud: Nov 17, 2022](/Python+SDK+Integrating+Python+with+Solo+Cloud+Nov+17+2022)
+* [StarSim: How Rogii's Geosteering simulator is the ultimate training tool: Oct 20, 2022](/StarSim+How+Rogii+s+Geosteering+simulator+is+the+ultimate+training+tool+Oct+20+2022)
+* [StarSteer 2022.2 New Release Features: Aug 25, 2022](/StarSteer+2022.2+New+Release+Features+Aug+25+2022)
+* [Geosteering World Cup 2022 - Preview!: July 21, 2022](/Geosteering+World+Cup+2022+-+Preview+July+21+2022)
+* ["Power-up": Post-drill analytics with Power BI and Solo Connect](/Power-up+Post-drill+analytics+with+Power+BI+and+Solo+Connect)
+* [What's New in StarSteer 2022.1](/What+s+New+in+StarSteer+2022.1)
+* [WITS & WITSML- A Data Journey From The Rig To Your Desktop](/WITS+WITSML-+A+Data+Journey+From+The+Rig+To+Your+Desktop)
+* [StarSteer 2021.3: What's New!](/StarSteer+2021.3+What+s+New)
+* [StarSim: Leveraging the Engine behind the Geosteering World Cup Training, Marketing Material and Game Night](/StarSim+Leveraging+the+Engine+behind+the+Geosteering+World+Cup+Training+Marketing+Material+and+Game+Night)
+* [StarSteer 2021.2: What's New!](/StarSteer+2021.2+What+s+New)
+* [The Variety of Deep Azimuthal Resistivity Measurements and Independent Stochastic Inversion](/The+Variety+of+Deep+Azimuthal+Resistivity+Measurements+and+Independent+Stochastic+Inversion)
+* [Correlation Panel: More Than Picking Tops](/Correlation+Panel+More+Than+Picking+Tops)
+* [Using StarSteer's Vendor-Independent Resistivity in Australia](/Using+StarSteer+s+Vendor-Independent+Resistivity+in+Australia)
+* [Rogii's Machine Learning: Moving past buzzwords](/Rogii+s+Machine+Learning+Moving+past+buzzwords)
+* [StarSteer 2020.4: New Release Features](/StarSteer+2020.4+New+Release+Features)
+* [Geosteering Decision Insights from the 2020 World Cup](/Geosteering+Decision+Insights+from+the+2020+World+Cup)
+* [Geosteering World Cup - FAQ](/Geosteering+World+Cup+-+FAQ)
+* [StarFrac Sneak Preview: Oct 15th 2020](/StarFrac+Sneak+Preview+Oct+15th+2020)
+* [StarSteer 2020.3 New Release Features: Sept 17th 2020](/StarSteer+2020.3+New+Release+Features+Sept+17th+2020)
+* [All Models Are Wrong, but Some Models Are Useful: StarSteering with Seismic Data - August 20, 2020](/All+Models+Are+Wrong+but+Some+Models+Are+Useful+StarSteering+with+Seismic+Data+-+August+20+2020)
+* [Modern geosteering techniques for unconventional shale gas and Coal Seam Gas: A case study into the Amungee NW-1H in the Beetaloo Sub-Basin, Australia: Aug 11, 2020 Special Webinar](/Modern+geosteering+techniques+for+unconventional+shale+gas+and+Coal+Seam+Gas+A+case+study+into+the+Amungee+NW-1H+in+the+Beetaloo+Sub-Basin+Australia+Aug+11+2020+Special+Webinar)
+* [De-Silo Your Data With Solo Connect: July 16th, 2020](/De-Silo+Your+Data+With+Solo+Connect+July+16th+2020)
+* [StarSteer 2020.2 New Release Features: June 18, 2020](/StarSteer+2020.2+New+Release+Features+June+18+2020)
+* [Vendor-Neutral Resistivity Modeling Case Studies - Special Webinar June 11 2020](/Vendor-Neutral+Resistivity+Modeling+Case+Studies+-+Special+Webinar+June+11+2020)
+* [Science Time! Using StarSteer for science and analytic projects May 21, 2020](/Science+Time+Using+StarSteer+for+science+and+analytic+projects+May+21+2020)
+* [Data Science for Geologists: April 16, 2020](/Data+Science+for+Geologists+April+16+2020)
+* [Bulk Loading Wells and Assisted Geosteering 3.0: March 19, 2020](/Bulk+Loading+Wells+and+Assisted+Geosteering+3.0+March+19+2020)
+* [Bulk Data Loading, Competitor Analyses: February 27, 2020](/Bulk+Data+Loading+Competitor+Analyses+February+27+2020)
+* [StarSim, Geosteering Simulator: January 16, 2020](/StarSim+Geosteering+Simulator+January+16+2020)
+* [StarSteer 2019.4 New Release Features and Overview: Nov 21, 2019](/StarSteer+2019.4+New+Release+Features+and+Overview+Nov+21+2019)
+* [Where in the World Is My Well? Coordinate Systems, Projections, Convergence Angles, and Datums in StarSteer: Sept 19th, 2019](/Where+in+the+World+Is+My+Well+Coordinate+Systems+Projections+Convergence+Angles+and+Datums+in+StarSteer+Sept+19th+2019)
+* [Starsteer 2019.3 New Features Overview: July 18th, 2019](/Starsteer+2019.3+New+Features+Overview+July+18th+2019)
+* [Python, Cloud, and Machine Learning: Taking StarSteer efficiency to the next level!](/Python+Cloud+and+Machine+Learning+Taking+StarSteer+efficiency+to+the+next+level)
+* [Introduction to StarSteer for Summer Interns.](/Introduction+to+StarSteer+for+Summer+Interns.)
+* [Well Planning in StarSteer.](/Well+Planning+in+StarSteer.)
+* [Hidden Tricks in StarSteer.](/Hidden+Tricks+in+StarSteer.)
+* [Python Webinar.](/Python+Webinar.)
+* [StarSteer's New Features Investigated.](/StarSteer+s+New+Features+Investigated.)
+* [Differing Workflows for Landing a Well in StarSteer.](/Differing+Workflows+for+Landing+a+Well+in+StarSteer.)
+* [Data Integration for Completions Optimization in StarSteer.](/Data+Integration+for+Completions+Optimization+in+StarSteer.)
+* [Grids and Maps in StarSteer.](/Grids+and+Maps+in+StarSteer.)
+* [The Future is Here and It is SOLO.](/The+Future+is+Here+and+It+is+SOLO.)
+* [Thickness Changes in the Vertical.](/Thickness+Changes+in+the+Vertical.)
+* [Version 2018.2 Release Webinar.](/Version+2018.2+Release+Webinar.)
+* [Using Predictive Models to Enhance Forecasting Workflows and Optimize Asset Planning](/Using+Predictive+Models+to+Enhance+Forecasting+Workflows+and+Optimize+Asset+Planning)
+* [What's New In StarSteer 2021.1](/What+s+New+In+StarSteer+2021.1)
+* [A to Z - A Workflow From Spud to TD in Solo: April 21, 2022](/A+to+Z+-+A+Workflow+From+Spud+to+TD+in+Solo+April+21+2022)

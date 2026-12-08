@@ -1,0 +1,219 @@
+{
+  "requested_url": "https://kb.solo.cloud/Mechanical+specific+energy",
+  "final_url": "https://kb.solo.cloud/Mechanical+specific+energy",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 561,
+      "paragraphs": 8,
+      "headings": 0,
+      "tables": 0,
+      "images": 1,
+      "body_links": 6,
+      "score": 3744.85
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 561,
+        "paragraphs": 8,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 6,
+        "score": 3744.85
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 446,
+        "paragraphs": 8,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3730.5
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 446,
+        "paragraphs": 8,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3730.5
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 446,
+        "paragraphs": 8,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 1,
+        "score": 3730.5
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17364,
+        "paragraphs": 8,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 629,
+        "score": 1738.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 446,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 1500.5
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 446,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 1500.5
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 446,
+        "paragraphs": 6,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 1500.5
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 18002,
+        "paragraphs": 8,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 1466.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17924,
+        "paragraphs": 8,
+        "headings": 0,
+        "tables": 0,
+        "images": 2,
+        "body_links": 648,
+        "score": 1466.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 0,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 0,
+        "score": 430.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 0,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 0,
+        "score": 430.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Drilling",
+        "href": "/Drilling"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "https://www.osti.gov/scitech/servlets/purl/1060223",
+        "href": "https://www.osti.gov/scitech/servlets/purl/1060223"
+      }
+    ]
+  }
+}

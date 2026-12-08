@@ -1,0 +1,131 @@
+{
+  "requested_url": "https://kb.solo.cloud/Continuous+Inclination",
+  "final_url": "https://kb.solo.cloud/Continuous+Inclination",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 411,
+      "paragraphs": 3,
+      "headings": 1,
+      "tables": 0,
+      "images": 0,
+      "body_links": 6,
+      "score": 2890.25
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 411,
+        "paragraphs": 3,
+        "headings": 1,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 2890.25
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 300,
+        "paragraphs": 3,
+        "headings": 1,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 2879.9
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 300,
+        "paragraphs": 3,
+        "headings": 1,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 2879.9
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17214,
+        "paragraphs": 3,
+        "headings": 1,
+        "tables": 0,
+        "images": 0,
+        "body_links": 629,
+        "score": 1028.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17852,
+        "paragraphs": 3,
+        "headings": 1,
+        "tables": 0,
+        "images": 1,
+        "body_links": 648,
+        "score": 756.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17774,
+        "paragraphs": 3,
+        "headings": 1,
+        "tables": 0,
+        "images": 1,
+        "body_links": 648,
+        "score": 756.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Drilling",
+        "href": "/Drilling"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Sample Project",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443365066/cont_inclin_sample.zip?version=1&modificationDate=1589318254888&cacheVersion=1&api=v2"
+      }
+    ]
+  }
+}

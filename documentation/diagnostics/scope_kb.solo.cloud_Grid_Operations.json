@@ -1,0 +1,139 @@
+{
+  "requested_url": "https://kb.solo.cloud/Grid+Operations",
+  "final_url": "https://kb.solo.cloud/Grid+Operations",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 186,
+      "paragraphs": 2,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 8,
+      "score": 2179.35
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 186,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 8,
+        "score": 2179.35
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 93,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 4,
+        "score": 2167.5
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 93,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 4,
+        "score": 2167.5
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 16989,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 631,
+        "score": 552.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17627,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 650,
+        "score": 280.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17549,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 650,
+        "score": 280.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "***Bulk Shift Grid",
+        "href": "/Bulk+Shift+Grid"
+      },
+      {
+        "text": "***Grid with constant z",
+        "href": "/Grid+with+constant+z"
+      },
+      {
+        "text": "***Isochore map from Grids",
+        "href": "/Isochore+map+from+Grids"
+      },
+      {
+        "text": "Fluid contact from Grid",
+        "href": "/Fluid+contact+from+Grid"
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "requested_url": "https://kb.solo.cloud/Competitor+Well+Placement+Analysis",
+  "final_url": "https://kb.solo.cloud/Competitor+Well+Placement+Analysis",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 949,
+      "paragraphs": 4,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 6,
+      "score": 3347.2
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 949,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 3347.2
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 821,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 3320.6
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 821,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 3320.6
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17752,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 629,
+        "score": 948.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 18390,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 648,
+        "score": 676.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 18312,
+        "paragraphs": 4,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 648,
+        "score": 676.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Python Script Database /",
+        "href": "/Python+Script+Database"
+      },
+      {
+        "text": "Data Analysis",
+        "href": "/Data+Analysis"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Gun Barrel plots",
+        "href": "/Gun+Barrel+plot"
+      }
+    ]
+  }
+}

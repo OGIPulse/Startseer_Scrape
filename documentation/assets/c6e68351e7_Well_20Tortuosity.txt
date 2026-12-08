@@ -1,0 +1,39 @@
+# Well Tortuosity V 1.0 01/01/2020 Author AP
+# https://rogii.com/kb/***Well+Tortuosity
+
+# ***Requirements***
+# Minimum StarSteer Requirements StarSteer: 2019.4.38
+# Minimum Python Library Requirements: PythonLibrariesforStarSteer2019.4.1 https://software.rogii.com/Python/PythonLibrariesforStarSteer2020.2.zip
+
+# ***Description***
+# This script outputs a new Log that represents the cumulative Well Tortuosity at any point along the lateral. This is calculated by dividing the As Drilled Length of the wellbore by the shortest straight line distance - a value of 1 means a perfectly straight line, the more tortuous the well path, the more the value will be greater than 1. This script also outputs the final Tortuosity at the end of the wellbore as a value in the console.
+
+# ***Input Data Requirements***
+# Well Survey data
+
+import math
+
+#Input
+startMD = 11881				#User Define startMD for Analysis
+InputWellName = ActiveLateralName
+
+#Output
+OutputLogName = InputWellName + "_Tortuosity"
+
+#Script
+InputWell = Wells[InputWellName]
+
+endMD = InputWell[len(InputWell)-1].MD
+
+startX = InputWell.valueByMD[startMD].X
+startY = InputWell.valueByMD[startMD].Y
+startZ = InputWell.valueByMD[startMD].Z
+
+tempLog = Log()
+
+for md in range (int(startMD)+1, int(endMD)+1):
+	distance = math.sqrt((InputWell.valueByMD[md].X - startX)**2 + (InputWell.valueByMD[md].Y - startY)**2 + (InputWell.valueByMD[md].Z - startZ)**2)
+	tempLog.addRow(md, ((md-startMD)/distance))
+		
+Logs.create(InputWellName, OutputLogName, tempLog) 
+print("Well Tortuosity: ", tempLog.value[len(tempLog)-1])	

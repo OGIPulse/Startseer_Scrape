@@ -1,0 +1,311 @@
+{
+  "requested_url": "https://kb.solo.cloud/Best+Geosteering+Practices",
+  "final_url": "https://kb.solo.cloud/Best+Geosteering+Practices",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 2637,
+      "paragraphs": 14,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 29,
+      "score": 6322.05
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 2637,
+        "paragraphs": 14,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 29,
+        "score": 6322.05
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 2558,
+        "paragraphs": 14,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 26,
+        "score": 6302.6
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 2558,
+        "paragraphs": 14,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 26,
+        "score": 6302.6
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 2558,
+        "paragraphs": 14,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 26,
+        "score": 6302.6
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 1408,
+        "paragraphs": 7,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 2537.65
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 1408,
+        "paragraphs": 7,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 2537.65
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 1408,
+        "paragraphs": 7,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 2537.65
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 19440,
+        "paragraphs": 14,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 652,
+        "score": 2334.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 20078,
+        "paragraphs": 14,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 671,
+        "score": 2062.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 20000,
+        "paragraphs": 14,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 671,
+        "score": 2062.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 691,
+        "paragraphs": 3,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 5,
+        "score": 1117.75
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 691,
+        "paragraphs": 3,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 5,
+        "score": 1117.75
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Pre-Drill",
+        "href": "/Pre-Drill+Articles"
+      },
+      {
+        "text": "Setting up a master project",
+        "href": "/1.+Setting+up+a+Master+Project"
+      },
+      {
+        "text": "Correcting for a large dip on a deviated typewell",
+        "href": "/2.+Correcting+for+large+bed+dip+on+a+deviated+typewell"
+      },
+      {
+        "text": "Well Planning.",
+        "href": "/3.+Well+Planning+in+StarSteer"
+      },
+      {
+        "text": "Grid North vs True North:\u00a0 Where are my wells? (Article)",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Grid%20North%20vs%20True%20North%20ver%203%20ref%20as%20footer%20posted%20June%2021%202022.docx?version=1&modificationDate=1669650529158&cacheVersion=1&api=v2"
+      },
+      {
+        "text": "Geosteering",
+        "href": "/Geosteering+Articles"
+      },
+      {
+        "text": "Approaches to landing a well in StarSteer",
+        "href": "/1.+Approaches+to+Landing+a+Well+in+StarSteer"
+      },
+      {
+        "text": "Pad Geosteering: Using previously acquired knowledge",
+        "href": "/3.+Well+Planning+in+StarSteer"
+      },
+      {
+        "text": "Communicating Target Changes",
+        "href": "/2.+Communicating+Target+Changes"
+      },
+      {
+        "text": "Geosteering with Image Logs",
+        "href": "/3.+Geosteering+with+Image+Logs"
+      },
+      {
+        "text": "Multilog Geosteering",
+        "href": "/4.+Multi-log+Geosteering"
+      },
+      {
+        "text": "Deviated or Horizontal Typewells",
+        "href": "/6.+Deviated+or+Horizontal+Typewells"
+      },
+      {
+        "text": "Multi-Typewell Best Practices",
+        "href": "/7.+Multi-Typewell+Best+Practices"
+      },
+      {
+        "text": "Creating Sidetracks",
+        "href": "/8.+Creating+Sidetracks"
+      },
+      {
+        "text": "Post-Drill:",
+        "href": "/Post-Drill+Articles"
+      },
+      {
+        "text": "Updating Regional Grids",
+        "href": "/1.+Updating+Regional+Grids+using+Artificial+Control+Points"
+      },
+      {
+        "text": "Completion data integration",
+        "href": "/2.+Completions+Data+Integration"
+      },
+      {
+        "text": "Python Based Post-drill Analytics",
+        "href": "/3.+Python+Based+Post-drill+Completions+Import"
+      },
+      {
+        "text": "Non-drilling uses of StarSteer:",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Non-drilling%20uses.pdf?version=1&modificationDate=1597867016702&cacheVersion=1&api=v2"
+      },
+      {
+        "text": "Completions data integration",
+        "href": "/3.+Python+Based+Post-drill+Completions+Import"
+      },
+      {
+        "text": "How to Videos:",
+        "href": "/How+to+videos+for+users"
+      },
+      {
+        "text": "Multi-Well Import",
+        "href": "/Multiwell+Import"
+      },
+      {
+        "text": "Editing Correlation Line",
+        "href": "/Editing+Well+Correlation+Lines"
+      },
+      {
+        "text": "Creating and customizing horizons in StarSteer",
+        "href": "/Creating+and+customizing+Horizons+in+Starsteer"
+      },
+      {
+        "text": "Making a Report",
+        "href": "/Making+a+Report+in+StarSteer"
+      },
+      {
+        "text": "Admin Panel Roles and Permissions",
+        "href": "/Admin+Panel+Roles+and+Permissions"
+      }
+    ]
+  }
+}
