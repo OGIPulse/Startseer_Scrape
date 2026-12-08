@@ -94,7 +94,7 @@ def is_global_navigation_node(node) -> bool:
             *(str(x) for x in (getter("class", []) or [])),
         ]).lower()
         if role == "navigation" or re.search(
-            r"(?:^|[\\s_-])(sidebar|site[-_]?nav|global[-_]?nav|primary[-_]?nav|breadcrumb|toolbar|site[-_]?menu|global[-_]?menu)(?:$|[\\s_-])",
+            r"(?:^|[\s_-])(sidebar|site[-_]?nav|global[-_]?nav|primary[-_]?nav|breadcrumb|toolbar|site[-_]?menu|global[-_]?menu)(?:$|[\s_-])",
             marker,
         ):
             return True
@@ -602,7 +602,7 @@ async def main():
                     continue
                 md = to_markdown(str(article_soup), heading_style="ATX")
                 (OUTPUT/"pages"/(stem+".md")).write_text(
-                    f"# {title}\\n\\nSource: {final_url}\\n\\n{md}", encoding="utf-8"
+                    f"# {title}\n\nSource: {final_url}\n\n{md}", encoding="utf-8"
                 )
                 (OUTPUT/"pages"/(stem+".html")).write_text(html, encoding="utf-8")
                 seen.add(url)
