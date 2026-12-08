@@ -1,5 +1,5 @@
 from __future__ import annotations
-import asyncio, csv, json, os, re, hashlib, gc
+import asyncio, csv, json, os, re, hashlib, gc, mimetypes
 import aiohttp
 from yarl import URL
 from collections import deque
@@ -212,6 +212,7 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ".xlsx",
                     "application/vnd.openxmlformats-officedocument.presentationml.presentation": ".pptx"
                 }.get(mime.split(";", 1)[0].lower(), "")
+                mime_ext = mime_ext or mimetypes.guess_extension(mime.split(";", 1)[0].lower()) or ""
                 name += mime_ext or ".bin"
 
             directory = OUTPUT / "assets" / category
