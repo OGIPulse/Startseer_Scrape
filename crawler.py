@@ -86,6 +86,8 @@ def classify_asset(url: str, content_type: str = "", disposition: str = "",
         return "video_skipped"
     ext = Path(urlparse(url).path).suffix.lower()
     mime = (content_type or "").split(";", 1)[0].strip().lower()
+    if mime in {"text/html", "application/xhtml+xml"}:
+        return None
     if ext in IMAGE_EXTENSIONS or mime.startswith("image/") or resource_type == "image":
         return "images"
     if ext in FONT_EXTENSIONS or mime.startswith("font/") or "font" in mime or resource_type == "font":
@@ -990,7 +992,9 @@ async def main():
                 seen.add(url)
                 links=[]
                 download_links=[]
-                for anchor in soup.find_all("a"):
+                tree_anchors = navigation_tree_anchors(soup)
+                all_page_anchors = list(dict.fromkeys(content_anchors + tree_anchors))
+                for anchor in all_page_anchors:
                     href = (anchor.get("href") or anchor.get("data-href")
                             or anchor.get("data-url") or anchor.get("data-download-url")
                             or anchor.get("data-file-url") or anchor.get("data-attachment-url"))
@@ -1019,7 +1023,6 @@ async def main():
                         queue.append(target)
 
                 # Capture the entire visible tree even when chapter links are outside the article body.
-                tree_anchors = navigation_tree_anchors(soup)
                 for anchor in tree_anchors:
                     target = urldefrag(urljoin(final_url, anchor.get("href", "")))[0]
                     if in_starsteer_tree(target) and target not in seen and target not in queue:
