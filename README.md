@@ -33,7 +33,7 @@ It follows same-KB article and chapter-tree links and saves rendered HTML plus s
 
 - Images and responsive image variants
 - PDF, Word, Excel, PowerPoint, ZIP and other linked documents/attachments
-- Extensionless downloads identified through response MIME type, `Content-Disposition`, or HTML download attributes
+- Extensionless downloads identified through response MIME type, `Content-Disposition`, download attributes, and download-oriented link metadata
 - CSS, JavaScript, source maps and fonts
 - CSS-referenced images, fonts and imported stylesheets
 - Audio files where they are exposed as help resources
