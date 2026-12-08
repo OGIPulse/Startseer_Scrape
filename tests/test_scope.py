@@ -98,11 +98,13 @@ class StarSteerScopeTests(unittest.TestCase):
         self.assertEqual(crawler.classify_asset("https://cdn.example/lesson.mp4"), "video_skipped")
         self.assertEqual(crawler.classify_asset("https://cdn.example/lesson.webm"), "video_skipped")
         self.assertEqual(crawler.classify_asset("https://cdn.example/master.m3u8"), "video_skipped")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/chunk.ts"), "video_skipped")
         self.assertEqual(crawler.classify_asset("https://cdn.example/segment", "video/mp2t"), "video_skipped")
         self.assertEqual(crawler.classify_asset("https://cdn.example/stream", "application/dash+xml"), "video_skipped")
 
     def test_non_video_help_resources_are_classified(self):
         self.assertEqual(crawler.classify_asset("https://kb.solo.cloud/manual.pdf"), "attachments")
+        self.assertEqual(crawler.classify_asset("https://kb.solo.cloud/inline-file", "application/pdf"), "attachments")
         self.assertEqual(crawler.classify_asset("https://cdn.example/figure.png"), "images")
         self.assertEqual(crawler.classify_asset("https://cdn.example/theme.css"), "web_resources")
         self.assertEqual(crawler.classify_asset("https://cdn.example/app.js"), "web_resources")
