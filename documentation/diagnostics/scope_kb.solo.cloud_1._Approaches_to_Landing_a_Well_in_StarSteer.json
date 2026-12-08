@@ -1,0 +1,267 @@
+{
+  "requested_url": "https://kb.solo.cloud/1.+Approaches+to+Landing+a+Well+in+StarSteer",
+  "final_url": "https://kb.solo.cloud/1.+Approaches+to+Landing+a+Well+in+StarSteer",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 9300,
+      "paragraphs": 47,
+      "headings": 0,
+      "tables": 0,
+      "images": 8,
+      "body_links": 18,
+      "score": 19760.3
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 9300,
+        "paragraphs": 47,
+        "headings": 0,
+        "tables": 0,
+        "images": 8,
+        "body_links": 18,
+        "score": 19760.3
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 9151,
+        "paragraphs": 47,
+        "headings": 0,
+        "tables": 0,
+        "images": 8,
+        "body_links": 13,
+        "score": 19714.35
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 9151,
+        "paragraphs": 47,
+        "headings": 0,
+        "tables": 0,
+        "images": 8,
+        "body_links": 13,
+        "score": 19714.35
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 9151,
+        "paragraphs": 47,
+        "headings": 0,
+        "tables": 0,
+        "images": 8,
+        "body_links": 13,
+        "score": 19714.35
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 26103,
+        "paragraphs": 47,
+        "headings": 0,
+        "tables": 0,
+        "images": 8,
+        "body_links": 641,
+        "score": 9032.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 26741,
+        "paragraphs": 47,
+        "headings": 0,
+        "tables": 0,
+        "images": 9,
+        "body_links": 660,
+        "score": 8760.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 26663,
+        "paragraphs": 47,
+        "headings": 0,
+        "tables": 0,
+        "images": 9,
+        "body_links": 660,
+        "score": 8760.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 1050,
+        "paragraphs": 3,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 1568.1
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 1050,
+        "paragraphs": 3,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 1568.1
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 1050,
+        "paragraphs": 3,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 1568.1
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 923,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 1283.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 923,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 1283.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Best Geosteering Practices /",
+        "href": "/Best+Geosteering+Practices"
+      },
+      {
+        "text": "Geosteering Articles",
+        "href": "/Geosteering+Articles"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Typewell",
+        "href": "/2.4+Typewell"
+      },
+      {
+        "text": "deviated",
+        "href": "/2.+Correcting+for+large+bed+dip+on+a+deviated+typewell"
+      },
+      {
+        "text": "pseudo",
+        "href": "/6.1+Pseudo+Typewell"
+      },
+      {
+        "text": "Typewell log data",
+        "href": "/3.4+Logs"
+      },
+      {
+        "text": "topset",
+        "href": "/3.6+Topset"
+      },
+      {
+        "text": "Drilling Well",
+        "href": "/2.1+Wells"
+      },
+      {
+        "text": "Wells",
+        "href": "/2.1+Wells"
+      },
+      {
+        "text": "pseudo typelogs",
+        "href": "/6.1+Pseudo+Typewell"
+      },
+      {
+        "text": "control points for gridding",
+        "href": "/5.6+Mapping"
+      },
+      {
+        "text": "G",
+        "href": "/3.11+Grid"
+      },
+      {
+        "text": "rids",
+        "href": "/2.18+Grids"
+      },
+      {
+        "text": "Additional logs",
+        "href": "/3.4+Logs"
+      },
+      {
+        "text": "Well Planning in StarSteer",
+        "href": "/Well+Planning+in+StarSteer."
+      }
+    ]
+  }
+}

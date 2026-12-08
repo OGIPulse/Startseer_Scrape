@@ -1,0 +1,243 @@
+{
+  "requested_url": "https://kb.solo.cloud/2.+Completions+Data+Integration",
+  "final_url": "https://kb.solo.cloud/2.+Completions+Data+Integration",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 7813,
+      "paragraphs": 37,
+      "headings": 4,
+      "tables": 0,
+      "images": 12,
+      "body_links": 12,
+      "score": 17907.15
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 7813,
+        "paragraphs": 37,
+        "headings": 4,
+        "tables": 0,
+        "images": 12,
+        "body_links": 12,
+        "score": 17907.15
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 7678,
+        "paragraphs": 37,
+        "headings": 4,
+        "tables": 0,
+        "images": 12,
+        "body_links": 7,
+        "score": 17875.05
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 7678,
+        "paragraphs": 37,
+        "headings": 4,
+        "tables": 0,
+        "images": 12,
+        "body_links": 7,
+        "score": 17875.05
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 7678,
+        "paragraphs": 37,
+        "headings": 4,
+        "tables": 0,
+        "images": 12,
+        "body_links": 7,
+        "score": 17875.05
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "two-equal"
+        ],
+        "text_chars": 4677,
+        "paragraphs": 22,
+        "headings": 0,
+        "tables": 0,
+        "images": 5,
+        "body_links": 2,
+        "score": 8942.75
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 24616,
+        "paragraphs": 37,
+        "headings": 4,
+        "tables": 0,
+        "images": 12,
+        "body_links": 635,
+        "score": 8660.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 4677,
+        "paragraphs": 21,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 2,
+        "score": 8412.75
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 4677,
+        "paragraphs": 21,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 2,
+        "score": 8412.75
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 25254,
+        "paragraphs": 37,
+        "headings": 4,
+        "tables": 0,
+        "images": 13,
+        "body_links": 654,
+        "score": 8388.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 25176,
+        "paragraphs": 37,
+        "headings": 4,
+        "tables": 0,
+        "images": 13,
+        "body_links": 654,
+        "score": 8388.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 826,
+        "paragraphs": 3,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 4,
+        "score": 1287.85
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 826,
+        "paragraphs": 3,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 4,
+        "score": 1287.85
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Best Geosteering Practices /",
+        "href": "/Best+Geosteering+Practices"
+      },
+      {
+        "text": "Post-Drill Articles",
+        "href": "/Post-Drill+Articles"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Topset",
+        "href": "/4.7+Topsets"
+      },
+      {
+        "text": "Cross-Section Window",
+        "href": "/1.2+Windows#Geosteering Window"
+      },
+      {
+        "text": "Map View",
+        "href": "/1.2+Windows#Map View"
+      },
+      {
+        "text": "3D-View",
+        "href": "/1.2+Windows#3D View"
+      },
+      {
+        "text": "Completion_design_StarSteer_Value.xlsx",
+        "href": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1407615009/Completion_design_StarSteer_Value.xlsx?version=2&modificationDate=1566855091500&cacheVersion=1&api=v2"
+      },
+      {
+        "text": "support@rogii.com",
+        "href": "mailto:support@rogii.com"
+      },
+      {
+        "text": "support@rogii.com",
+        "href": "mailto:support@rogii.com"
+      }
+    ]
+  }
+}

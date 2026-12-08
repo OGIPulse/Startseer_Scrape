@@ -1,0 +1,131 @@
+{
+  "requested_url": "https://kb.solo.cloud/Admin+Panel+Roles+and+Permissions",
+  "final_url": "https://kb.solo.cloud/Admin+Panel+Roles+and+Permissions",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 264,
+      "paragraphs": 2,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 6,
+      "score": 2298.6
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 264,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 2298.6
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 123,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 2261.1
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 123,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 2261.1
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 17067,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 629,
+        "score": 588.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 17705,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 648,
+        "score": 316.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 17627,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 648,
+        "score": 316.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Best Geosteering Practices /",
+        "href": "/Best+Geosteering+Practices"
+      },
+      {
+        "text": "How to videos for users",
+        "href": "/How+to+videos+for+users"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "Solo Roles and Permissions",
+        "href": "https://kb.solo.cloud/Solo+Roles+and+Permissions"
+      }
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "requested_url": "https://kb.solo.cloud/4.+Multi-log+Geosteering",
+  "final_url": "https://kb.solo.cloud/4.+Multi-log+Geosteering",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 3834,
+      "paragraphs": 7,
+      "headings": 3,
+      "tables": 0,
+      "images": 4,
+      "body_links": 5,
+      "score": 7850.95
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 3834,
+        "paragraphs": 7,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 5,
+        "score": 7850.95
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 3705,
+        "paragraphs": 7,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 0,
+        "score": 7825.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 3705,
+        "paragraphs": 7,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 0,
+        "score": 7825.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contentLayout2"
+        ],
+        "text_chars": 3705,
+        "paragraphs": 7,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 0,
+        "score": 7825.0
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 20637,
+        "paragraphs": 7,
+        "headings": 3,
+        "tables": 0,
+        "images": 4,
+        "body_links": 628,
+        "score": 2566.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 21275,
+        "paragraphs": 7,
+        "headings": 3,
+        "tables": 0,
+        "images": 5,
+        "body_links": 647,
+        "score": 2294.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 21197,
+        "paragraphs": 7,
+        "headings": 3,
+        "tables": 0,
+        "images": 5,
+        "body_links": 647,
+        "score": 2294.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnLayout",
+          "single"
+        ],
+        "text_chars": 783,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 1143.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "cell",
+          "normal"
+        ],
+        "text_chars": 783,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 1143.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "innerCell"
+        ],
+        "text_chars": 783,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 1143.0
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Best Geosteering Practices /",
+        "href": "/Best+Geosteering+Practices"
+      },
+      {
+        "text": "Geosteering Articles",
+        "href": "/Geosteering+Articles"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      }
+    ]
+  }
+}

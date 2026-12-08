@@ -1,0 +1,246 @@
+{
+  "requested_url": "https://kb.solo.cloud/1.+Setting+up+a+Master+Project",
+  "final_url": "https://kb.solo.cloud/1.+Setting+up+a+Master+Project",
+  "page_title": "ROGII | Help Resources",
+  "scope": {
+    "selected": {
+      "tag": "div",
+      "id": null,
+      "classes": [
+        "pageBodyContainer"
+      ],
+      "text_chars": 4448,
+      "paragraphs": 23,
+      "headings": 0,
+      "tables": 0,
+      "images": 0,
+      "body_links": 11,
+      "score": 10160.45
+    },
+    "candidates": [
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageBodyContainer"
+        ],
+        "text_chars": 4448,
+        "paragraphs": 23,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 11,
+        "score": 10160.45
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContentContainer"
+        ],
+        "text_chars": 4315,
+        "paragraphs": 23,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 10130.2
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "pageContent",
+          "scrollableContentHeight"
+        ],
+        "text_chars": 4315,
+        "paragraphs": 23,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 10130.2
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "columnMacro",
+          "conf-macro",
+          "output-block"
+        ],
+        "text_chars": 4315,
+        "paragraphs": 22,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 6,
+        "score": 8150.2
+      },
+      {
+        "tag": "main",
+        "id": null,
+        "classes": [],
+        "text_chars": 21251,
+        "paragraphs": 23,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 634,
+        "score": 4278.0
+      },
+      {
+        "tag": "div",
+        "id": "app",
+        "classes": [],
+        "text_chars": 21889,
+        "paragraphs": 23,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 653,
+        "score": 4006.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "kbPage",
+          "pageHeight"
+        ],
+        "text_chars": 21811,
+        "paragraphs": 23,
+        "headings": 0,
+        "tables": 0,
+        "images": 1,
+        "body_links": 653,
+        "score": 4006.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "confluence-information-macro",
+          "confluence-information-macro-note",
+          "conf-macro",
+          "output-block"
+        ],
+        "text_chars": 202,
+        "paragraphs": 2,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 2,
+        "score": 521.2
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "confluence-information-macro",
+          "confluence-information-macro-note",
+          "conf-macro",
+          "output-block"
+        ],
+        "text_chars": 266,
+        "paragraphs": 1,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 446.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "confluence-information-macro-body"
+        ],
+        "text_chars": 266,
+        "paragraphs": 1,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 0,
+        "score": 446.0
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "confluence-information-macro",
+          "confluence-information-macro-warning",
+          "conf-macro",
+          "output-block"
+        ],
+        "text_chars": 276,
+        "paragraphs": 1,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 435.9
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "confluence-information-macro-body"
+        ],
+        "text_chars": 276,
+        "paragraphs": 1,
+        "headings": 0,
+        "tables": 0,
+        "images": 0,
+        "body_links": 1,
+        "score": 435.9
+      }
+    ],
+    "sample_links": [
+      {
+        "text": "StarSteer /",
+        "href": "/StarSteer"
+      },
+      {
+        "text": "Best Geosteering Practices /",
+        "href": "/Best+Geosteering+Practices"
+      },
+      {
+        "text": "Pre-Drill Articles",
+        "href": "/Pre-Drill+Articles"
+      },
+      {
+        "text": "Join Email List",
+        "href": ""
+      },
+      {
+        "text": "Submit ticket",
+        "href": "https://starsteer.atlassian.net/servicedesk/customer/portal/1"
+      },
+      {
+        "text": "SOLO Platform",
+        "href": "/Solo+Cloud"
+      },
+      {
+        "text": "starsteer@rogii.com",
+        "href": "mailto:starsteer@rogii.com"
+      },
+      {
+        "text": "Reference Project Tool",
+        "href": "/3.13+Reference+Project+Tool"
+      },
+      {
+        "text": "Reference Project tool",
+        "href": "/3.13+Reference+Project+Tool"
+      },
+      {
+        "text": "Reference Project Tool",
+        "href": "/3.13+Reference+Project+Tool"
+      },
+      {
+        "text": "typewell shift",
+        "href": "/5.1+Typewell+Referencing"
+      }
+    ]
+  }
+}
