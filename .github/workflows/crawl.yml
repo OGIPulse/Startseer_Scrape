@@ -41,6 +41,7 @@ jobs:
           path: |
             documentation/assets
             documentation/pages/*.html
+            documentation/pages/*.md
             documentation/crawl_state.json
             documentation/media_manifest.json
           key: starsteer-archive-${{ github.run_id }}
@@ -64,6 +65,7 @@ jobs:
           path: |
             documentation/assets
             documentation/pages/*.html
+            documentation/pages/*.md
             documentation/crawl_state.json
             documentation/media_manifest.json
           key: starsteer-archive-${{ github.run_id }}
