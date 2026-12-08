@@ -94,5 +94,38 @@ class StarSteerScopeTests(unittest.TestCase):
         self.assertEqual(crawler.STARSTEER_ROOT_PATHS, expected)
 
 
+    def test_video_extensions_and_stream_manifests_are_skipped(self):
+        self.assertEqual(crawler.classify_asset("https://cdn.example/lesson.mp4"), "video_skipped")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/lesson.webm"), "video_skipped")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/master.m3u8"), "video_skipped")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/segment", "video/mp2t"), "video_skipped")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/stream", "application/dash+xml"), "video_skipped")
+
+    def test_non_video_help_resources_are_classified(self):
+        self.assertEqual(crawler.classify_asset("https://kb.solo.cloud/manual.pdf"), "attachments")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/figure.png"), "images")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/theme.css"), "web_resources")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/app.js"), "web_resources")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/font.woff2"), "web_resources")
+        self.assertEqual(crawler.classify_asset("https://cdn.example/narration.mp3"), "audio")
+
+    def test_extensionless_attachment_uses_headers_or_download_attribute(self):
+        self.assertEqual(
+            crawler.classify_asset("https://kb.solo.cloud/download/123", "application/pdf", 'attachment; filename="manual.pdf"'),
+            "attachments",
+        )
+        self.assertEqual(
+            crawler.classify_asset("https://kb.solo.cloud/resource/123", download_attr=True),
+            "attachments",
+        )
+
+    def test_video_is_never_classified_as_an_attachment(self):
+        self.assertEqual(
+            crawler.classify_asset("https://kb.solo.cloud/download/123", "video/mp4", 'attachment; filename="lesson.mp4"'),
+            "video_skipped",
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
