@@ -84,6 +84,7 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset") -> b
                     out.write(chunk)
             temporary.replace(destination)
             SAVED_ASSET_URLS.add(asset_url)
+            ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
             ASSET_RECORDS.append({"url": asset_url, "path": str(destination.relative_to(OUTPUT)), "bytes": total, "content_type": response.headers.get("content-type", ""), "status": "saved"})
             return True
     except Exception:
@@ -570,7 +571,7 @@ async def main():
         try:
             previous = json.loads(manifest_path.read_text(encoding="utf-8"))
             ASSET_RECORDS.extend(previous.get("assets", []))
-            SAVED_ASSET_URLS.update(x.get("url") for x in ASSET_RECORDS if x.get("url"))
+            SAVED_ASSET_URLS.update(x.get("url") for x in ASSET_RECORDS if x.get("url") and x.get("path") and (OUTPUT / x["path"]).is_file())
         except Exception as exc:
             print(f"[MANIFEST-WARNING] Could not restore prior media manifest: {exc}", flush=True)
     # Seed the landing page and all seven child sections in the supplied tree.
@@ -738,9 +739,9 @@ async def main():
                     value = tag.get("href") or tag.get("src")
                     if value: media_urls.add(urljoin(final_url, value))
                 for tag in soup.find_all(style=True):
-                    for match in re.findall(r"url\((?:['"])?([^)'"]+)", tag.get("style", ""), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
+                    for match in re.findall(r"url\(([^)]*)\)", tag.get("style", ""), flags=re.I): media_urls.add(urljoin(final_url, match.strip().strip("'").strip('"')))
                 for style_tag in soup.find_all("style"):
-                    for match in re.findall(r"url\((?:['"])?([^)'"]+)", style_tag.get_text(" "), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
+                    for match in re.findall(r"url\(([^)]*)\)", style_tag.get_text(" "), flags=re.I): media_urls.add(urljoin(final_url, match.strip().strip("'").strip('"')))
                 # Preserve the browser-loaded web-help dependencies as well:
                 # stylesheets, scripts, fonts and other same-page resources. These are
                 # distinct from article attachments and embedded media.
