@@ -105,7 +105,7 @@ def in_starsteer_tree(url: str) -> bool:
     """Host gate for links discovered inside a validated StarSteer article body."""
     if not allowed(url):
         return False
-    path = (urlparse(url).path or "/").rstrip("/").lower()
+    path = (urlparse(url).path or "/").lower().rstrip("/") or "/"
     return path not in {"/", "/solo+status", "/solo+feed", "/projects", "/well+streaming", "/data+sources"}
 
 
