@@ -13,7 +13,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -35,16 +35,25 @@ jobs:
         run: |
           python -m compileall -q crawler.py tests
           python -m unittest discover -s tests -v
+      - name: Restore resumable crawl files and downloaded assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            documentation/assets
+            documentation/pages/*.html
+          key: starsteer-archive-\${{ github.run_id }}
+          restore-keys: |
+            starsteer-archive-
       - name: Run authenticated crawl
         env:
           ROGII_USERNAME: ${{ secrets.ROGII_USERNAME }}
           ROGII_PASSWORD: ${{ secrets.ROGII_PASSWORD }}
           KB_START_URL: ${{ vars.KB_START_URL || 'https://kb.solo.cloud/StarSteer' }}
           KB_ALLOWED_HOSTS: ${{ vars.KB_ALLOWED_HOSTS || 'kb.solo.cloud' }}
-          MAX_PAGES: "100"
+          MAX_PAGES: "1000"
           CRAWL_DELAY: "0.8"
           OUTPUT_DIR: documentation
-          MAX_ASSET_BYTES: "52428800"
+          MAX_ASSET_BYTES: "0"
         run: python crawler.py
       - name: Commit documentation into the repository
         if: success()
@@ -52,7 +61,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f documentation/diagnostics/workflow_started.txt
-          git add -A documentation/
+          git add -A documentation/pages/*.md documentation/index.json documentation/media_manifest.json documentation/crawl_report.md documentation/failed_pages.csv documentation/crawl_state.json
           if git diff --cached --quiet; then
             echo "No documentation changes to commit."
           else
