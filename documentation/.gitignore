@@ -1,0 +1,4 @@
+assets/
+pages/*.html
+diagnostics/
+*.part
