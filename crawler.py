@@ -21,9 +21,9 @@ except ValueError:
     print(f"WARNING: Invalid MAX_PAGES value {os.getenv('MAX_PAGES')!r}; using safe default 100.", flush=True)
     MAX_PAGES = 100
 # Run in small resumable batches to protect the hosted runner.
-if MAX_PAGES > 100:
-    print(f"WARNING: MAX_PAGES={MAX_PAGES} exceeds the safe batch cap; limiting this run to 100 pages.", flush=True)
-    MAX_PAGES = 100
+if MAX_PAGES > 1000:
+    print(f"WARNING: MAX_PAGES={MAX_PAGES} exceeds the safe batch cap; limiting this run to 1000 pages.", flush=True)
+    MAX_PAGES = 1000
 DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "documentation"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
@@ -138,7 +138,7 @@ def navigation_tree_anchors(soup):
 
 
 def in_starsteer_tree(url: str) -> bool:
-    """Accept same-KB links discovered from a validated StarSteer article body.
+    """Accept same-KB links discovered from a validated StarSteer page or chapter tree.
 
     Solo KB uses flat, non-hierarchical URLs. Tree membership is therefore
     established by graph traversal from the nine user-confirmed roots and
@@ -564,6 +564,15 @@ async def authenticate(page):
 
 async def main():
     crawl_started_at = datetime.now(timezone.utc).isoformat()
+    # Preserve the media inventory across resumed Actions runs.
+    manifest_path = OUTPUT / "media_manifest.json"
+    if manifest_path.exists():
+        try:
+            previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+            ASSET_RECORDS.extend(previous.get("assets", []))
+            SAVED_ASSET_URLS.update(x.get("url") for x in ASSET_RECORDS if x.get("url"))
+        except Exception as exc:
+            print(f"[MANIFEST-WARNING] Could not restore prior media manifest: {exc}", flush=True)
     # Seed the landing page and all seven child sections in the supplied tree.
     base = urlparse(START_URL)
     seed_urls = list(dict.fromkeys([f"{base.scheme}://{base.netloc}/StarSteer"] + [f"{base.scheme}://{base.netloc}{path}" for path in sorted(STARSTEER_ROOT_PATHS) if path != "/StarSteer"]))
@@ -571,15 +580,15 @@ async def main():
     if state_file.exists():
         try:
             saved_state = json.loads(state_file.read_text(encoding="utf-8"))
-            if saved_state.get("scope_version") != 3:
-                print("[RESUME-RESET] Discarding old checkpoint and restarting from the nine StarSteer roots.", flush=True)
+            if saved_state.get("scope_version") != 5:
+                print("[RESUME-RESET] Discarding old checkpoint and restarting from the eight StarSteer roots.", flush=True)
                 queue = deque(seed_urls)
                 seen = set()
             else:
                 queue = deque(saved_state.get("queue", []))
                 queue.extend(saved_state.get("retry", []))
                 seen = set(saved_state.get("seen", []))
-                print(f"[RESUME] Restoring scope-v4 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
+                print(f"[RESUME] Restoring scope-v5 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
         except Exception as exc:
             print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the nine seed sections.", flush=True)
             queue = deque(seed_urls); seen = set()
@@ -763,7 +772,7 @@ async def main():
                 await asyncio.sleep(DELAY)
                 # Save progress and recycle the renderer every five pages.
                 if pages % 5 == 0:
-                    state_file.write_text(json.dumps({"scope_version": 4, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+                    state_file.write_text(json.dumps({"scope_version": 5, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
                     await page.close()
                     page = await context.new_page()
                     gc.collect()
@@ -775,7 +784,7 @@ async def main():
         await asset_session.close()
         await browser.close()
     if queue or page_failures:
-        state_file.write_text(json.dumps({"scope_version": 3, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+        state_file.write_text(json.dumps({"scope_version": 5, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
         print(f"[CHECKPOINT] Saved {len(queue)} queued URLs and {len(page_failures)} failed pages for retry on the next run.", flush=True)
     else:
         state_file.unlink(missing_ok=True)
