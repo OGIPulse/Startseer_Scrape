@@ -591,8 +591,12 @@ async def main():
                     continue
 
                 article_soup = BeautifulSoup(str(content_root), "html.parser")
-                for tag in article_soup(["script", "style", "noscript", "nav", "header", "footer", "aside"]):
+                for tag in list(article_soup(["script", "style", "noscript", "nav", "header", "footer", "aside"])):
                     tag.decompose()
+                # Remove class/id-based site chrome nested inside otherwise valid roots.
+                for tag in list(article_soup.find_all(True)):
+                    if is_global_navigation_node(tag):
+                        tag.decompose()
                 title = soup.title.get_text(" ", strip=True) if soup.title else final_url
                 article_text = article_soup.get_text(" ", strip=True)
                 if len(article_text) < 80:
