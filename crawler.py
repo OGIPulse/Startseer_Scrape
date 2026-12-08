@@ -653,7 +653,7 @@ async def main():
                 await asyncio.sleep(DELAY)
                 # Save progress and recycle the renderer every five pages.
                 if pages % 5 == 0:
-                    state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+                    state_file.write_text(json.dumps({"scope_version": 2, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
                     await page.close()
                     page = await context.new_page()
                     gc.collect()
@@ -664,7 +664,7 @@ async def main():
                 print(f"[ERROR] {url}: {e}",flush=True)
         await browser.close()
     if queue or page_failures:
-        state_file.write_text(json.dumps({"seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+        state_file.write_text(json.dumps({"scope_version": 2, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
         print(f"[CHECKPOINT] Saved {len(queue)} queued URLs and {len(page_failures)} failed pages for retry on the next run.", flush=True)
     else:
         state_file.unlink(missing_ok=True)
