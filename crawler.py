@@ -738,9 +738,9 @@ async def main():
                     value = tag.get("href") or tag.get("src")
                     if value: media_urls.add(urljoin(final_url, value))
                 for tag in soup.find_all(style=True):
-                    for match in re.findall(r"url\\((?:['\\\"])?([^)'\\\"]+)", tag.get("style", ""), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
+                    for match in re.findall(r"url\((?:['"])?([^)'"]+)", tag.get("style", ""), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
                 for style_tag in soup.find_all("style"):
-                    for match in re.findall(r"url\\((?:['\\\"])?([^)'\\\"]+)", style_tag.get_text(" "), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
+                    for match in re.findall(r"url\((?:['"])?([^)'"]+)", style_tag.get_text(" "), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
                 # Preserve the browser-loaded web-help dependencies as well:
                 # stylesheets, scripts, fonts and other same-page resources. These are
                 # distinct from article attachments and embedded media.
