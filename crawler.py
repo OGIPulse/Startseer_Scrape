@@ -50,6 +50,13 @@ def allowed(url: str) -> bool:
     p = urlparse(url)
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
 
+def safe_log_url(url: str) -> str:
+    """Remove query strings and fragments before writing URLs to logs/diagnostics."""
+    try:
+        return urlparse(url)._replace(query="", fragment="").geturl()
+    except Exception:
+        return ""
+
 
 ASSET_RECORDS = []
 SAVED_ASSET_URLS = set()
@@ -233,7 +240,7 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
                 "content_disposition": disposition
             })
             persist_asset_manifest()
-            print(f"[ASSET] {category}: {total:,} bytes — {asset_url}", flush=True)
+            print(f"[ASSET] {category}: {total:,} bytes — {safe_log_url(asset_url)}", flush=True)
             return True
     except Exception as exc:
         if temporary and temporary.exists():
@@ -541,7 +548,7 @@ async def save_auth_diagnostics(page, reason):
     """Save a privacy-conscious page snapshot without input values or full HTML."""
     diag = OUTPUT / "diagnostics"
     diag.mkdir(parents=True, exist_ok=True)
-    details = {"reason": reason, "page_url": page.url, "frames": [], "network_and_console_events": AUTH_EVENTS[-150:]}
+    details = {"reason": reason, "page_url": safe_log_url(page.url), "frames": [], "network_and_console_events": AUTH_EVENTS[-150:]}
     try:
         details["auth_app_state"] = await page.evaluate("""() => {
             const root = document.querySelector('#auth-app');
@@ -573,7 +580,7 @@ async def save_auth_diagnostics(page, reason):
     except Exception as exc:
         details["auth_app_state_error"] = str(exc)
     for index, frame in enumerate(await auth_frames(page)):
-        item = {"index": index, "url": frame.url, "inputs": [], "buttons": []}
+        item = {"index": index, "url": safe_log_url(frame.url), "inputs": [], "buttons": []}
         try:
             item["title"] = await frame.title()
         except Exception:
@@ -722,7 +729,7 @@ async def authenticate(page):
         "type": "pageerror", "text": str(exc)[:1000]
     }))
     page.on("requestfailed", lambda req: AUTH_EVENTS.append({
-        "type": "requestfailed", "url": req.url[:700],
+        "type": "requestfailed", "url": safe_log_url(req.url)[:700],
         "failure": (req.failure or "unknown")[:500]
     }))
     def record_auth_response(resp):
@@ -754,7 +761,7 @@ async def authenticate(page):
     except Exception:
         pass
     await page.wait_for_timeout(2500)
-    AUTH_EVENTS.append({"type": "navigation", "text": f"Opened KB start URL; after redirect-settle wait current URL is {page.url!r}."})
+    AUTH_EVENTS.append({"type": "navigation", "text": f"Opened KB start URL; after redirect-settle wait current URL is {safe_log_url(page.url)!r}."})
 
     state, payload = await wait_for_auth_stage(page, "initial", timeout_ms=120000)
     if state == "authenticated":
