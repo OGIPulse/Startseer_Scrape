@@ -1,61 +1,57 @@
-# StarSteer Knowledge Base crawler
+# StarSteer Knowledge Base archive crawler
 
-Private Playwright crawler for the StarSteer Knowledge Base at Solo Cloud.
+Private Playwright crawler for the authorized StarSteer Knowledge Base on Solo Cloud.
 
 ## Authentication and access
 
-Create these repository secrets under **Settings → Secrets and variables → Actions**:
+Configure these repository secrets under **Settings → Secrets and variables → Actions**:
 
-- `ROGII_USERNAME` — your authorized ROGII/Solo login.
-- `ROGII_PASSWORD` — your password.
+- `ROGII_USERNAME` — your authorized Solo/ROGII login
+- `ROGII_PASSWORD` — your password
 
-The crawler follows the Solo SSO login flow and confirms access to the StarSteer KB before crawling. It does **not** bypass CAPTCHA, MFA, human verification, licensing, or other access controls. If SSO presents an interactive verification step or a changed login page, the run stops and uploads diagnostics.
+The crawler follows the normal Solo SSO flow. It does not bypass CAPTCHA, MFA, licensing, or other access controls. If human verification is required, the run stops and uploads diagnostics. Never put credentials, cookies, or session state in the repository. Keep this repository private.
 
-Never place credentials in repository files, workflow variables, commits, or issue comments. Keep this repository private.
+## Crawl scope
 
-## Scope
-
-The crawl starts from the seven StarSteer entry pages:
+The crawl seeds all eight entry points in the StarSteer tree:
 
 1. `/StarSteer`
 2. `/StarSteer+Quick+Start+Guide`
 3. `/StarSteer+Manual`
-4. `/Python+Script+Database`
+4. `/Best+Geosteering+Practices`
 5. `/Webinar+Recordings`
-6. `/Best+Geosteering+Practices`
-7. `/StarSteer+What+s+new`
+6. `/Additional+Modules`
+7. `/Python+Script+Database`
+8. `/Limitations`
 
-Solo KB uses flat page URLs rather than nested chapter paths. The crawler discovers chapters from the best-scoring article-like DOM container (semantic article/content selectors plus text/heading/table scoring), not from the URL path. Site headers, navigation, sidebars, breadcrumbs, toolbars, and footers are excluded. Known Solo-wide destinations are blocked. Each processed page gets a DOM scope audit under `documentation/diagnostics/scope_*.json`; if no trustworthy article body is found, the raw HTML is saved under `documentation/diagnostics/unparsed_*.html` and the URL remains retryable rather than being marked visited. A new scope-version checkpoint invalidates old queues that may contain unrelated Solo navigation URLs.
+It recursively follows same-KB links found in article content and likely chapter-tree/sidebar containers. It captures rendered page HTML and Markdown, linked attachments, embedded image/video/audio sources, responsive image candidates, stylesheet/script references, fonts, and resource URLs observed by the browser. CSS `url(...)` references in page HTML are also inventoried. The scope audit and failed-resource report are retained for review; the crawler must not silently treat failed downloads as successful.
 
-## Running
+## Running the crawl
 
-Open **Actions → StarSteer KB crawl → Run workflow** and select `main`.
+Open **Actions → StarSteer KB crawl → Run workflow** and select `main`. Each run can process up to 1,000 pages (subject to the six-hour runner timeout). The checkpoint resumes unprocessed pages on the next run. The workflow restores the asset and rendered-HTML cache before crawling and stores updated cache content after the run.
 
-The workflow is manual-only to avoid unexpected scheduled runs consuming the account's included GitHub Actions minutes. Each run processes at most **100 pages** and saves a checkpoint in `documentation/crawl_state.json` when more URLs remain. Run the workflow again to continue. Do not delete the checkpoint unless you intentionally want to restart the crawl.
+The crawler streams downloads to disk. `MAX_ASSET_BYTES=0` means no configured per-file size cap. This removes the previous 50 MiB rejection, but the runner's available disk space, network access, source permissions, and GitHub artifact/storage limits still apply.
 
-Optional repository variables:
+## Storage design
 
-- `KB_START_URL` — default `https://kb.solo.cloud/StarSteer`
-- `KB_ALLOWED_HOSTS` — default `kb.solo.cloud`
-- `MAX_PAGES` — requested batch size; the crawler enforces a hard maximum of 100 per run.
-- `MAX_ASSET_BYTES` — maximum size of an individual downloaded attachment/media file; defaults to 50 MiB. Larger files are recorded as failed assets rather than loaded into runner memory or committed.
+- **Git repository:** Markdown pages, crawl index, media manifest, reports, and resumable checkpoint. Large binary assets and rendered HTML are not committed to Git history.
+- **Actions cache:** retains downloaded assets and rendered HTML between resumable runs. Cache is a convenience and can be evicted; it is not the permanent archive.
+- **Actions artifact:** uploads the complete current `documentation/` folder, including HTML, assets, attachments, manifests and diagnostics, with 30-day retention.
 
-GitHub Free includes a limited Actions allowance for private repositories. Check **Settings → Billing and licensing → Usage** before running; this workflow does not enable paid overages.
+Download and preserve the final artifact outside GitHub when the crawl is complete. Check **Settings → Billing and licensing → Usage** for Actions, cache and artifact-storage allowances before a large run. A 900 MB archive is a target estimate, not a guaranteed result; the report records actual bytes downloaded.
 
-## Output
+## Main output
 
-Successful runs commit crawler output to `documentation/` and also upload a ZIP artifact as a backup:
-
-- `documentation/pages/*.md` — Markdown page copies
-- `documentation/pages/*.html` — rendered HTML page copies
-- `documentation/assets/*` — downloaded images, media, and linked attachments
-- `documentation/index.json` — run summary and visited URLs
-- `documentation/crawl_report.md` — crawl summary
-- `documentation/failed_pages.csv` — failed page and asset requests
-- `documentation/diagnostics/*` — authentication or redirect diagnostics when generated
-- `documentation/crawl_state.json` — resumable queue and failed-page retry list when a batch is incomplete
-
-If authentication or article extraction fails, the workflow skips the repository commit but still uploads a diagnostics artifact (the workflow initializes the diagnostics folder before crawling). Page URLs are marked visited only after valid article text and its Markdown/HTML copies are saved; pages without a trustworthy content root are retained for retry. The workflow runs offline scope regression tests before starting the authenticated crawl.
+- `documentation/pages/*.md` — searchable Markdown copies
+- `documentation/pages/*.html` — rendered HTML copies, retained in cache/artifact
+- `documentation/assets/images/` — images
+- `documentation/assets/media/` — video and audio
+- `documentation/assets/attachments/` — PDF, Office, ZIP and other attachments
+- `documentation/assets/web_resources/` — CSS, JavaScript, fonts and source maps
+- `documentation/media_manifest.json` — source URL, local path, byte size and content type for each saved asset
+- `documentation/index.json` and `documentation/crawl_report.md` — crawl totals, bytes and queue state
+- `documentation/failed_pages.csv` — page and resource failures
+- `documentation/crawl_state.json` — resumable queue when work remains
 
 ## Local Windows run
 
