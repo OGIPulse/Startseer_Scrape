@@ -1001,12 +1001,12 @@ async def main():
                             resource_urls[absolute] = {"referer": final_url}
 
                 for tag in soup.find_all(style=True):
-                    for match in re.findall(r"url\\(\\s*['\\\"]?([^'\\\")]+)", tag.get("style", ""), flags=re.I):
+                    for match in re.findall(r"url\(\s*['\"]?([^'\")]+)", tag.get("style", ""), flags=re.I):
                         absolute = urljoin(final_url, match.strip())
                         if absolute.startswith("https://") and not is_video_resource(absolute):
                             resource_urls[absolute] = {"referer": final_url}
                 for style_tag in soup.find_all("style"):
-                    for match in re.findall(r"url\\(\\s*['\\\"]?([^'\\\")]+)", style_tag.get_text(" "), flags=re.I):
+                    for match in re.findall(r"url\(\s*['\"]?([^'\")]+)", style_tag.get_text(" "), flags=re.I):
                         absolute = urljoin(final_url, match.strip())
                         if absolute.startswith("https://") and not is_video_resource(absolute):
                             resource_urls[absolute] = {"referer": final_url}
@@ -1059,6 +1059,7 @@ async def main():
                     state_file.write_text(json.dumps({"scope_version": 5, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
                     await page.close()
                     page = await context.new_page()
+                    page.on("response", on_network_response)
                     gc.collect()
             except Exception as e:
                 failures.append({"url":url,"error":str(e)})
