@@ -41,7 +41,7 @@ jobs:
           path: |
             documentation/assets
             documentation/pages/*.html
-          key: starsteer-archive-\${{ github.run_id }}
+          key: starsteer-archive-${{ github.run_id }}
           restore-keys: |
             starsteer-archive-
       - name: Run authenticated crawl
