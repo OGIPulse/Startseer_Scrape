@@ -28,7 +28,7 @@ DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "documentation"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
 PASSWORD = os.getenv("ROGII_PASSWORD", "")
-ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".odt",".ods",".odp",".rtf",".zip",".7z",".rar",".tar",".gz",".tgz",".bz2",".xz",".exe",".msi",".csv",".txt",".json",".xml",".py",".ipynb",".ps1",".m3u8",".m3u",".ts",".vtt",".srt",".mp4",".webm",".mov",".m4v",".avi",".mp3",".wav",".m4a",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff"}
+ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".odt",".ods",".odp",".rtf",".zip",".7z",".rar",".tar",".gz",".tgz",".bz2",".xz",".csv",".txt",".json",".xml",".py",".ipynb",".ps1",".las",".dlis",".sgy",".segy",".dat",".vtt",".srt",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff",".avif",".bmp",".ico",".mp3",".wav",".m4a",".aac",".flac"}
 # Keep large media from exhausting runner memory or exceeding GitHub's file-size limit.
 MAX_ASSET_BYTES = int(os.getenv("MAX_ASSET_BYTES", "0"))  # 0 = unlimited; downloads are streamed
 SKIP_SCHEMES = ("mailto:", "tel:", "javascript:", "data:")
@@ -53,43 +53,224 @@ def allowed(url: str) -> bool:
 
 ASSET_RECORDS = []
 SAVED_ASSET_URLS = set()
+NETWORK_ASSETS = {}
+NETWORK_TASKS = set()
+VIDEO_EXTENSIONS = {
+    ".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm", ".ogv", ".ogg",
+    ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd", ".ts"
+}
+IMAGE_EXTENSIONS = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".tif", ".tiff",
+    ".avif", ".bmp", ".ico"
+}
+FONT_EXTENSIONS = {".woff", ".woff2", ".ttf", ".otf", ".eot"}
+CODE_EXTENSIONS = {".css", ".js", ".mjs", ".map"}
+DOCUMENT_EXTENSIONS = {
+    ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".odt",
+    ".ods", ".odp", ".rtf", ".zip", ".7z", ".rar", ".tar", ".gz",
+    ".tgz", ".bz2", ".xz", ".csv", ".txt", ".json", ".xml", ".py",
+    ".ipynb", ".ps1", ".las", ".dlis", ".sgy", ".segy", ".dat", ".vtt", ".srt"
+}
 
-async def save_asset(session, asset_url: str, fallback_name: str = "asset") -> bool:
-    """Stream one asset to disk so large media is not buffered in memory."""
-    if not asset_url.startswith(("https://", "http://")) or asset_url in SAVED_ASSET_URLS:
-        return False
-    raw_name = Path(urlparse(asset_url).path).name or fallback_name
-    name = re.sub(r"[^A-Za-z0-9._-]", "_", raw_name)[:120] or fallback_name
-    ext = Path(name).suffix.lower()
-    if ext in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".tif", ".tiff", ".avif"}: category = "images"
-    elif ext in {".mp4", ".webm", ".mov", ".m4v", ".avi", ".mp3", ".wav", ".m4a"}: category = "media"
-    elif ext in {".css", ".js", ".mjs", ".map", ".woff", ".woff2", ".ttf", ".otf", ".eot"}: category = "web_resources"
-    elif ext in {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".odt", ".ods", ".odp", ".rtf", ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".exe", ".msi", ".csv", ".txt", ".json", ".xml", ".py", ".ipynb", ".ps1", ".m3u8", ".m3u", ".ts", ".vtt", ".srt"}: category = "attachments"
-    else: category = "other"
-    directory = OUTPUT / "assets" / category
-    directory.mkdir(parents=True, exist_ok=True)
-    destination = directory / (hashlib.sha1(asset_url.encode()).hexdigest()[:12] + "_" + name)
-    temporary = destination.with_suffix(destination.suffix + ".part")
-    total = 0
+def is_video_resource(url: str, content_type: str = "") -> bool:
+    ext = Path(urlparse(url).path).suffix.lower()
+    mime = (content_type or "").split(";", 1)[0].strip().lower()
+    return ext in VIDEO_EXTENSIONS or mime.startswith("video/") or mime in {
+        "application/vnd.apple.mpegurl", "application/x-mpegurl", "application/dash+xml"
+    }
+
+def classify_asset(url: str, content_type: str = "", disposition: str = "",
+                   resource_type: str = "", download_attr: bool = False):
+    """Return a safe non-video asset category using URL, MIME and response headers."""
+    if is_video_resource(url, content_type):
+        return "video_skipped"
+    ext = Path(urlparse(url).path).suffix.lower()
+    mime = (content_type or "").split(";", 1)[0].strip().lower()
+    if ext in IMAGE_EXTENSIONS or mime.startswith("image/") or resource_type == "image":
+        return "images"
+    if ext in FONT_EXTENSIONS or mime.startswith("font/") or "font" in mime or resource_type == "font":
+        return "web_resources"
+    if ext in CODE_EXTENSIONS or mime == "text/css" or "javascript" in mime or resource_type in {"stylesheet", "script"}:
+        return "web_resources"
+    if ext in DOCUMENT_EXTENSIONS:
+        return "attachments"
+    if mime in {
+        "application/pdf", "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.ms-powerpoint",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/zip", "application/x-7z-compressed", "application/x-rar-compressed",
+        "application/octet-stream"
+    } and ("attachment" in (disposition or "").lower() or download_attr):
+        return "attachments"
+    if "attachment" in (disposition or "").lower() or download_attr:
+        return "attachments"
+    if mime.startswith("audio/") or ext in {".mp3", ".wav", ".m4a", ".aac", ".flac"}:
+        return "audio"
+    if mime in {"application/json", "application/xml", "text/xml"} and ext in {".json", ".xml"}:
+        return "attachments"
+    return None
+
+async def record_network_response(response):
+    """Inventory browser-loaded resources by MIME and Content-Disposition, not extension alone."""
     try:
-        timeout = aiohttp.ClientTimeout(total=None, connect=45, sock_read=180)
+        request = response.request
+        headers = await response.all_headers()
+        url = response.url
+        mime = headers.get("content-type", "")
+        disposition = headers.get("content-disposition", "")
+        resource_type = request.resource_type
+        category = classify_asset(url, mime, disposition, resource_type)
+        if category == "video_skipped":
+            NETWORK_ASSETS[url] = {"url": url, "category": category, "content_type": mime, "status": "skipped_video"}
+        elif category:
+            NETWORK_ASSETS[url] = {
+                "url": url, "category": category, "content_type": mime,
+                "content_disposition": disposition, "resource_type": resource_type
+            }
+    except Exception:
+        return
+
+def on_network_response(response):
+    task = asyncio.create_task(record_network_response(response))
+    NETWORK_TASKS.add(task)
+    task.add_done_callback(NETWORK_TASKS.discard)
+
+def persist_asset_manifest():
+    manifest_path = OUTPUT / "media_manifest.json"
+    manifest_path.write_text(
+        json.dumps({"assets": ASSET_RECORDS}, indent=2, ensure_ascii=False),
+        encoding="utf-8"
+    )
+
+async def save_asset(session, asset_url: str, fallback_name: str = "asset",
+                     download_attr: bool = False, observed: dict | None = None) -> bool:
+    """Stream one authorized, non-video asset; classify using response MIME/headers."""
+    if not asset_url.startswith("https://"):
+        return False
+    if asset_url in SAVED_ASSET_URLS:
+        return False
+    observed = observed or {}
+    if is_video_resource(asset_url, observed.get("content_type", "")):
+        ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
+        ASSET_RECORDS.append({
+            "url": asset_url, "status": "skipped_video",
+            "content_type": observed.get("content_type", "")
+        })
+        persist_asset_manifest()
+        return False
+
+    raw_name = Path(urlparse(asset_url).path).name or fallback_name
+    name = re.sub(r"[^A-Za-z0-9._-]", "_", unquote(raw_name))[:120] or fallback_name
+    timeout = aiohttp.ClientTimeout(total=None, connect=45, sock_read=180)
+    temporary = None
+    try:
         async with session.get(asset_url, timeout=timeout, allow_redirects=True) as response:
-            if response.status >= 400: raise RuntimeError(f"HTTP {response.status} while downloading asset")
+            if response.status >= 400:
+                raise RuntimeError(f"HTTP {response.status} while downloading resource")
+            mime = response.headers.get("content-type", observed.get("content_type", ""))
+            disposition = response.headers.get("content-disposition", observed.get("content_disposition", ""))
+            final_url = str(response.url)
+            if is_video_resource(final_url, mime):
+                ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
+                ASSET_RECORDS.append({"url": asset_url, "status": "skipped_video", "content_type": mime})
+                persist_asset_manifest()
+                return False
+            category = classify_asset(final_url, mime, disposition,
+                                      observed.get("resource_type", ""), download_attr)
+            if not category:
+                # Do not save HTML/login pages or arbitrary API responses as attachments.
+                raise RuntimeError(f"Unclassified response; content-type={mime!r}, disposition={disposition!r}")
+            if category == "video_skipped":
+                return False
+
+            # Prefer the server-provided attachment filename when present.
+            match = re.search(r"filename\\*=UTF-8''([^;]+)|filename=\"?([^\";]+)", disposition, re.I)
+            if match:
+                name = unquote(match.group(1) or match.group(2)).strip()
+                name = re.sub(r"[^A-Za-z0-9._-]", "_", name)[:160] or fallback_name
+            ext = Path(name).suffix.lower()
+            if not ext:
+                mime_ext = {
+                    "application/pdf": ".pdf", "image/jpeg": ".jpg", "image/png": ".png",
+                    "image/svg+xml": ".svg", "text/css": ".css", "text/javascript": ".js",
+                    "application/javascript": ".js", "font/woff2": ".woff2",
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ".xlsx",
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation": ".pptx"
+                }.get(mime.split(";", 1)[0].lower(), "")
+                name += mime_ext or ".bin"
+
+            directory = OUTPUT / "assets" / category
+            directory.mkdir(parents=True, exist_ok=True)
+            destination = directory / (hashlib.sha256(asset_url.encode()).hexdigest()[:14] + "_" + name)
+            temporary = destination.with_suffix(destination.suffix + ".part")
             declared = int(response.headers.get("content-length", "0") or 0)
-            if MAX_ASSET_BYTES and declared > MAX_ASSET_BYTES: raise RuntimeError(f"Asset exceeds configured limit ({declared} bytes)")
+            if MAX_ASSET_BYTES and declared > MAX_ASSET_BYTES:
+                raise RuntimeError(f"Resource exceeds configured limit ({declared} bytes)")
+            total = 0
             with temporary.open("wb") as out:
                 async for chunk in response.content.iter_chunked(1024 * 1024):
                     total += len(chunk)
-                    if MAX_ASSET_BYTES and total > MAX_ASSET_BYTES: raise RuntimeError(f"Asset exceeds configured limit ({total} bytes)")
+                    if MAX_ASSET_BYTES and total > MAX_ASSET_BYTES:
+                        raise RuntimeError(f"Resource exceeds configured limit ({total} bytes)")
                     out.write(chunk)
+            if total == 0:
+                raise RuntimeError("Empty response body")
             temporary.replace(destination)
             SAVED_ASSET_URLS.add(asset_url)
             ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
-            ASSET_RECORDS.append({"url": asset_url, "path": str(destination.relative_to(OUTPUT)), "bytes": total, "content_type": response.headers.get("content-type", ""), "status": "saved"})
+            ASSET_RECORDS.append({
+                "url": asset_url, "final_url": final_url,
+                "path": str(destination.relative_to(OUTPUT)), "bytes": total,
+                "content_type": mime, "category": category, "status": "saved",
+                "content_disposition": disposition
+            })
+            persist_asset_manifest()
+            print(f"[ASSET] {category}: {total:,} bytes — {asset_url}", flush=True)
             return True
-    except Exception:
-        temporary.unlink(missing_ok=True)
+    except Exception as exc:
+        if temporary and temporary.exists():
+            temporary.unlink(missing_ok=True)
+        ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
+        ASSET_RECORDS.append({
+            "url": asset_url, "status": "failed", "error": str(exc)[:500],
+            "referer": observed.get("referer", "")
+        })
+        persist_asset_manifest()
         raise
+
+async def download_css_dependencies(session):
+    """Download CSS-referenced images/fonts/imports in bounded discovery waves."""
+    for _ in range(4):
+        discovered = []
+        for record in list(ASSET_RECORDS):
+            if record.get("status") != "saved" or record.get("category") != "web_resources":
+                continue
+            if not str(record.get("path", "")).lower().endswith(".css"):
+                continue
+            css_path = OUTPUT / record["path"]
+            try:
+                css = css_path.read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                continue
+            for match in re.finditer(r"url\\(\\s*[\\'\\\"]?([^\\'\\\")]+)[\\'\\\"]?\\s*\\)|@import\\s+[\\'\\\"]([^\\'\\\"]+)", css, re.I):
+                raw = (match.group(1) or match.group(2) or "").strip()
+                if not raw or raw.startswith(("data:", "blob:", "#")):
+                    continue
+                dep = urljoin(record.get("final_url") or record["url"], raw)
+                if dep.startswith("https://") and dep not in SAVED_ASSET_URLS and not is_video_resource(dep):
+                    discovered.append(dep)
+        if not discovered:
+            break
+        for dep in dict.fromkeys(discovered):
+            try:
+                await save_asset(session, dep, "css_dependency")
+            except Exception as exc:
+                print(f"[CSS-DEPENDENCY-ERROR] {dep}: {exc}", flush=True)
+
 
 # Explicit StarSteer entry points confirmed by the user. Solo KB uses
 # flat page URLs (not nested paths), so host-only filtering is NOT sufficient.
@@ -570,8 +751,19 @@ async def main():
     if manifest_path.exists():
         try:
             previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-            ASSET_RECORDS.extend(previous.get("assets", []))
-            SAVED_ASSET_URLS.update(x.get("url") for x in ASSET_RECORDS if x.get("url") and x.get("path") and (OUTPUT / x["path"]).is_file())
+            for record in previous.get("assets", []):
+                url = record.get("url", "")
+                if is_video_resource(url, record.get("content_type", "")) or record.get("status") == "skipped_video":
+                    old_path = OUTPUT / record.get("path", "") if record.get("path") else None
+                    if old_path and old_path.is_file():
+                        old_path.unlink(missing_ok=True)
+                    continue
+                ASSET_RECORDS.append(record)
+            SAVED_ASSET_URLS.update(
+                x.get("url") for x in ASSET_RECORDS
+                if x.get("url") and x.get("status") == "saved" and x.get("path")
+                and (OUTPUT / x["path"]).is_file()
+            )
         except Exception as exc:
             print(f"[MANIFEST-WARNING] Could not restore prior media manifest: {exc}", flush=True)
     # Seed the landing page and all seven child sections in the supplied tree.
@@ -602,6 +794,7 @@ async def main():
         context=await browser.new_context(accept_downloads=True, ignore_https_errors=False)
         page=await context.new_page()
         await authenticate(page)
+        page.on("response", on_network_response)
         cookie_jar = aiohttp.CookieJar(unsafe=True)
         for cookie in await context.cookies():
             domain = (cookie.get("domain") or "kb.solo.cloud").lstrip(".")
@@ -700,9 +893,8 @@ async def main():
                 (OUTPUT/"pages"/(stem+".html")).write_text(html, encoding="utf-8")
                 seen.add(url)
                 links=[]
-                tree_anchors = navigation_tree_anchors(soup)
-                all_page_anchors = list(dict.fromkeys(content_anchors + tree_anchors))
-                for anchor in all_page_anchors:
+                download_links=[]
+                for anchor in soup.find_all("a", href=True):
                     href = anchor.get("href")
                     if not href:
                         continue
@@ -710,64 +902,97 @@ async def main():
                     if target.startswith(SKIP_SCHEMES):
                         continue
                     ext = Path(urlparse(target).path).suffix.lower()
-                    if in_starsteer_tree(target) and ext not in ATTACHMENTS and target not in seen:
-                        if target not in queue:
-                            queue.append(target)
-                    elif ext in ATTACHMENTS and urlparse(target).scheme == "https":
-                        links.append(target)
-                for i, asset_url in enumerate(dict.fromkeys(links)):
-                    try:
-                        if await save_asset(asset_session, asset_url, f"attachment_{i}"):
-                            assets += 1
-                    except Exception as e:
-                        failures.append({"url":asset_url,"error":str(e)})
-                # Download embedded images, responsive image candidates, video/audio
-                # sources and poster frames in addition to linked attachments.
-                media_urls = set()
+                    download_attr = anchor.has_attr("download")
+                    attachment_path = any(part in urlparse(target).path.lower() for part in ("/download/", "/attachment/", "/attachments/", "/file/"))
+                    if download_attr or attachment_path or ext in ATTACHMENTS:
+                        if target.startswith("https://") and not is_video_resource(target):
+                            download_links.append((target, download_attr or attachment_path))
+                    elif in_starsteer_tree(target) and target not in seen and target not in queue:
+                        queue.append(target)
+
+                # Capture the entire visible tree even when chapter links are outside the article body.
+                tree_anchors = navigation_tree_anchors(soup)
+                for anchor in tree_anchors:
+                    target = urldefrag(urljoin(final_url, anchor.get("href", "")))[0]
+                    if in_starsteer_tree(target) and target not in seen and target not in queue:
+                        queue.append(target)
+
+                # Gather DOM assets. Video source URLs are deliberately excluded; video posters remain images.
+                resource_urls = {}
                 for tag in soup.find_all(["img", "source", "video", "audio", "iframe", "object", "embed"]):
-                    for attr in ("src", "poster", "data"):
+                    is_video_tag = tag.name == "video" or (tag.name == "source" and tag.find_parent("video"))
+                    for attr in ("src", "poster", "data", "data-src", "data-original", "data-lazy-src"):
                         value = tag.get(attr)
-                        if value:
-                            media_urls.add(urljoin(final_url, value))
+                        if value and not (is_video_tag and attr == "src"):
+                            absolute = urljoin(final_url, value)
+                            if absolute.startswith("https://") and not is_video_resource(absolute):
+                                resource_urls[absolute] = {"referer": final_url}
                     srcset = tag.get("srcset")
-                    if srcset:
+                    if srcset and tag.name not in {"video", "source"}:
                         for candidate in srcset.split(","):
                             value = candidate.strip().split(" ")[0]
-                            if value:
-                                media_urls.add(urljoin(final_url, value))
+                            absolute = urljoin(final_url, value) if value else ""
+                            if absolute.startswith("https://") and not is_video_resource(absolute):
+                                resource_urls[absolute] = {"referer": final_url}
+
                 for tag in soup.find_all(["link", "script"]):
                     value = tag.get("href") or tag.get("src")
-                    if value: media_urls.add(urljoin(final_url, value))
+                    if value:
+                        absolute = urljoin(final_url, value)
+                        if absolute.startswith("https://") and not is_video_resource(absolute):
+                            resource_urls[absolute] = {"referer": final_url}
+
                 for tag in soup.find_all(style=True):
-                    for match in re.findall(r"url\(([^)]*)\)", tag.get("style", ""), flags=re.I): media_urls.add(urljoin(final_url, match.strip().strip("'").strip('"')))
+                    for match in re.findall(r"url\\(\\s*['\\\"]?([^'\\\")]+)", tag.get("style", ""), flags=re.I):
+                        absolute = urljoin(final_url, match.strip())
+                        if absolute.startswith("https://") and not is_video_resource(absolute):
+                            resource_urls[absolute] = {"referer": final_url}
                 for style_tag in soup.find_all("style"):
-                    for match in re.findall(r"url\(([^)]*)\)", style_tag.get_text(" "), flags=re.I): media_urls.add(urljoin(final_url, match.strip().strip("'").strip('"')))
-                # Preserve the browser-loaded web-help dependencies as well:
-                # stylesheets, scripts, fonts and other same-page resources. These are
-                # distinct from article attachments and embedded media.
-                try:
-                    loaded_resources = await page.evaluate("""() => performance.getEntriesByType('resource')
-                        .map(entry => entry.name)
-                        .filter(name => /^https?:\\/\\//i.test(name))""")
-                    for resource_url in loaded_resources:
-                        parsed_resource = urlparse(resource_url)
-                        resource_ext = Path(parsed_resource.path).suffix.lower()
-                        if resource_ext in {
-                            ".css", ".js", ".mjs", ".woff", ".woff2", ".ttf", ".otf",
-                            ".eot", ".map", ".png", ".jpg", ".jpeg", ".gif", ".webp",
-                            ".svg", ".avif", ".mp4", ".webm", ".pdf",
-                        }:
-                            media_urls.add(resource_url)
-                except Exception as resource_error:
-                    failures.append({"url": final_url, "error": f"Resource inventory failed: {resource_error}"})
-                for media_url in sorted(media_urls):
-                    if not media_url.startswith("https://"):
+                    for match in re.findall(r"url\\(\\s*['\\\"]?([^'\\\")]+)", style_tag.get_text(" "), flags=re.I):
+                        absolute = urljoin(final_url, match.strip())
+                        if absolute.startswith("https://") and not is_video_resource(absolute):
+                            resource_urls[absolute] = {"referer": final_url}
+
+                # Wait for browser response metadata; this catches extensionless downloads and CDN resources.
+                if NETWORK_TASKS:
+                    await asyncio.gather(*list(NETWORK_TASKS), return_exceptions=True)
+                for observed_url, observed in NETWORK_ASSETS.items():
+                    if observed.get("category") == "video_skipped":
+                        if not any(x.get("url") == observed_url for x in ASSET_RECORDS):
+                            ASSET_RECORDS.append({"url": observed_url, "status": "skipped_video", "content_type": observed.get("content_type", "")})
+                        continue
+                    resource_urls[observed_url] = {**observed, "referer": final_url}
+
+                for asset_url, metadata in resource_urls.items():
+                    if is_video_resource(asset_url, metadata.get("content_type", "")):
                         continue
                     try:
-                        if await save_asset(asset_session, media_url, "media"):
+                        if await save_asset(
+                            asset_session, asset_url, "resource",
+                            download_attr=metadata.get("download_attr", False),
+                            observed={**metadata, "referer": final_url}
+                        ):
                             assets += 1
                     except Exception as e:
-                        failures.append({"url":media_url,"error":str(e)})
+                        failures.append({"url": asset_url, "error": str(e)})
+
+                for asset_url, download_attr in download_links:
+                    try:
+                        if await save_asset(
+                            asset_session, asset_url, "attachment",
+                            download_attr=download_attr,
+                            observed={"referer": final_url}
+                        ):
+                            assets += 1
+                    except Exception as e:
+                        failures.append({"url": asset_url, "error": str(e)})
+
+                # CSS imports, images and fonts are second-level dependencies; expand in bounded waves.
+                try:
+                    await download_css_dependencies(asset_session)
+                except Exception as css_error:
+                    failures.append({"url": final_url, "error": f"CSS dependency discovery: {css_error}"})
+
                 pages+=1
                 print(f"[{pages}] {final_url}",flush=True)
                 await asyncio.sleep(DELAY)
@@ -782,6 +1007,7 @@ async def main():
                 if url not in page_failures and url not in seen:
                     page_failures.append(url)
                 print(f"[ERROR] {url}: {e}",flush=True)
+        persist_asset_manifest()
         await asset_session.close()
         await browser.close()
     if queue or page_failures:
@@ -791,7 +1017,7 @@ async def main():
         state_file.unlink(missing_ok=True)
         print("[COMPLETE] All discovered documentation URLs have been processed.", flush=True)
     (OUTPUT/"media_manifest.json").write_text(json.dumps({"assets": ASSET_RECORDS}, indent=2), encoding="utf-8")
-    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":len(ASSET_RECORDS),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":sum(1 for x in ASSET_RECORDS if x.get("status")=="saved"),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS if x.get("status")=="saved"),"videos_skipped":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_video"),"assets_failed":sum(1 for x in ASSET_RECORDS if x.get("status")=="failed"),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
