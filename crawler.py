@@ -56,8 +56,8 @@ SAVED_ASSET_URLS = set()
 NETWORK_ASSETS = {}
 NETWORK_TASKS = set()
 VIDEO_EXTENSIONS = {
-    ".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm", ".ogv", ".ogg",
-    ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd", ".ts"
+    ".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm", ".ogv",
+    ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd"
 }
 IMAGE_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".tif", ".tiff",
@@ -187,7 +187,7 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
                 return False
 
             # Prefer the server-provided attachment filename when present.
-            match = re.search(r"filename\\*=UTF-8''([^;]+)|filename=\"?([^\";]+)", disposition, re.I)
+            match = re.search(r"filename\*=UTF-8''([^;]+)|filename=\"?([^\";]+)", disposition, re.I)
             if match:
                 name = unquote(match.group(1) or match.group(2)).strip()
                 name = re.sub(r"[^A-Za-z0-9._-]", "_", name)[:160] or fallback_name
@@ -249,14 +249,14 @@ async def download_css_dependencies(session):
         for record in list(ASSET_RECORDS):
             if record.get("status") != "saved" or record.get("category") != "web_resources":
                 continue
-            if not str(record.get("path", "")).lower().endswith(".css"):
+            if not (str(record.get("path", "")).lower().endswith(".css") or "text/css" in record.get("content_type", "").lower()):
                 continue
             css_path = OUTPUT / record["path"]
             try:
                 css = css_path.read_text(encoding="utf-8", errors="replace")
             except Exception:
                 continue
-            for match in re.finditer(r"url\\(\\s*[\\'\\\"]?([^\\'\\\")]+)[\\'\\\"]?\\s*\\)|@import\\s+[\\'\\\"]([^\\'\\\"]+)", css, re.I):
+            for match in re.finditer(r"url\(\s*[\'\"]?([^\'\")]+)[\'\"]?\s*\)|@import\s+[\'\"]([^\'\"]+)", css, re.I):
                 raw = (match.group(1) or match.group(2) or "").strip()
                 if not raw or raw.startswith(("data:", "blob:", "#")):
                     continue
@@ -801,6 +801,7 @@ async def main():
             cookie_jar.update_cookies({cookie["name"]: cookie["value"]}, response_url=URL("https://" + domain + "/"))
         asset_session = aiohttp.ClientSession(cookie_jar=cookie_jar, headers={"User-Agent": "Mozilla/5.0 StarSteer-KB-Archive/1.0"})
         while queue and pages < MAX_PAGES:
+            NETWORK_ASSETS.clear()
             url=urldefrag(queue.popleft())[0]
             if url in seen or not allowed(url): continue
             try:
