@@ -244,6 +244,19 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
         persist_asset_manifest()
         raise
 
+CSS_URL_PATTERN = re.compile(
+    r"""url\(\s*['"]?([^'")]+)['"]?\s*\)|@import\s+['"]([^'"]+)""",
+    re.I
+)
+
+def extract_css_urls(css_text: str):
+    """Extract url(...) and @import references from CSS without matching data/blob URLs."""
+    return [
+        (match.group(1) or match.group(2)).strip()
+        for match in CSS_URL_PATTERN.finditer(css_text or "")
+        if (match.group(1) or match.group(2))
+    ]
+
 async def download_css_dependencies(session):
     """Download CSS-referenced images/fonts/imports in bounded discovery waves."""
     for _ in range(4):
@@ -258,8 +271,7 @@ async def download_css_dependencies(session):
                 css = css_path.read_text(encoding="utf-8", errors="replace")
             except Exception:
                 continue
-            for match in re.finditer(r"url\(\s*[\'\"]?([^\'\")]+)[\'\"]?\s*\)|@import\s+[\'\"]([^\'\"]+)", css, re.I):
-                raw = (match.group(1) or match.group(2) or "").strip()
+            for raw in extract_css_urls(css):
                 if not raw or raw.startswith(("data:", "blob:", "#")):
                     continue
                 dep = urljoin(record.get("final_url") or record["url"], raw)
@@ -356,7 +368,7 @@ def in_starsteer_tree(url: str) -> bool:
     """Accept same-KB links discovered from a validated StarSteer page or chapter tree.
 
     Solo KB uses flat, non-hierarchical URLs. Tree membership is therefore
-    established by graph traversal from the nine user-confirmed roots and
+    established by graph traversal from the eight user-confirmed roots and
     article-body links, never by a URL-prefix assumption or global sidebar.
     """
     if not allowed(url):
@@ -827,7 +839,7 @@ async def main():
                 seen = set(saved_state.get("seen", []))
                 print(f"[RESUME] Restoring scope-v5 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
         except Exception as exc:
-            print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the nine seed sections.", flush=True)
+            print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the eight seed sections.", flush=True)
             queue = deque(seed_urls); seen = set()
     else:
         queue = deque(seed_urls); seen = set()
@@ -906,10 +918,11 @@ async def main():
                 html=await page.content()
                 soup=BeautifulSoup(html,"html.parser")
                 stem=safe_name(final_url)
+                diag_stem = f"{stem}_{hashlib.sha1(final_url.encode('utf-8')).hexdigest()[:8]}"
                 content_root, content_anchors, scope_audit = documentation_anchors(soup)
                 diagnostics_dir = OUTPUT / "diagnostics"
                 diagnostics_dir.mkdir(parents=True, exist_ok=True)
-                (diagnostics_dir / f"scope_{stem}.json").write_text(
+                (diagnostics_dir / f"scope_{diag_stem}.json").write_text(
                     json.dumps({
                         "requested_url": url, "final_url": final_url,
                         "page_title": soup.title.get_text(" ", strip=True) if soup.title else "",
@@ -917,7 +930,7 @@ async def main():
                     }, indent=2), encoding="utf-8",
                 )
                 if content_root is None:
-                    (diagnostics_dir / f"unparsed_{stem}.html").write_text(html, encoding="utf-8")
+                    (diagnostics_dir / f"unparsed_{diag_stem}.html").write_text(html, encoding="utf-8")
                     failures.append({"url": url, "error": "No trustworthy article body detected; raw HTML and scope audit saved."})
                     if url not in page_failures:
                         page_failures.append(url)
@@ -948,8 +961,10 @@ async def main():
                 seen.add(url)
                 links=[]
                 download_links=[]
-                for anchor in soup.find_all("a", href=True):
-                    href = anchor.get("href")
+                for anchor in soup.find_all("a"):
+                    href = (anchor.get("href") or anchor.get("data-href")
+                            or anchor.get("data-url") or anchor.get("data-download-url")
+                            or anchor.get("data-file-url") or anchor.get("data-attachment-url"))
                     if not href:
                         continue
                     target = urldefrag(urljoin(final_url, href))[0]
@@ -957,12 +972,18 @@ async def main():
                         continue
                     ext = Path(urlparse(target).path).suffix.lower()
                     download_attr = anchor.has_attr("download")
+                    anchor_label = " ".join([
+                        anchor.get_text(" ", strip=True),
+                        str(anchor.get("title") or ""),
+                        str(anchor.get("aria-label") or "")
+                    ]).lower()
+                    download_hint = bool(re.search(r"\b(download|attachment|export|pdf|document|file)\b", anchor_label))
                     attachment_path = any(part in urlparse(target).path.lower() for part in ("/download/", "/attachment/", "/attachments/", "/file/"))
                     if is_video_resource(target):
                         if not any(x.get("url") == target for x in ASSET_RECORDS):
                             ASSET_RECORDS.append({"url": target, "status": "skipped_video"})
                         continue
-                    if download_attr or attachment_path or ext in ATTACHMENTS:
+                    if download_attr or download_hint or attachment_path or ext in ATTACHMENTS:
                         if target.startswith("https://") and not is_video_resource(target):
                             download_links.append((target, download_attr or attachment_path))
                     elif in_starsteer_tree(target) and target not in seen and target not in queue:
@@ -1001,13 +1022,13 @@ async def main():
                             resource_urls[absolute] = {"referer": final_url}
 
                 for tag in soup.find_all(style=True):
-                    for match in re.findall(r"url\(\s*['\"]?([^'\")]+)", tag.get("style", ""), flags=re.I):
-                        absolute = urljoin(final_url, match.strip())
+                    for raw in extract_css_urls(tag.get("style", "")):
+                        absolute = urljoin(final_url, raw)
                         if absolute.startswith("https://") and not is_video_resource(absolute):
                             resource_urls[absolute] = {"referer": final_url}
                 for style_tag in soup.find_all("style"):
-                    for match in re.findall(r"url\(\s*['\"]?([^'\")]+)", style_tag.get_text(" "), flags=re.I):
-                        absolute = urljoin(final_url, match.strip())
+                    for raw in extract_css_urls(style_tag.get_text(" ")):
+                        absolute = urljoin(final_url, raw)
                         if absolute.startswith("https://") and not is_video_resource(absolute):
                             resource_urls[absolute] = {"referer": final_url}
 
