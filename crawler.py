@@ -300,6 +300,29 @@ STARSTEER_ROOT_PATHS = {
     "/Python+Script+Database",
     "/Limitations",
 }
+async def block_video_request(route):
+    """Prevent browser-side downloads of known video files and streaming manifests."""
+    if is_video_resource(route.request.url):
+        print(f"[VIDEO-SKIP] Browser request blocked: {urlparse(route.request.url).path}", flush=True)
+        await route.abort()
+    else:
+        await route.continue_()
+
+async def load_lazy_content(page):
+    """Scroll through long articles so lazy images and other static help assets load."""
+    for _ in range(60):
+        metrics = await page.evaluate("""() => ({
+            y: window.scrollY,
+            height: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight),
+            viewport: window.innerHeight
+        })""")
+        if metrics["y"] + metrics["viewport"] >= metrics["height"] - 5:
+            break
+        await page.evaluate("window.scrollBy(0, Math.max(600, Math.floor(window.innerHeight * 0.8)))")
+        await page.wait_for_timeout(180)
+    await page.evaluate("window.scrollTo(0, 0)")
+    await page.wait_for_timeout(250)
+
 async def expand_navigation_tree(page):
     """Expand visible collapsed StarSteer tree nodes before collecting chapter links."""
     selectors = (
@@ -850,6 +873,7 @@ async def main():
         context=await browser.new_context(accept_downloads=True, ignore_https_errors=False)
         page=await context.new_page()
         await authenticate(page)
+        await context.route("**/*", block_video_request)
         page.on("response", on_network_response)
         from http.cookies import SimpleCookie
         cookie_jar = aiohttp.CookieJar(unsafe=True)
@@ -882,6 +906,7 @@ async def main():
                     pass
                 await page.wait_for_timeout(1200)
                 await expand_navigation_tree(page)
+                await load_lazy_content(page)
                 final_url=urldefrag(page.url)[0]
                 if not allowed(final_url):
                     # Never silently discard redirects: this is the most likely
@@ -1097,7 +1122,7 @@ async def main():
         state_file.unlink(missing_ok=True)
         print("[COMPLETE] All discovered documentation URLs have been processed.", flush=True)
     (OUTPUT/"media_manifest.json").write_text(json.dumps({"assets": ASSET_RECORDS}, indent=2), encoding="utf-8")
-    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":sum(1 for x in ASSET_RECORDS if x.get("status")=="saved"),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS if x.get("status")=="saved"),"videos_skipped":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_video"),"assets_failed":sum(1 for x in ASSET_RECORDS if x.get("status")=="failed"),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"pages_seen_total":len(seen),"seed_urls_total":len(seed_urls),"seed_urls_visited":sum(1 for seed in seed_urls if seed in seen),"assets_saved":sum(1 for x in ASSET_RECORDS if x.get("status")=="saved"),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS if x.get("status")=="saved"),"videos_skipped":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_video"),"assets_failed":sum(1 for x in ASSET_RECORDS if x.get("status")=="failed"),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
