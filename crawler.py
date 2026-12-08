@@ -57,7 +57,7 @@ NETWORK_ASSETS = {}
 NETWORK_TASKS = set()
 VIDEO_EXTENSIONS = {
     ".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm", ".ogv",
-    ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd"
+    ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd", ".3gp", ".3g2", ".flv", ".f4v", ".wmv", ".asf", ".vob", ".m2ts", ".mts", ".m2v", ".rm", ".rmvb", ".mxf"
 }
 IMAGE_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".tif", ".tiff",
@@ -101,9 +101,10 @@ def classify_asset(url: str, content_type: str = "", disposition: str = "",
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "application/vnd.ms-powerpoint",
         "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-        "application/zip", "application/x-7z-compressed", "application/x-rar-compressed",
-        "application/octet-stream"
-    } and ("attachment" in (disposition or "").lower() or download_attr):
+        "application/zip", "application/x-7z-compressed", "application/x-rar-compressed"
+    }:
+        return "attachments"
+    if mime == "application/octet-stream" and ("attachment" in (disposition or "").lower() or download_attr):
         return "attachments"
     if "attachment" in (disposition or "").lower() or download_attr:
         return "attachments"
@@ -167,7 +168,8 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
     timeout = aiohttp.ClientTimeout(total=None, connect=45, sock_read=180)
     temporary = None
     try:
-        async with session.get(asset_url, timeout=timeout, allow_redirects=True) as response:
+        request_headers = {"Referer": observed.get("referer") or START_URL}
+        async with session.get(asset_url, headers=request_headers, timeout=timeout, allow_redirects=True) as response:
             if response.status >= 400:
                 raise RuntimeError(f"HTTP {response.status} while downloading resource")
             mime = response.headers.get("content-type", observed.get("content_type", ""))
@@ -795,10 +797,18 @@ async def main():
         page=await context.new_page()
         await authenticate(page)
         page.on("response", on_network_response)
+        from http.cookies import SimpleCookie
         cookie_jar = aiohttp.CookieJar(unsafe=True)
         for cookie in await context.cookies():
-            domain = (cookie.get("domain") or "kb.solo.cloud").lstrip(".")
-            cookie_jar.update_cookies({cookie["name"]: cookie["value"]}, response_url=URL("https://" + domain + "/"))
+            domain = cookie.get("domain") or "kb.solo.cloud"
+            cookie_host = domain.lstrip(".")
+            morsels = SimpleCookie()
+            morsels[cookie["name"]] = cookie["value"]
+            morsels[cookie["name"]]["domain"] = domain
+            morsels[cookie["name"]]["path"] = cookie.get("path") or "/"
+            if cookie.get("secure"):
+                morsels[cookie["name"]]["secure"] = True
+            cookie_jar.update_cookies(morsels, response_url=URL("https://" + cookie_host + "/"))
         asset_session = aiohttp.ClientSession(cookie_jar=cookie_jar, headers={"User-Agent": "Mozilla/5.0 StarSteer-KB-Archive/1.0"})
         while queue and pages < MAX_PAGES:
             NETWORK_ASSETS.clear()
