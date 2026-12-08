@@ -244,7 +244,7 @@ async def save_auth_diagnostics(page, reason):
     try:
         details["auth_app_state"] = await page.evaluate("""() => {
             const root = document.querySelector('#auth-app');
-            const safeText = el => (el && (el.innerText || el.textContent) || '').replace(/\\s+/g, ' ').trim().slice(0, 2500);
+            const safeText = el => (el && (el.innerText || el.textContent) || '').replace(/\s+/g, ' ').trim().slice(0, 2500);
             const controls = Array.from(document.querySelectorAll('input,textarea,button,[role="textbox"],[contenteditable="true"]'))
                 .slice(0, 100).map(el => ({
                     tag: el.tagName, type: el.getAttribute('type'), name: el.getAttribute('name'),
@@ -259,7 +259,7 @@ async def save_auth_diagnostics(page, reason):
             }));
             const scripts = Array.from(document.scripts).map(s => ({src: s.src, loaded: !!s.src}));
             const resources = performance.getEntriesByType('resource')
-                .filter(r => /sso\\.solo\\.cloud|\\/js\\/|\\/assets\\//i.test(r.name))
+                .filter(r => /sso\.solo\.cloud|\/js\/|\/assets\//i.test(r.name))
                 .slice(-100).map(r => ({name: r.name, duration_ms: Math.round(r.duration), transfer_size: r.transferSize || 0}));
             return {
                 ready_state: document.readyState, title: document.title,
@@ -379,7 +379,7 @@ async def wait_for_auth_stage(page, stage, timeout_ms=90000):
         now = asyncio.get_running_loop().time()
         if now >= next_report:
             try:
-                body = (await page.locator("body").inner_text(timeout=1200)).replace("\\n", " ")[:260]
+                body = (await page.locator("body").inner_text(timeout=1200)).replace(/\s+/g, " ")[:260]
             except Exception:
                 body = ""
             print(
