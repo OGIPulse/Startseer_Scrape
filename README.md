@@ -1,19 +1,24 @@
 # StarSteer Knowledge Base archive crawler
 
-Private Playwright crawler for the authorized StarSteer Knowledge Base on Solo Cloud.
+Private GitHub Actions crawler for the authorized StarSteer Knowledge Base on Solo Cloud. **The intended execution environment is GitHub Actions; no crawler installation or execution on your PC is required.**
 
-## Authentication and access
+## GitHub-only operation
 
-Configure these repository secrets under **Settings → Secrets and variables → Actions**:
+1. Keep this repository **private**.
+2. Configure repository secrets under **Settings → Secrets and variables → Actions**:
+   - `ROGII_USERNAME` — authorized Solo/ROGII login
+   - `ROGII_PASSWORD` — password
+3. Open **Actions → StarSteer KB crawl → Run workflow → Run workflow**.
+4. Open the run to monitor page/resource discovery, authentication, test results and artifact upload.
+5. Download the `starsteer-kb-nonvideo-crawl` artifact from the completed run. It contains the rendered pages and downloaded non-video resources.
 
-- `ROGII_USERNAME` — your authorized Solo/ROGII login
-- `ROGII_PASSWORD` — your password
+The workflow uses a GitHub-hosted Ubuntu runner, Python 3.11 and Playwright Chromium. Credentials are injected only as process environment variables from Actions Secrets. They are not written to the repository, logs, artifacts, cache or crawler source.
 
-The crawler follows the normal Solo SSO flow. It does not bypass CAPTCHA, MFA, licensing, or other access controls. If human verification is required, the run stops and uploads diagnostics. Never put credentials, cookies, or session state in the repository. Keep this repository private.
+Solo authentication remains subject to the provider's access controls. The crawler does not bypass CAPTCHA, MFA, licensing or other verification. If Solo presents an interactive challenge that cannot be completed non-interactively in GitHub Actions, the run stops and uploads diagnostics. Do not place cookies or browser profiles in the repository as a workaround.
 
 ## Crawl scope
 
-The crawl seeds all eight entry points in the StarSteer tree:
+The crawler starts from all eight known StarSteer sections:
 
 1. `/StarSteer`
 2. `/StarSteer+Quick+Start+Guide`
@@ -24,45 +29,54 @@ The crawl seeds all eight entry points in the StarSteer tree:
 7. `/Python+Script+Database`
 8. `/Limitations`
 
-It recursively follows same-KB links found in article content and likely chapter-tree/sidebar containers. It captures rendered page HTML and Markdown, linked attachments, embedded image/video/audio sources, responsive image candidates, stylesheet/script references, fonts, and resource URLs observed by the browser. CSS `url(...)` references in page HTML are also inventoried. The scope audit and failed-resource report are retained for review; the crawler must not silently treat failed downloads as successful.
+It follows same-KB article and chapter-tree links and saves rendered HTML plus searchable Markdown. It discovers resources from page markup and observed browser responses, including:
 
-## Running the crawl
+- Images and responsive image variants
+- PDF, Word, Excel, PowerPoint, ZIP and other linked documents/attachments
+- Extensionless downloads identified through response MIME type, `Content-Disposition`, or HTML download attributes
+- CSS, JavaScript, source maps and fonts
+- CSS-referenced images, fonts and imported stylesheets
+- Audio files where they are exposed as help resources
 
-Open **Actions → StarSteer KB crawl → Run workflow** and select `main`. Each run can process up to 1,000 pages (subject to the six-hour runner timeout). The checkpoint resumes unprocessed pages on the next run. The workflow restores the asset and rendered-HTML cache before crawling and stores updated cache content after the run.
+**Video files and streams are deliberately excluded.** MP4, WebM, MOV, AVI, MKV, HLS playlists, DASH manifests and video-segment responses are marked `skipped_video`; they are not downloaded. Video poster images remain eligible as ordinary images.
 
-The crawler streams downloads to disk. `MAX_ASSET_BYTES=0` means no configured per-file size cap. This removes the previous 50 MiB rejection, but the runner's available disk space, network access, source permissions, and GitHub artifact/storage limits still apply.
+The crawler does not blindly save arbitrary HTML or API responses as attachments. It uses MIME types and response headers to identify extensionless files and records failures rather than silently treating them as successful.
 
-## Storage design
+## GitHub Actions limits and resume
 
-- **Git repository:** Markdown pages, crawl index, media manifest, reports, and resumable checkpoint. Large binary assets and rendered HTML are not committed to Git history.
-- **Actions cache:** retains downloaded assets and rendered HTML between resumable runs. Cache is a convenience and can be evicted; it is not the permanent archive.
-- **Actions artifact:** uploads the complete current `documentation/` folder, including HTML, assets, attachments, manifests and diagnostics, with 30-day retention.
+- Each run processes at most 1,000 pages, subject to the six-hour runner timeout.
+- The workflow restores the previous archive cache and saves a new cache even if a run fails, preserving the crawl checkpoint and resource inventory where the runner reaches the save step.
+- Run the workflow again to continue remaining pages and retry failed pages.
+- The cache is temporary and may be evicted; it is not the permanent archive.
+- The Actions artifact is retained for 30 days by this workflow. Download and preserve the final artifact in an approved storage location before it expires.
+- The workflow commits searchable Markdown and crawl reports to the private repository. Large binary assets, rendered HTML and diagnostics are excluded from Git history and retained in the artifact/cache.
+- `MAX_ASSET_BYTES=0` means there is no crawler-imposed per-file size cap. GitHub runner disk capacity, network limits, artifact limits and Solo permissions still apply. A 900 MB archive is not guaranteed; use the coverage report to assess completeness.
 
-Download and preserve the final artifact outside GitHub when the crawl is complete. Check **Settings → Billing and licensing → Usage** for Actions, cache and artifact-storage allowances before a large run. A 900 MB archive is a target estimate, not a guaranteed result; the report records actual bytes downloaded.
-
-## Main output
+## Output layout
 
 - `documentation/pages/*.md` — searchable Markdown copies
-- `documentation/pages/*.html` — rendered HTML copies, retained in cache/artifact
+- `documentation/pages/*.html` — rendered HTML copies (artifact/cache, not Git history)
 - `documentation/assets/images/` — images
-- `documentation/assets/media/` — video and audio
-- `documentation/assets/attachments/` — PDF, Office, ZIP and other attachments
-- `documentation/assets/web_resources/` — CSS, JavaScript, fonts and source maps
-- `documentation/media_manifest.json` — source URL, local path, byte size and content type for each saved asset
-- `documentation/index.json` and `documentation/crawl_report.md` — crawl totals, bytes and queue state
-- `documentation/failed_pages.csv` — page and resource failures
-- `documentation/crawl_state.json` — resumable queue when work remains
+- `documentation/assets/attachments/` — documents and downloadable attachments
+- `documentation/assets/web_resources/` — CSS, JavaScript, source maps and fonts
+- `documentation/assets/audio/` — audio help resources, if any
+- `documentation/media_manifest.json` — URL, local path, byte size, MIME type and status
+- `documentation/index.json` and `documentation/crawl_report.md` — crawl totals, bytes, queue state and skipped-video counts
+- `documentation/failed_pages.csv` — failed page/resource attempts
+- `documentation/crawl_state.json` — resumable page queue when work remains
+- `documentation/diagnostics/` — authentication and page-scope diagnostics (artifact only)
 
-## Local Windows run
+## Acceptance checks
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m playwright install chromium
-$env:ROGII_USERNAME = "your-login-email"
-$env:ROGII_PASSWORD = "your-password"
-python crawler.py
-```
+A crawl is not complete merely because the workflow is green or the artifact is large. Review:
 
-Do not commit credentials, browser cookies, or session-state files.
+1. All eight seed URLs have been visited successfully.
+2. The remaining page queue is zero.
+3. The page count is plausible compared with all visible StarSteer tree branches.
+4. Images, documents, web resources and audio (if present) have meaningful downloaded counts.
+5. Failed resources are reviewed; repeated 401/403, 404, unclassified MIME or download errors are resolved or explicitly accepted.
+6. The manifest shows videos as skipped, with no downloaded video category.
+
+## Security and licensing
+
+Use only the account's authorized access and comply with Solo/ROGII licensing and terms. Keep the repository private. Never commit passwords, tokens, cookies, browser state or proprietary archive binaries to Git history. Actions artifacts and caches are still hosted copies of proprietary documentation; restrict repository and artifact access accordingly.
