@@ -28,7 +28,7 @@ DELAY = float(os.getenv("CRAWL_DELAY", "0.8"))
 OUTPUT = Path(os.getenv("OUTPUT_DIR", "documentation"))
 USERNAME = os.getenv("ROGII_USERNAME", "")
 PASSWORD = os.getenv("ROGII_PASSWORD", "")
-ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".zip",".csv",".txt",".mp4",".webm",".mov",".m4v",".avi",".mp3",".wav",".m4a",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff"}
+ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".odt",".ods",".odp",".rtf",".zip",".7z",".rar",".tar",".gz",".tgz",".bz2",".xz",".exe",".msi",".csv",".txt",".json",".xml",".py",".ipynb",".ps1",".m3u8",".m3u",".ts",".vtt",".srt",".mp4",".webm",".mov",".m4v",".avi",".mp3",".wav",".m4a",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff"}
 # Keep large media from exhausting runner memory or exceeding GitHub's file-size limit.
 MAX_ASSET_BYTES = int(os.getenv("MAX_ASSET_BYTES", "0"))  # 0 = unlimited; downloads are streamed
 SKIP_SCHEMES = ("mailto:", "tel:", "javascript:", "data:")
@@ -64,7 +64,7 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset") -> b
     if ext in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".tif", ".tiff", ".avif"}: category = "images"
     elif ext in {".mp4", ".webm", ".mov", ".m4v", ".avi", ".mp3", ".wav", ".m4a"}: category = "media"
     elif ext in {".css", ".js", ".mjs", ".map", ".woff", ".woff2", ".ttf", ".otf", ".eot"}: category = "web_resources"
-    elif ext in {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip", ".csv", ".txt"}: category = "attachments"
+    elif ext in {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".odt", ".ods", ".odp", ".rtf", ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".exe", ".msi", ".csv", ".txt", ".json", ".xml", ".py", ".ipynb", ".ps1", ".m3u8", ".m3u", ".ts", ".vtt", ".srt"}: category = "attachments"
     else: category = "other"
     directory = OUTPUT / "assets" / category
     directory.mkdir(parents=True, exist_ok=True)
@@ -127,7 +127,7 @@ def is_global_navigation_node(node) -> bool:
 
 def navigation_tree_anchors(soup):
     """Collect chapter links from Solo KB tree/sidebar containers."""
-    selectors = ('[role="tree"] a[href]', '[role="treeitem"] a[href]', '[role="treeitem"][href]', '.page-tree a[href]', '.navigation-tree a[href]', '.tree-view a[href]', '.sidebar a[href]', '.side-bar a[href]', '.left-nav a[href]', '#sidebar a[href]', '#page-tree a[href]', 'aside a[href]')
+    selectors = ('[role="tree"] a[href]', '[role="treeitem"] a[href]', '[role="treeitem"][href]', '.page-tree a[href]', '.navigation-tree a[href]', '.tree-view a[href]', '[data-tree] a[href]', '.tree a[href]', '.tree-item a[href]', '.sidebar a[href]', '.side-bar a[href]', '.left-nav a[href]', '#sidebar a[href]', '#page-tree a[href]', 'aside a[href]')
     result, seen = [], set()
     for selector in selectors:
         for anchor in soup.select(selector):
