@@ -73,13 +73,15 @@ async def save_asset(context, asset_url: str, fallback_name: str = "asset") -> b
 # Explicit StarSteer entry points confirmed by the user. Solo KB uses
 # flat page URLs (not nested paths), so host-only filtering is NOT sufficient.
 STARSTEER_ROOT_PATHS = {
-    "/starsteer",
-    "/starsteer+quick+start+guide",
-    "/starsteer+manual",
-    "/python+script+database",
-    "/webinar+recordings",
-    "/best+geosteering+practices",
-    "/starsteer+what+s+new",
+    # Preserve the exact canonical path casing observed on kb.solo.cloud.
+    # The KB's SPA treats lowercase variants as a failed content request.
+    "/StarSteer",
+    "/StarSteer+Quick+Start+Guide",
+    "/StarSteer+Manual",
+    "/Python+Script+Database",
+    "/Webinar+Recordings",
+    "/Best+Geosteering+Practices",
+    "/StarSteer+What+s+new",
 }
 def is_global_navigation_node(node) -> bool:
     for parent in [node, *getattr(node, "parents", [])]:
@@ -529,7 +531,7 @@ async def main():
     if state_file.exists():
         try:
             saved_state = json.loads(state_file.read_text(encoding="utf-8"))
-            if saved_state.get("scope_version") != 2:
+            if saved_state.get("scope_version") != 3:
                 print("[RESUME-RESET] Discarding old host-wide checkpoint and restarting from the seven StarSteer seeds.", flush=True)
                 queue = deque(seed_urls)
                 seen = set()
@@ -537,7 +539,7 @@ async def main():
                 queue = deque(saved_state.get("queue", []))
                 queue.extend(saved_state.get("retry", []))
                 seen = set(saved_state.get("seen", []))
-                print(f"[RESUME] Restoring scope-v2 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
+                print(f"[RESUME] Restoring scope-v3 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
         except Exception as exc:
             print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the seven seed sections.", flush=True)
             queue = deque(seed_urls); seen = set()
@@ -689,7 +691,7 @@ async def main():
                 await asyncio.sleep(DELAY)
                 # Save progress and recycle the renderer every five pages.
                 if pages % 5 == 0:
-                    state_file.write_text(json.dumps({"scope_version": 2, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+                    state_file.write_text(json.dumps({"scope_version": 3, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
                     await page.close()
                     page = await context.new_page()
                     gc.collect()
@@ -700,7 +702,7 @@ async def main():
                 print(f"[ERROR] {url}: {e}",flush=True)
         await browser.close()
     if queue or page_failures:
-        state_file.write_text(json.dumps({"scope_version": 2, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+        state_file.write_text(json.dumps({"scope_version": 3, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
         print(f"[CHECKPOINT] Saved {len(queue)} queued URLs and {len(page_failures)} failed pages for retry on the next run.", flush=True)
     else:
         state_file.unlink(missing_ok=True)
