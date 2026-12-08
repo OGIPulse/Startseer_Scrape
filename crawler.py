@@ -519,7 +519,7 @@ async def save_auth_diagnostics(page, reason):
             }));
             const scripts = Array.from(document.scripts).map(s => ({src: s.src, loaded: !!s.src}));
             const resources = performance.getEntriesByType('resource')
-                .filter(r => /sso\.solo\.cloud|\/js\/|\/assets\//i.test(r.name))
+                .filter(r => /solo\.cloud|rogii\.com/i.test(r.name))
                 .slice(-100).map(r => ({name: r.name, duration_ms: Math.round(r.duration), transfer_size: r.transferSize || 0}));
             return {
                 ready_state: document.readyState, title: document.title,
