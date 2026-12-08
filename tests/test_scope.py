@@ -129,5 +129,18 @@ class StarSteerScopeTests(unittest.TestCase):
 
 
 
+    def test_css_dependencies_include_urls_and_imports(self):
+        refs = crawler.extract_css_urls(
+            "body{background:url('../images/map.png')} "
+            "@import url('layout.css'); @import 'print.css'; "
+            "@font-face{src:url(fonts/ui.woff2)}"
+        )
+        self.assertEqual(
+            refs,
+            ["../images/map.png", "layout.css", "print.css", "fonts/ui.woff2"],
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
