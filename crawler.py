@@ -584,6 +584,7 @@ async def main():
                 )
                 if content_root is None:
                     (diagnostics_dir / f"unparsed_{stem}.html").write_text(html, encoding="utf-8")
+                    failures.append({"url": url, "error": "No trustworthy article body detected; raw HTML and scope audit saved."})
                     if url not in page_failures:
                         page_failures.append(url)
                     print(f"[SCOPE-ERROR] No trustworthy article body found on {final_url}; raw HTML and DOM audit saved; URL retained for retry.", flush=True)
@@ -596,6 +597,7 @@ async def main():
                 article_text = article_soup.get_text(" ", strip=True)
                 if len(article_text) < 80:
                     (diagnostics_dir / f"unparsed_{stem}.html").write_text(html, encoding="utf-8")
+                    failures.append({"url": url, "error": f"Article body too short to trust ({len(article_text)} characters)."})
                     if url not in page_failures:
                         page_failures.append(url)
                     print(f"[SCOPE-ERROR] Article body on {final_url} is too short to trust; raw HTML retained.", flush=True)
