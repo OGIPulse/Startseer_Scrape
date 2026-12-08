@@ -25,7 +25,7 @@ The crawl starts from the seven StarSteer entry pages:
 6. `/Best+Geosteering+Practices`
 7. `/StarSteer+What+s+new`
 
-Solo KB uses flat page URLs rather than nested chapter paths. The crawler therefore discovers chapters through links in recognized article/document-body containers, not URL-prefix matching. Global navigation, sidebars, breadcrumbs, and footer links are excluded. Review the crawl report and scope warnings to verify the pages actually discovered; cross-links inside article content may still lead to related Solo KB material.
+Solo KB uses flat page URLs rather than nested chapter paths. The crawler discovers chapters from the best-scoring article-like DOM container (semantic article/content selectors plus text/heading/table scoring), not from the URL path. Site headers, navigation, sidebars, breadcrumbs, toolbars, and footers are excluded. Known Solo-wide destinations are blocked. Each processed page gets a DOM scope audit under `documentation/diagnostics/scope_*.json`; if no trustworthy article body is found, the raw HTML is saved under `documentation/diagnostics/unparsed_*.html` and the URL remains retryable rather than being marked visited. A new scope-version checkpoint invalidates old queues that may contain unrelated Solo navigation URLs.
 
 ## Running
 
@@ -55,7 +55,7 @@ Successful runs commit crawler output to `documentation/` and also upload a ZIP 
 - `documentation/diagnostics/*` — authentication or redirect diagnostics when generated
 - `documentation/crawl_state.json` — resumable queue and failed-page retry list when a batch is incomplete
 
-If authentication fails, the workflow skips the repository commit but still uploads the diagnostics artifact. Page URLs are marked visited only after their Markdown and HTML copies are saved; failed pages are retained for retry in the next batch.
+If authentication or article extraction fails, the workflow skips the repository commit but still uploads a diagnostics artifact (the workflow initializes the diagnostics folder before crawling). Page URLs are marked visited only after valid article text and its Markdown/HTML copies are saved; pages without a trustworthy content root are retained for retry. The workflow runs offline scope regression tests before starting the authenticated crawl.
 
 ## Local Windows run
 
