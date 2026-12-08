@@ -36,11 +36,13 @@ jobs:
           python -m compileall -q crawler.py tests
           python -m unittest discover -s tests -v
       - name: Restore resumable crawl files and downloaded assets
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             documentation/assets
             documentation/pages/*.html
+            documentation/crawl_state.json
+            documentation/media_manifest.json
           key: starsteer-archive-${{ github.run_id }}
           restore-keys: |
             starsteer-archive-
@@ -55,6 +57,17 @@ jobs:
           OUTPUT_DIR: documentation
           MAX_ASSET_BYTES: "0"
         run: python crawler.py
+      - name: Save resumable archive cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            documentation/assets
+            documentation/pages/*.html
+            documentation/crawl_state.json
+            documentation/media_manifest.json
+          key: starsteer-archive-${{ github.run_id }}
+
       - name: Commit documentation into the repository
         if: success()
         run: |
@@ -72,11 +85,11 @@ jobs:
             git commit -m "Update StarSteer documentation archive"
             git push
           fi
-      - name: Upload complete crawl backup (pages, images, videos, documents, reports)
+      - name: Upload StarSteer non-video archive (pages, images, documents, static resources and reports)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: starsteer-kb-complete-crawl
+          name: starsteer-kb-nonvideo-crawl
           path: documentation/**
           if-no-files-found: error
           compression-level: 0
