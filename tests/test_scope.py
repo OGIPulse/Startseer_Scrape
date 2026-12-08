@@ -142,5 +142,15 @@ class StarSteerScopeTests(unittest.TestCase):
 
 
 
+    def test_html_login_pages_are_not_misclassified_as_assets(self):
+        self.assertIsNone(
+            crawler.classify_asset("https://cdn.example/manual.pdf", "text/html")
+        )
+        self.assertIsNone(
+            crawler.classify_asset("https://cdn.example/app.js", "text/html", resource_type="script")
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
