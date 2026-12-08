@@ -127,7 +127,7 @@ def is_global_navigation_node(node) -> bool:
 
 def navigation_tree_anchors(soup):
     """Collect chapter links from Solo KB tree/sidebar containers."""
-    selectors = ('[role="tree"] a[href]', '[role="treeitem"] a[href]', '.page-tree a[href]', '.navigation-tree a[href]', '.tree-view a[href]', '.sidebar a[href]', '.side-bar a[href]', '.left-nav a[href]', '#sidebar a[href]', '#page-tree a[href]', 'aside a[href]')
+    selectors = ('[role="tree"] a[href]', '[role="treeitem"] a[href]', '[role="treeitem"][href]', '.page-tree a[href]', '.navigation-tree a[href]', '.tree-view a[href]', '.sidebar a[href]', '.side-bar a[href]', '.left-nav a[href]', '#sidebar a[href]', '#page-tree a[href]', 'aside a[href]')
     result, seen = [], set()
     for selector in selectors:
         for anchor in soup.select(selector):
