@@ -76,6 +76,23 @@ class StarSteerScopeTests(unittest.TestCase):
         self.assertEqual(anchors, [])
         self.assertIsNone(audit["selected"])
 
+    def test_starsteer_tree_navigation_links_are_discovered(self):
+        soup = BeautifulSoup('''<html><body><aside class="sidebar"><ul>
+          <li><a href="/StarSteer+Manual">Manual</a></li>
+          <li><a href="/Chapter+One">Chapter One</a></li>
+        </ul></aside></body></html>''', "html.parser")
+        hrefs = {a.get("href") for a in crawler.navigation_tree_anchors(soup)}
+        self.assertIn("/StarSteer+Manual", hrefs)
+        self.assertIn("/Chapter+One", hrefs)
+
+    def test_all_user_supplied_roots_are_present(self):
+        expected = {
+            "/StarSteer", "/StarSteer+Quick+Start+Guide", "/StarSteer+Manual",
+            "/Best+Geosteering+Practices", "/Webinar+Recordings",
+            "/Additional+Modules", "/Python+Script+Database", "/Limitations",
+        }
+        self.assertEqual(crawler.STARSTEER_ROOT_PATHS, expected)
+
 
 if __name__ == "__main__":
     unittest.main()
