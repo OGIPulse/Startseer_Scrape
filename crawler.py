@@ -990,6 +990,7 @@ async def main():
                 )
                 (OUTPUT/"pages"/(stem+".html")).write_text(html, encoding="utf-8")
                 seen.add(url)
+                seen.add(final_url)
                 links=[]
                 download_links=[]
                 tree_anchors = navigation_tree_anchors(soup)
@@ -1038,7 +1039,7 @@ async def main():
                             absolute = urljoin(final_url, value)
                             if absolute.startswith("https://") and not is_video_resource(absolute):
                                 resource_urls[absolute] = {"referer": final_url}
-                    srcset = tag.get("srcset")
+                    srcset = tag.get("srcset") or tag.get("data-srcset")
                     if srcset and tag.name not in {"video", "source"}:
                         for candidate in srcset.split(","):
                             value = candidate.strip().split(" ")[0]
@@ -1046,8 +1047,8 @@ async def main():
                             if absolute.startswith("https://") and not is_video_resource(absolute):
                                 resource_urls[absolute] = {"referer": final_url}
 
-                for tag in soup.find_all(["link", "script"]):
-                    value = tag.get("href") or tag.get("src")
+                for tag in soup.find_all(["link", "script", "image"]):
+                    value = tag.get("href") or tag.get("src") or tag.get("xlink:href")
                     if value:
                         absolute = urljoin(final_url, value)
                         if absolute.startswith("https://") and not is_video_resource(absolute):
