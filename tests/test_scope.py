@@ -52,6 +52,11 @@ class StarSteerScopeTests(unittest.TestCase):
         self.assertTrue(crawler.is_global_navigation_node(nav_link))
         self.assertTrue(crawler.is_global_navigation_node(sidebar_link))
 
+    def test_seed_urls_preserve_canonical_case(self):
+        self.assertIn("/Best+Geosteering+Practices", crawler.STARSTEER_ROOT_PATHS)
+        self.assertIn("/StarSteer+Manual", crawler.STARSTEER_ROOT_PATHS)
+        self.assertNotIn("/best+geosteering+practices", crawler.STARSTEER_ROOT_PATHS)
+
     def test_flat_chapter_urls_are_allowed_but_solo_home_pages_are_not(self):
         self.assertTrue(crawler.in_starsteer_tree("https://kb.solo.cloud/1.+StarSteer+Introduction"))
         self.assertTrue(crawler.in_starsteer_tree("https://kb.solo.cloud/4.+Typewell+Referencing"))
