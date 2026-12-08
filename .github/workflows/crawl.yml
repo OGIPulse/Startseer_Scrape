@@ -61,7 +61,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f documentation/diagnostics/workflow_started.txt
-          git add -A documentation/pages/*.md documentation/index.json documentation/media_manifest.json documentation/crawl_report.md documentation/failed_pages.csv documentation/crawl_state.json
+          for file in documentation/index.json documentation/media_manifest.json documentation/crawl_report.md documentation/failed_pages.csv documentation/crawl_state.json; do
+            if [ -f "$file" ]; then git add -A "$file"; fi
+          done
+          find documentation/pages -maxdepth 1 -type f -name '*.md' -print0 | xargs -0 -r git add -A
           if git diff --cached --quiet; then
             echo "No documentation changes to commit."
           else
