@@ -57,7 +57,7 @@ NETWORK_ASSETS = {}
 NETWORK_TASKS = set()
 VIDEO_EXTENSIONS = {
     ".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm", ".ogv",
-    ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd", ".3gp", ".3g2", ".flv", ".f4v", ".wmv", ".asf", ".vob", ".m2ts", ".mts", ".m2v", ".rm", ".rmvb", ".mxf"
+    ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd", ".ts", ".3gp", ".3g2", ".flv", ".f4v", ".wmv", ".asf", ".vob", ".m2ts", ".mts", ".m2v", ".rm", ".rmvb", ".mxf"
 }
 IMAGE_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".tif", ".tiff",
@@ -288,6 +288,37 @@ STARSTEER_ROOT_PATHS = {
     "/Python+Script+Database",
     "/Limitations",
 }
+async def expand_navigation_tree(page):
+    """Expand visible collapsed StarSteer tree nodes before collecting chapter links."""
+    selectors = (
+        '[role="tree"] [aria-expanded="false"]',
+        '[role="treeitem"][aria-expanded="false"]',
+        '.page-tree [aria-expanded="false"]',
+        '.navigation-tree [aria-expanded="false"]',
+        '.tree-view [aria-expanded="false"]',
+        '[data-tree] [aria-expanded="false"]',
+        '.sidebar [role="treeitem"][aria-expanded="false"]',
+    )
+    for _ in range(8):
+        expanded = 0
+        for selector in selectors:
+            try:
+                controls = page.locator(selector)
+                count = min(await controls.count(), 80)
+                for index in range(count):
+                    control = controls.nth(index)
+                    try:
+                        if await control.is_visible():
+                            await control.click(timeout=1500)
+                            expanded += 1
+                    except Exception:
+                        continue
+            except Exception:
+                continue
+        if not expanded:
+            break
+        await page.wait_for_timeout(300)
+
 def is_global_navigation_node(node) -> bool:
     for parent in [node, *getattr(node, "parents", [])]:
         if getattr(parent, "name", None) in {"header", "footer", "nav", "aside"}:
@@ -827,6 +858,7 @@ async def main():
                 except Exception:
                     pass
                 await page.wait_for_timeout(1200)
+                await expand_navigation_tree(page)
                 final_url=urldefrag(page.url)[0]
                 if not allowed(final_url):
                     # Never silently discard redirects: this is the most likely
@@ -915,6 +947,10 @@ async def main():
                     ext = Path(urlparse(target).path).suffix.lower()
                     download_attr = anchor.has_attr("download")
                     attachment_path = any(part in urlparse(target).path.lower() for part in ("/download/", "/attachment/", "/attachments/", "/file/"))
+                    if is_video_resource(target):
+                        if not any(x.get("url") == target for x in ASSET_RECORDS):
+                            ASSET_RECORDS.append({"url": target, "status": "skipped_video"})
+                        continue
                     if download_attr or attachment_path or ext in ATTACHMENTS:
                         if target.startswith("https://") and not is_video_resource(target):
                             download_links.append((target, download_attr or attachment_path))
