@@ -79,6 +79,7 @@ jobs:
           # Untrack any binaries committed by earlier crawler versions, but keep
           # the restored files on disk for the complete Actions artifact.
           git rm -r --cached --ignore-unmatch documentation/assets documentation/diagnostics || true
+          git rm --cached --ignore-unmatch documentation/media_manifest.json documentation/crawl_state.json documentation/failed_pages.csv || true
           find documentation/pages -maxdepth 1 -type f -name '*.html' -print0 | xargs -0 -r git rm --cached --ignore-unmatch
           git add -A documentation/
           if git diff --cached --quiet; then
