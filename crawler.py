@@ -1,5 +1,7 @@
 from __future__ import annotations
 import asyncio, csv, json, os, re, hashlib, gc
+import aiohttp
+from yarl import URL
 from collections import deque
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urldefrag, unquote
@@ -28,7 +30,7 @@ USERNAME = os.getenv("ROGII_USERNAME", "")
 PASSWORD = os.getenv("ROGII_PASSWORD", "")
 ATTACHMENTS = {".pdf",".doc",".docx",".xls",".xlsx",".ppt",".pptx",".zip",".csv",".txt",".mp4",".webm",".mov",".m4v",".avi",".mp3",".wav",".m4a",".png",".jpg",".jpeg",".gif",".webp",".svg",".tif",".tiff"}
 # Keep large media from exhausting runner memory or exceeding GitHub's file-size limit.
-MAX_ASSET_BYTES = int(os.getenv("MAX_ASSET_BYTES", str(50 * 1024 * 1024)))
+MAX_ASSET_BYTES = int(os.getenv("MAX_ASSET_BYTES", "0"))  # 0 = unlimited; downloads are streamed
 SKIP_SCHEMES = ("mailto:", "tel:", "javascript:", "data:")
 OUTPUT.mkdir(parents=True, exist_ok=True)
 AUTH_EVENTS = []
@@ -49,26 +51,44 @@ def allowed(url: str) -> bool:
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
 
 
-async def save_asset(context, asset_url: str, fallback_name: str = "asset") -> bool:
-    """Download one asset with a strict size guard; return True when newly saved."""
-    if not asset_url.startswith("https://"):
+ASSET_RECORDS = []
+SAVED_ASSET_URLS = set()
+
+async def save_asset(session, asset_url: str, fallback_name: str = "asset") -> bool:
+    """Stream one asset to disk so large media is not buffered in memory."""
+    if not asset_url.startswith(("https://", "http://")) or asset_url in SAVED_ASSET_URLS:
         return False
-    response = await context.request.get(asset_url, timeout=60000)
-    if not response.ok:
-        raise RuntimeError(f"HTTP {response.status} while downloading asset")
-    declared_size = int(response.headers.get("content-length", "0") or 0)
-    if declared_size > MAX_ASSET_BYTES:
-        raise RuntimeError(f"Asset exceeds MAX_ASSET_BYTES ({declared_size} bytes)")
-    data = await response.body()
-    if len(data) > MAX_ASSET_BYTES:
-        raise RuntimeError(f"Asset exceeds MAX_ASSET_BYTES ({len(data)} bytes)")
     raw_name = Path(urlparse(asset_url).path).name or fallback_name
-    name = re.sub(r"[^A-Za-z0-9._-]", "_", raw_name)[:120]
-    destination = OUTPUT / "assets" / (hashlib.sha1(asset_url.encode()).hexdigest()[:10] + "_" + name)
-    if destination.exists():
-        return False
-    destination.write_bytes(data)
-    return True
+    name = re.sub(r"[^A-Za-z0-9._-]", "_", raw_name)[:120] or fallback_name
+    ext = Path(name).suffix.lower()
+    if ext in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".tif", ".tiff", ".avif"}: category = "images"
+    elif ext in {".mp4", ".webm", ".mov", ".m4v", ".avi", ".mp3", ".wav", ".m4a"}: category = "media"
+    elif ext in {".css", ".js", ".mjs", ".map", ".woff", ".woff2", ".ttf", ".otf", ".eot"}: category = "web_resources"
+    elif ext in {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip", ".csv", ".txt"}: category = "attachments"
+    else: category = "other"
+    directory = OUTPUT / "assets" / category
+    directory.mkdir(parents=True, exist_ok=True)
+    destination = directory / (hashlib.sha1(asset_url.encode()).hexdigest()[:12] + "_" + name)
+    temporary = destination.with_suffix(destination.suffix + ".part")
+    total = 0
+    try:
+        timeout = aiohttp.ClientTimeout(total=None, connect=45, sock_read=180)
+        async with session.get(asset_url, timeout=timeout, allow_redirects=True) as response:
+            if response.status >= 400: raise RuntimeError(f"HTTP {response.status} while downloading asset")
+            declared = int(response.headers.get("content-length", "0") or 0)
+            if MAX_ASSET_BYTES and declared > MAX_ASSET_BYTES: raise RuntimeError(f"Asset exceeds configured limit ({declared} bytes)")
+            with temporary.open("wb") as out:
+                async for chunk in response.content.iter_chunked(1024 * 1024):
+                    total += len(chunk)
+                    if MAX_ASSET_BYTES and total > MAX_ASSET_BYTES: raise RuntimeError(f"Asset exceeds configured limit ({total} bytes)")
+                    out.write(chunk)
+            temporary.replace(destination)
+            SAVED_ASSET_URLS.add(asset_url)
+            ASSET_RECORDS.append({"url": asset_url, "path": str(destination.relative_to(OUTPUT)), "bytes": total, "content_type": response.headers.get("content-type", ""), "status": "saved"})
+            return True
+    except Exception:
+        temporary.unlink(missing_ok=True)
+        raise
 
 # Explicit StarSteer entry points confirmed by the user. Solo KB uses
 # flat page URLs (not nested paths), so host-only filtering is NOT sufficient.
@@ -83,7 +103,6 @@ STARSTEER_ROOT_PATHS = {
     "/Additional+Modules",
     "/Python+Script+Database",
     "/Limitations",
-    "/StarSteer+What+s+new",
 }
 def is_global_navigation_node(node) -> bool:
     for parent in [node, *getattr(node, "parents", [])]:
@@ -103,6 +122,19 @@ def is_global_navigation_node(node) -> bool:
         ):
             return True
     return False
+
+
+def navigation_tree_anchors(soup):
+    """Collect chapter links from Solo KB tree/sidebar containers."""
+    selectors = ('[role="tree"] a[href]', '[role="treeitem"] a[href]', '.page-tree a[href]', '.navigation-tree a[href]', '.tree-view a[href]', '.sidebar a[href]', '.side-bar a[href]', '.left-nav a[href]', '#sidebar a[href]', '#page-tree a[href]', 'aside a[href]')
+    result, seen = [], set()
+    for selector in selectors:
+        for anchor in soup.select(selector):
+            if anchor in seen: continue
+            seen.add(anchor)
+            if any(getattr(p, "name", None) in {"header", "footer"} for p in [anchor, *anchor.parents]): continue
+            if anchor.get("href"): result.append(anchor)
+    return result
 
 
 def in_starsteer_tree(url: str) -> bool:
@@ -532,12 +564,9 @@ async def authenticate(page):
 
 async def main():
     crawl_started_at = datetime.now(timezone.utc).isoformat()
-    # Seed the StarSteer landing page and the six additional sections supplied by the user.
+    # Seed the landing page and all seven child sections in the supplied tree.
     base = urlparse(START_URL)
-    seed_urls = [START_URL] + [
-        f"{base.scheme}://{base.netloc}{path}" for path in sorted(STARSTEER_ROOT_PATHS)
-        if path.lower() != (urlparse(START_URL).path or "").lower()
-    ]
+    seed_urls = list(dict.fromkeys([f"{base.scheme}://{base.netloc}/StarSteer"] + [f"{base.scheme}://{base.netloc}{path}" for path in sorted(STARSTEER_ROOT_PATHS) if path != "/StarSteer"]))
     state_file = OUTPUT / "crawl_state.json"
     if state_file.exists():
         try:
@@ -563,6 +592,11 @@ async def main():
         context=await browser.new_context(accept_downloads=True, ignore_https_errors=False)
         page=await context.new_page()
         await authenticate(page)
+        cookie_jar = aiohttp.CookieJar(unsafe=True)
+        for cookie in await context.cookies():
+            domain = (cookie.get("domain") or "kb.solo.cloud").lstrip(".")
+            cookie_jar.update_cookies({cookie["name"]: cookie["value"]}, response_url=URL("https://" + domain + "/"))
+        asset_session = aiohttp.ClientSession(cookie_jar=cookie_jar, headers={"User-Agent": "Mozilla/5.0 StarSteer-KB-Archive/1.0"})
         while queue and pages < MAX_PAGES:
             url=urldefrag(queue.popleft())[0]
             if url in seen or not allowed(url): continue
@@ -656,7 +690,9 @@ async def main():
                 (OUTPUT/"pages"/(stem+".html")).write_text(html, encoding="utf-8")
                 seen.add(url)
                 links=[]
-                for anchor in content_anchors:
+                tree_anchors = navigation_tree_anchors(soup)
+                all_page_anchors = list(dict.fromkeys(content_anchors + tree_anchors))
+                for anchor in all_page_anchors:
                     href = anchor.get("href")
                     if not href:
                         continue
@@ -671,15 +707,15 @@ async def main():
                         links.append(target)
                 for i, asset_url in enumerate(dict.fromkeys(links)):
                     try:
-                        if await save_asset(context, asset_url, f"attachment_{i}"):
+                        if await save_asset(asset_session, asset_url, f"attachment_{i}"):
                             assets += 1
                     except Exception as e:
                         failures.append({"url":asset_url,"error":str(e)})
                 # Download embedded images, responsive image candidates, video/audio
                 # sources and poster frames in addition to linked attachments.
                 media_urls = set()
-                for tag in article_soup.find_all(["img", "source", "video", "audio"]):
-                    for attr in ("src", "poster"):
+                for tag in soup.find_all(["img", "source", "video", "audio", "iframe", "object", "embed"]):
+                    for attr in ("src", "poster", "data"):
                         value = tag.get(attr)
                         if value:
                             media_urls.add(urljoin(final_url, value))
@@ -689,6 +725,13 @@ async def main():
                             value = candidate.strip().split(" ")[0]
                             if value:
                                 media_urls.add(urljoin(final_url, value))
+                for tag in soup.find_all(["link", "script"]):
+                    value = tag.get("href") or tag.get("src")
+                    if value: media_urls.add(urljoin(final_url, value))
+                for tag in soup.find_all(style=True):
+                    for match in re.findall(r"url\\((?:['\\\"])?([^)'\\\"]+)", tag.get("style", ""), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
+                for style_tag in soup.find_all("style"):
+                    for match in re.findall(r"url\\((?:['\\\"])?([^)'\\\"]+)", style_tag.get_text(" "), flags=re.I): media_urls.add(urljoin(final_url, match.strip()))
                 # Preserve the browser-loaded web-help dependencies as well:
                 # stylesheets, scripts, fonts and other same-page resources. These are
                 # distinct from article attachments and embedded media.
@@ -711,7 +754,7 @@ async def main():
                     if not media_url.startswith("https://"):
                         continue
                     try:
-                        if await save_asset(context, media_url, "media"):
+                        if await save_asset(asset_session, media_url, "media"):
                             assets += 1
                     except Exception as e:
                         failures.append({"url":media_url,"error":str(e)})
@@ -729,6 +772,7 @@ async def main():
                 if url not in page_failures and url not in seen:
                     page_failures.append(url)
                 print(f"[ERROR] {url}: {e}",flush=True)
+        await asset_session.close()
         await browser.close()
     if queue or page_failures:
         state_file.write_text(json.dumps({"scope_version": 3, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
@@ -736,7 +780,8 @@ async def main():
     else:
         state_file.unlink(missing_ok=True)
         print("[COMPLETE] All discovered documentation URLs have been processed.", flush=True)
-    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":assets,"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
+    (OUTPUT/"media_manifest.json").write_text(json.dumps({"assets": ASSET_RECORDS}, indent=2), encoding="utf-8")
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"assets_saved":len(ASSET_RECORDS),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
