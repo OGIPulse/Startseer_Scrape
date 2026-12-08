@@ -179,35 +179,40 @@ async def auth_frames(page):
 
 
 async def visible_login_input(page):
-    """Find a visible non-password input in the main document or any iframe."""
+    """Find a visible username/email textbox, including accessible and editable controls."""
+    selectors = (
+        'input:not([type="hidden"]):not([type="password"]):not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"])',
+        'textarea',
+        '[role="textbox"]',
+        '[contenteditable="true"]',
+    )
     for frame in await auth_frames(page):
-        try:
-            inputs = frame.locator("input")
-            count = await inputs.count()
-            for i in range(min(count, 30)):
-                field = inputs.nth(i)
-                try:
-                    if not await field.is_visible():
+        for selector in selectors:
+            try:
+                fields = frame.locator(selector)
+                for i in range(min(await fields.count(), 30)):
+                    field = fields.nth(i)
+                    try:
+                        if await field.is_visible():
+                            return frame, field
+                    except Exception:
                         continue
-                    typ = (await field.get_attribute("type") or "text").lower()
-                    if typ in {"hidden", "password", "submit", "button", "checkbox", "radio", "file"}:
-                        continue
-                    return frame, field
-                except Exception:
-                    continue
-        except Exception:
-            continue
+            except Exception:
+                continue
     return None, None
 
 
 async def visible_password_input(page):
     for frame in await auth_frames(page):
-        try:
-            field = frame.locator('input[type="password"]').first
-            if await field.is_visible():
-                return frame, field
-        except Exception:
-            continue
+        for selector in ('input[type="password"]', '[role="textbox"][data-password="true"]'):
+            try:
+                fields = frame.locator(selector)
+                for i in range(min(await fields.count(), 10)):
+                    field = fields.nth(i)
+                    if await field.is_visible():
+                        return frame, field
+            except Exception:
+                continue
     return None, None
 
 
@@ -235,21 +240,33 @@ async def save_auth_diagnostics(page, reason):
     """Save a privacy-conscious page snapshot without input values or full HTML."""
     diag = OUTPUT / "diagnostics"
     diag.mkdir(parents=True, exist_ok=True)
-    details = {"reason": reason, "page_url": page.url, "frames": [], "network_and_console_events": AUTH_EVENTS[-100:]}
+    details = {"reason": reason, "page_url": page.url, "frames": [], "network_and_console_events": AUTH_EVENTS[-150:]}
     try:
         details["auth_app_state"] = await page.evaluate("""() => {
             const root = document.querySelector('#auth-app');
+            const safeText = el => (el && (el.innerText || el.textContent) || '').replace(/\\s+/g, ' ').trim().slice(0, 2500);
+            const controls = Array.from(document.querySelectorAll('input,textarea,button,[role="textbox"],[contenteditable="true"]'))
+                .slice(0, 100).map(el => ({
+                    tag: el.tagName, type: el.getAttribute('type'), name: el.getAttribute('name'),
+                    id: el.id || '', placeholder: el.getAttribute('placeholder'),
+                    aria_label: el.getAttribute('aria-label'), role: el.getAttribute('role'),
+                    visible: !!(el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'),
+                    text: el.tagName === 'BUTTON' ? safeText(el).slice(0, 160) : ''
+                }));
+            const forms = Array.from(document.forms).slice(0, 30).map(form => ({
+                action: form.action, method: form.method, text: safeText(form).slice(0, 500),
+                controls: form.querySelectorAll('input,textarea,button').length
+            }));
             const scripts = Array.from(document.scripts).map(s => ({src: s.src, loaded: !!s.src}));
             const resources = performance.getEntriesByType('resource')
-                .filter(r => /sso\\.solo\\.cloud|\\/js\\//i.test(r.name))
-                .slice(-60).map(r => ({name: r.name, duration_ms: Math.round(r.duration), transfer_size: r.transferSize || 0}));
+                .filter(r => /sso\\.solo\\.cloud|\\/js\\/|\\/assets\\//i.test(r.name))
+                .slice(-100).map(r => ({name: r.name, duration_ms: Math.round(r.duration), transfer_size: r.transferSize || 0}));
             return {
-                ready_state: document.readyState,
-                root_exists: !!root,
-                root_children: root ? root.childElementCount : 0,
-                root_text: root ? (root.innerText || '').slice(0, 1500) : '',
-                scripts,
-                resources
+                ready_state: document.readyState, title: document.title,
+                root_exists: !!root, root_children: root ? root.childElementCount : 0,
+                root_text: root ? safeText(root) : '', body_text: safeText(document.body),
+                controls, forms, scripts, resources,
+                iframe_count: document.querySelectorAll('iframe').length
             };
         }""")
     except Exception as exc:
@@ -334,8 +351,9 @@ async def detect_verification_challenge(page):
 
 
 async def wait_for_auth_stage(page, stage, timeout_ms=90000):
-    """Poll for the expected next SSO state instead of relying on fixed sleeps."""
+    """Poll SSO state and emit sanitized progress diagnostics while the SPA loads."""
     deadline = asyncio.get_running_loop().time() + timeout_ms / 1000
+    next_report = asyncio.get_running_loop().time()
     while asyncio.get_running_loop().time() < deadline:
         challenge = await detect_verification_challenge(page)
         if challenge:
@@ -358,6 +376,18 @@ async def wait_for_auth_stage(page, stage, timeout_ms=90000):
             if login_field is not None:
                 return "login", (login_frame, login_field)
 
+        now = asyncio.get_running_loop().time()
+        if now >= next_report:
+            try:
+                body = (await page.locator("body").inner_text(timeout=1200)).replace("\\n", " ")[:260]
+            except Exception:
+                body = ""
+            print(
+                f"[AUTH-WAIT] stage={stage} url={page.url!r} "
+                f"frames={len(page.frames)} body_excerpt={body!r}",
+                flush=True,
+            )
+            next_report = now + 15
         await page.wait_for_timeout(750)
     return "timeout", None
 
