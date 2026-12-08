@@ -78,9 +78,11 @@ STARSTEER_ROOT_PATHS = {
     "/StarSteer",
     "/StarSteer+Quick+Start+Guide",
     "/StarSteer+Manual",
-    "/Python+Script+Database",
-    "/Webinar+Recordings",
     "/Best+Geosteering+Practices",
+    "/Webinar+Recordings",
+    "/Additional+Modules",
+    "/Python+Script+Database",
+    "/Limitations",
     "/StarSteer+What+s+new",
 }
 def is_global_navigation_node(node) -> bool:
@@ -104,11 +106,20 @@ def is_global_navigation_node(node) -> bool:
 
 
 def in_starsteer_tree(url: str) -> bool:
-    """Host gate for links discovered inside a validated StarSteer article body."""
+    """Accept same-KB links discovered from a validated StarSteer article body.
+
+    Solo KB uses flat, non-hierarchical URLs. Tree membership is therefore
+    established by graph traversal from the nine user-confirmed roots and
+    article-body links, never by a URL-prefix assumption or global sidebar.
+    """
     if not allowed(url):
         return False
     path = (urlparse(url).path or "/").lower().rstrip("/") or "/"
-    return path not in {"/", "/solo+status", "/solo+feed", "/projects", "/well+streaming", "/data+sources"}
+    blocked = {
+        "/", "/solo+status", "/solo+feed", "/projects",
+        "/well+streaming", "/data+sources",
+    }
+    return path not in blocked
 
 
 def documentation_anchors(soup):
@@ -532,16 +543,16 @@ async def main():
         try:
             saved_state = json.loads(state_file.read_text(encoding="utf-8"))
             if saved_state.get("scope_version") != 3:
-                print("[RESUME-RESET] Discarding old host-wide checkpoint and restarting from the seven StarSteer seeds.", flush=True)
+                print("[RESUME-RESET] Discarding old checkpoint and restarting from the nine StarSteer roots.", flush=True)
                 queue = deque(seed_urls)
                 seen = set()
             else:
                 queue = deque(saved_state.get("queue", []))
                 queue.extend(saved_state.get("retry", []))
                 seen = set(saved_state.get("seen", []))
-                print(f"[RESUME] Restoring scope-v3 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
+                print(f"[RESUME] Restoring scope-v4 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
         except Exception as exc:
-            print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the seven seed sections.", flush=True)
+            print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the nine seed sections.", flush=True)
             queue = deque(seed_urls); seen = set()
     else:
         queue = deque(seed_urls); seen = set()
@@ -678,6 +689,24 @@ async def main():
                             value = candidate.strip().split(" ")[0]
                             if value:
                                 media_urls.add(urljoin(final_url, value))
+                # Preserve the browser-loaded web-help dependencies as well:
+                # stylesheets, scripts, fonts and other same-page resources. These are
+                # distinct from article attachments and embedded media.
+                try:
+                    loaded_resources = await page.evaluate("""() => performance.getEntriesByType('resource')
+                        .map(entry => entry.name)
+                        .filter(name => /^https?:\\/\\//i.test(name))""")
+                    for resource_url in loaded_resources:
+                        parsed_resource = urlparse(resource_url)
+                        resource_ext = Path(parsed_resource.path).suffix.lower()
+                        if resource_ext in {
+                            ".css", ".js", ".mjs", ".woff", ".woff2", ".ttf", ".otf",
+                            ".eot", ".map", ".png", ".jpg", ".jpeg", ".gif", ".webp",
+                            ".svg", ".avif", ".mp4", ".webm", ".pdf",
+                        }:
+                            media_urls.add(resource_url)
+                except Exception as resource_error:
+                    failures.append({"url": final_url, "error": f"Resource inventory failed: {resource_error}"})
                 for media_url in sorted(media_urls):
                     if not media_url.startswith("https://"):
                         continue
@@ -691,7 +720,7 @@ async def main():
                 await asyncio.sleep(DELAY)
                 # Save progress and recycle the renderer every five pages.
                 if pages % 5 == 0:
-                    state_file.write_text(json.dumps({"scope_version": 3, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
+                    state_file.write_text(json.dumps({"scope_version": 4, "seen": sorted(seen), "queue": list(queue), "retry": page_failures}, indent=2), encoding="utf-8")
                     await page.close()
                     page = await context.new_page()
                     gc.collect()
