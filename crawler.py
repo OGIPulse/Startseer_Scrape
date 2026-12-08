@@ -303,7 +303,11 @@ STARSTEER_ROOT_PATHS = {
 async def block_video_request(route):
     """Prevent browser-side downloads of known video files and streaming manifests."""
     if is_video_resource(route.request.url):
-        print(f"[VIDEO-SKIP] Browser request blocked: {urlparse(route.request.url).path}", flush=True)
+        video_url = route.request.url
+        if not any(item.get("url") == video_url for item in ASSET_RECORDS):
+            ASSET_RECORDS.append({"url": video_url, "status": "skipped_video"})
+            persist_asset_manifest()
+        print(f"[VIDEO-SKIP] Browser request blocked: {urlparse(video_url).path}", flush=True)
         await route.abort()
     else:
         await route.continue_()
