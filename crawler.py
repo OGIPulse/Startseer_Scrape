@@ -684,11 +684,22 @@ async def authenticate(page):
         "type": "requestfailed", "url": req.url[:700],
         "failure": (req.failure or "unknown")[:500]
     }))
-    page.on("response", lambda resp: AUTH_EVENTS.append({
-        "type": "response", "status": resp.status, "url": resp.url[:700]
-    }) if urlparse(resp.url).hostname in {"sso.solo.cloud"} and (
-        "/js/" in resp.url or "/assets/" in resp.url or resp.status >= 400
-    ) else None)
+    def record_auth_response(resp):
+        parsed = urlparse(resp.url)
+        # Record SSO/identity responses and every HTTP error without query strings,
+        # which may contain short-lived signed tokens or session identifiers.
+        if parsed.hostname and (
+            parsed.hostname == "sso.solo.cloud"
+            or parsed.hostname.endswith(".solo.cloud")
+            or resp.status >= 400
+        ):
+            safe_url = parsed._replace(query="", fragment="").geturl()
+            if resp.status >= 400 or "/js/" in parsed.path or "/assets/" in parsed.path:
+                AUTH_EVENTS.append({
+                    "type": "response", "status": resp.status,
+                    "url": safe_url[:700], "resource_type": resp.request.resource_type
+                })
+    page.on("response", record_auth_response)
 
     if not USERNAME or not PASSWORD:
         raise RuntimeError("Missing ROGII_USERNAME or ROGII_PASSWORD repository secrets.")
