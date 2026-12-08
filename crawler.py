@@ -379,7 +379,7 @@ async def wait_for_auth_stage(page, stage, timeout_ms=90000):
         now = asyncio.get_running_loop().time()
         if now >= next_report:
             try:
-                body = re.sub(r"\\s+", " ", await page.locator("body").inner_text(timeout=1200))[:260]
+                body = re.sub(r"\s+", " ", await page.locator("body").inner_text(timeout=1200))[:260]
             except Exception:
                 body = ""
             print(
