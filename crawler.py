@@ -172,13 +172,13 @@ def save_inline_image_asset(asset_url: str) -> bool:
     path = unquote(urlparse(asset_url).path).lstrip("/")
     try:
         payload = base64.b64decode(path, validate=False)
-        if payload.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        if payload.startswith(b"\x89PNG\r\n\x1a\n"):
             extension, mime = ".png", "image/png"
         elif payload.startswith((b"GIF87a", b"GIF89a")):
             extension, mime = ".gif", "image/gif"
         elif payload.startswith(b"RIFF") and payload[8:12] == b"WEBP":
             extension, mime = ".webp", "image/webp"
-        elif payload.startswith(b"\\xff\\xd8\\xff"):
+        elif payload.startswith(b"\xff\xd8\xff"):
             extension, mime = ".jpg", "image/jpeg"
         else:
             return False
