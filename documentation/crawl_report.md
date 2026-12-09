@@ -8,7 +8,7 @@
 - **Asset bytes saved:** 4146046961
 - **Videos indexed after deduplication:** 183
 - **Duplicate video records merged:** 10
-- **Generic video titles backfilled:** 173
+- **Generic video titles backfilled:** 175
 - **Legacy HTML responses reclassified:** 26
 - **Remaining genuine asset failures:** 7
 - **Remaining page retry queue:** 1
