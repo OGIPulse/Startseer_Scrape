@@ -96,6 +96,8 @@ def is_video_resource(url: str, content_type: str = "") -> bool:
     decoded_path = decoded_path.split("?", 1)[0]
     ext = Path(decoded_path).suffix.lower()
     mime = (content_type or "").split(";", 1)[0].strip().lower()
+    if re.search(r"\\.(?:png|jpe?g|gif|webp|svg|tiff?|avif|bmp|ico)(?:$|[?])", unquote(urlparse(url).path), re.I):
+        return "images"
     return ext in VIDEO_EXTENSIONS or mime.startswith("video/") or mime in {
         "application/vnd.apple.mpegurl", "application/x-mpegurl", "application/dash+xml"
     }
