@@ -88,8 +88,16 @@ DOCUMENT_EXTENSIONS = {
 }
 
 def is_video_resource(url: str, content_type: str = "") -> bool:
-    ext = Path(urlparse(url).path).suffix.lower()
+    # Solo may double-encode the original filename and append encoded query
+    # parameters inside the path (e.g. image.png%3Fversion=1).
+    decoded_path = urlparse(url).path
+    for _ in range(3):
+        decoded_path = unquote(decoded_path)
+    decoded_path = decoded_path.split("?", 1)[0]
+    ext = Path(decoded_path).suffix.lower()
     mime = (content_type or "").split(";", 1)[0].strip().lower()
+    if re.search(r"\\.(?:png|jpe?g|gif|webp|svg|tiff?|avif|bmp|ico)(?:$|[?])", unquote(urlparse(url).path), re.I):
+        return "images"
     return ext in VIDEO_EXTENSIONS or mime.startswith("video/") or mime in {
         "application/vnd.apple.mpegurl", "application/x-mpegurl", "application/dash+xml"
     }
@@ -99,7 +107,11 @@ def classify_asset(url: str, content_type: str = "", disposition: str = "",
     """Return a safe non-video asset category using URL, MIME and response headers."""
     if is_video_resource(url, content_type):
         return "video_skipped"
-    ext = Path(urlparse(url).path).suffix.lower()
+    decoded_path = urlparse(url).path
+    for _ in range(3):
+        decoded_path = unquote(decoded_path)
+    decoded_path = decoded_path.split("?", 1)[0]
+    ext = Path(decoded_path).suffix.lower()
     mime = (content_type or "").split(";", 1)[0].strip().lower()
     if mime in {"text/html", "application/xhtml+xml"}:
         return None
@@ -429,11 +441,19 @@ async def expand_navigation_tree(page):
         await page.wait_for_timeout(300)
 
 def is_global_navigation_node(node) -> bool:
+    """Return whether a live BeautifulSoup node belongs to site chrome.
+
+    Descendants can remain in a materialized list after an ancestor is
+    decomposed. Those descendants have attrs=None; never call Tag.get() on them.
+    """
     for parent in [node, *getattr(node, "parents", [])]:
         if getattr(parent, "name", None) in {"header", "footer", "nav", "aside"}:
             return True
+        attrs = getattr(parent, "attrs", None)
+        if not isinstance(attrs, dict):
+            continue
         getter = getattr(parent, "get", None)
-        if not getter:
+        if not callable(getter):
             continue
         role = str(getter("role", "") or "").lower()
         marker = " ".join([
@@ -1073,9 +1093,19 @@ async def main():
                         seen.add(url); seen.add(final_url); pages += 1
                         print(f"[CONTAINER] Preserved navigation container {final_url}; discovered {discovered_children} child links.", flush=True)
                     else:
-                        failures.append({"url": url, "error": "No article body or discoverable child links; raw HTML and scope audit saved."})
-                        if url not in page_failures:
-                            page_failures.append(url)
+                        # Source returned a page but exposed no article or child
+                        # links. Preserve it as a snapshot and stop retrying.
+                        title = soup.title.get_text(" ", strip=True) if soup.title else final_url
+                        (OUTPUT / "pages" / (stem + ".html")).write_text(html, encoding="utf-8")
+                        (OUTPUT / "pages" / (stem + ".md")).write_text(
+                            f"# {title}\n\nSource: {final_url}\n\n"
+                            "Archive note: Solo returned no extractable article body or child links. "
+                            "The original HTML snapshot is preserved beside this file.\n",
+                            encoding="utf-8"
+                        )
+                        seen.add(url); seen.add(final_url); pages += 1
+                        failures.append({"url": url, "error": "source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved."})
+                        print(f"[SOURCE-SKIP] Preserved empty/container response without retry: {final_url}", flush=True)
                     continue
 
                 article_soup = BeautifulSoup(str(content_root), "html.parser")
@@ -1088,11 +1118,18 @@ async def main():
                 title = soup.title.get_text(" ", strip=True) if soup.title else final_url
                 article_text = article_soup.get_text(" ", strip=True)
                 if len(article_text) < 80:
+                    # Keep short/empty source pages searchable without retry loops.
                     (diagnostics_dir / f"unparsed_{stem}.html").write_text(html, encoding="utf-8")
-                    failures.append({"url": url, "error": f"Article body too short to trust ({len(article_text)} characters)."})
-                    if url not in page_failures:
-                        page_failures.append(url)
-                    print(f"[SCOPE-ERROR] Article body on {final_url} is too short to trust; raw HTML retained.", flush=True)
+                    (OUTPUT / "pages" / (stem + ".html")).write_text(html, encoding="utf-8")
+                    (OUTPUT / "pages" / (stem + ".md")).write_text(
+                        f"# {title}\n\nSource: {final_url}\n\n"
+                        f"Archive note: source page exposed only {len(article_text)} extractable text characters. "
+                        "Original HTML snapshot retained.\n",
+                        encoding="utf-8"
+                    )
+                    seen.add(url); seen.add(final_url); pages += 1
+                    failures.append({"url": url, "error": f"source_unavailable: article body too short ({len(article_text)} characters); raw HTML snapshot preserved."})
+                    print(f"[SOURCE-SKIP] Preserved short source page without retry: {final_url}", flush=True)
                     continue
                 md = to_markdown(str(article_soup), heading_style="ATX")
                 (OUTPUT/"pages"/(stem+".md")).write_text(

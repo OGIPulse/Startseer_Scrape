@@ -15,6 +15,21 @@ class IncrementalArchiveRepairTests(unittest.TestCase):
         )
         self.assertEqual(category, "images")
 
+    def test_double_encoded_image_extension_is_recognized(self):
+        category = crawler.classify_asset(
+            "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1/"
+            "Screenshot.png%3Fversion=1%26width=400?version=1",
+            "application/octet-stream",
+        )
+        self.assertEqual(category, "images")
+
+    def test_decomposed_beautifulsoup_node_is_safe(self):
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup("<div><section><span>text</span></section></div>", "html.parser")
+        span = soup.span
+        soup.div.decompose()
+        self.assertFalse(crawler.is_global_navigation_node(span))
+
     def test_html_page_is_not_classified_as_downloadable_media(self):
         category = crawler.classify_asset(
             "https://kb.solo.cloud/Export+Data", "text/html; charset=utf-8"
