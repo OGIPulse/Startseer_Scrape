@@ -1024,10 +1024,14 @@ async def main():
                 queue = deque(seed_urls)
                 seen = set()
             else:
+                retry_urls = list(dict.fromkeys(saved_state.get("retry", [])))
                 queue = deque(saved_state.get("queue", []))
-                queue.extend(saved_state.get("retry", []))
+                queue.extend(retry_urls)
                 seen = set(saved_state.get("seen", []))
-                print(f"[RESUME] Restoring scope-v5 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs.", flush=True)
+                # Failed pages are in "seen" for deduplication, but must be
+                # removed from that set before their explicit retry is attempted.
+                seen.difference_update(retry_urls)
+                print(f"[RESUME] Restoring scope-v5 checkpoint: {len(seen)} saved URLs, {len(queue)} queued URLs ({len(retry_urls)} explicit retries).", flush=True)
         except Exception as exc:
             print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the eight seed sections.", flush=True)
             queue = deque(seed_urls); seen = set()
@@ -1044,6 +1048,7 @@ async def main():
                 saved_html_pages = sum(1 for path in (OUTPUT/"pages").glob("*.html") if path.is_file())
                 prior_complete = (
                     int(prior_report.get("remaining_queue", 1)) == 0
+                    and int(prior_report.get("pages_to_retry", 0)) == 0
                     and int(prior_report.get("seed_urls_visited", 0)) == int(prior_report.get("seed_urls_total", -1))
                     and len(prior_seen) > 0
                     and saved_html_pages > 0
@@ -1057,6 +1062,35 @@ async def main():
                         "no full recrawl required.",
                         flush=True,
                     )
+                elif int(prior_report.get("pages_to_retry", 0)) > 0:
+                    # The report/CSV ledger may outlive the checkpoint. Recover only
+                    # actual page-navigation timeouts, not unrelated asset failures.
+                    retry_urls = []
+                    retry_ledger = OUTPUT / "failed_pages.csv"
+                    if retry_ledger.exists():
+                        try:
+                            with retry_ledger.open(newline="", encoding="utf-8") as handle:
+                                for row in csv.DictReader(handle):
+                                    error = row.get("error", "")
+                                    url = row.get("url", "")
+                                    if url and url.startswith("https://kb.solo.cloud/") and (
+                                        "Page.goto:" in error or "Timeout" in error
+                                    ):
+                                        retry_urls.append(url)
+                        except Exception as exc:
+                            print(f"[RETRY-LEDGER-WARNING] Could not read failed_pages.csv ({exc}).", flush=True)
+                    if retry_urls:
+                        queue = deque(dict.fromkeys(retry_urls))
+                        seen = prior_seen.difference(retry_urls)
+                        print(
+                            f"[RESUME-RETRY] Recovered {len(queue)} failed page URL(s) from the retry ledger; "
+                            f"{len(seen)} previously saved URLs remain deduplicated.",
+                            flush=True,
+                        )
+                    else:
+                        queue = deque(seed_urls)
+                        seen = set()
+                        print("[RESUME-WARNING] Retry count is nonzero but no page-timeout URL was recoverable; restarting from the configured roots.", flush=True)
             except Exception as exc:
                 print(f"[ARCHIVE-INDEX-WARNING] Could not verify prior completion ({exc}); starting from the eight seed sections.", flush=True)
         if not prior_complete:
