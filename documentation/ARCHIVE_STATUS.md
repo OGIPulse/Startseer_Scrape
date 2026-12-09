@@ -1,38 +1,49 @@
-# StarSteer archive status — roadmap implementation
+# StarSteer archive status
 
 ## Objective
 
-Build a durable, searchable, repository-hosted StarSteer knowledge archive for technical reference and ChatGPT-assisted development of Geosteering Pro. The private repository—not an expiring Actions artifact—is the canonical archive.
+Maintain a durable, searchable StarSteer knowledge archive in this private repository for technical reference and ChatGPT-assisted development of Geosteering Pro. The repository archive is the canonical copy; Actions artifacts and caches are recovery/transfer mechanisms, not replacements.
 
-## Implemented in this roadmap branch
+## Current verified archive snapshot
 
-- Added video entity extraction for HTML5 video/source/track elements, common embedded players, direct video links, OpenGraph/Twitter metadata and Schema.org VideoObject metadata.
-- Added a persistent documentation/videos/video_index.json containing page/video identity, URLs, title, description, poster, source type, caption references and explicit metadata-only binary policy.
-- Caption/subtitle text assets (VTT/SRT) are eligible for download as documentation resources; video binaries remain excluded.
-- Added unit tests for native video, player embeds, JSON-LD and transcript references.
-- Changed the crawler workflow to retain the video index in the resume cache.
-- Changed repository handling so pages, rendered HTML, non-video assets, manifests, indexes and reports are intended to be committed to the private repository.
-- Added automatic Git LFS tracking for individual downloaded assets larger than 50 MiB. LFS quota failures must be treated as failures, not as successful archiving.
-- Updated the README and documentation ignore rules to describe repository-first storage.
+Last successful authenticated crawl: **2026-12-09 09:33:57–10:41:53 UTC**.
 
-## Still unverified / blocked
+- **680 pages saved** and **681 URLs seen**; all **8/8** configured root sections visited.
+- **4,416 assets saved**, totaling **4,146,046,961 bytes**.
+- Repository tree currently contains **4,246 image files** and **137 attachment files**.
+- **183 unique video entities** indexed after merging **10 duplicate records**.
+- All **175 generic video titles** have been backfilled, including filename-generic clips now labeled from their source-page context.
+- **25 downloaded video files** are preserved under `documentation/videos/media/` (**227,973,430 bytes**). Video metadata, source-page links, local paths, sizes and hashes remain indexed.
+- **26 legacy HTML asset responses** have been reclassified as knowledge-base pages. Each is also present in `documentation/pages/` as an HTML and/or Markdown page, rather than being treated as a downloadable binary.
+- **7 genuine external asset failures** remain documented (HTTP 401/403); these are not counted as missing StarSteer HTML pages.
 
-- No successful authenticated full crawl has yet been completed. Previous runs stopped during Solo SSO initialization before entering the KB.
-- The full page queue and all resources have not been discovered or reconciled.
-- Git LFS quota and large-file uploads have not yet been exercised by a successful crawl.
-- The video entity extractor captures metadata exposed in the rendered HTML; it cannot guarantee a transcript if Solo does not expose captions/transcript text.
-- The current committed Markdown corpus remains partial and is not the complete manual.
+## Remaining action — one page retry
 
-## Acceptance criteria
+The persisted scope-v5 checkpoint contains exactly one retry URL:
 
-1. All eight configured StarSteer root sections are successfully visited.
-2. Discovered page queue and retries reach zero.
-3. Every discovered non-video media/attachment is downloaded or has a documented reviewed failure/exclusion.
-4. Every discovered video has a metadata entity; accessible captions/transcripts are preserved.
-5. No video binary or stream segment is stored.
-6. Git LFS uploads complete for all tracked large files, and actual repository files reconcile with the media manifest.
-7. Page, media and video indexes agree with actual files and the final crawl report.
+`https://kb.solo.cloud/DrillSpot+Object+Tree`
 
-## Known authentication blocker
+The prior authenticated retry attempt (Actions run #30) reached the StarSteer KB, but the old crawler revision then exited with a zero-new-pages error before accepting the restored archive. The current crawler fixes that resume path and retries a slow page navigation at the response-commit stage if DOMContentLoaded times out.
 
-The previous GitHub-hosted run showed a blank Solo Auth application, no login controls, a 401 from the KB auth extension endpoint and a failed/empty feature-flag response. Resolve the supported GitHub-runner authentication path with ROGII/Solo. Do not bypass MFA/CAPTCHA or store passwords, cookies or browser profiles in the repository.
+The retry is **not yet verified complete**. Run the **StarSteer KB crawl** workflow from GitHub Actions using the current `main` branch. It restores the existing cache/checkpoint and should process the single queued page; it must not start a fresh archive. Afterward verify that the retry list is empty, the page is saved or its source-side failure is explicitly recorded, and all existing media files still reconcile with their manifests.
+
+## Preservation guarantees
+
+- Existing page snapshots, image files, attachments, non-video resources and downloaded video files are retained during incremental repairs.
+- Video-index deduplication merges metadata by media URL and retains all source-page references, captions, and downloaded-file metadata.
+- A resumed run must not delete or rewrite already downloaded media simply to rebuild metadata.
+- Video binaries remain bounded by the crawler's existing per-file and total-download limits; video entities and accessible captions remain indexed even when a binary is not downloaded.
+
+## Completion criteria
+
+1. All configured root sections are visited.
+2. The queue and retry list both reach zero.
+3. Every discovered non-video resource is saved or has a documented, reviewed source-side failure/exclusion.
+4. Every discovered video has a metadata entity; accessible captions/transcripts are retained.
+5. Existing downloaded media and their hashes/paths reconcile with the manifests.
+6. The final report, page index, media manifest and video index agree.
+7. Report 100% completion only after the remaining `DrillSpot Object Tree` retry is resolved and the archive is reconciled.
+
+## Authentication and access
+
+The current crawl uses the configured ROGII/Solo credentials through GitHub Actions secrets. Do not bypass MFA/CAPTCHA or store passwords, cookies or browser profiles in the repository.
