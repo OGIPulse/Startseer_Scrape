@@ -62,5 +62,48 @@ class IncrementalArchiveRepairTests(unittest.TestCase):
                 self.assertEqual(saved.read_bytes(), payload)
 
 
+    def test_legacy_html_responses_are_saved_as_kb_pages(self):
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        manifest = json.loads((root / "documentation" / "media_manifest.json").read_text(encoding="utf-8"))
+        legacy = [
+            item for item in manifest.get("assets", [])
+            if "Legacy HTML page response reclassified" in item.get("classification_note", "")
+        ]
+        self.assertEqual(len(legacy), 26)
+        for item in legacy:
+            stem = crawler.safe_name(item["url"])
+            self.assertTrue(
+                (root / "documentation" / "pages" / f"{stem}.html").is_file()
+                or (root / "documentation" / "pages" / f"{stem}.md").is_file(),
+                msg=f"HTML page response was not preserved as a page: {item['url']}",
+            )
+
+    def test_navigation_fallback_retries_commit_after_domcontentloaded_timeout(self):
+        import asyncio
+        from playwright.async_api import TimeoutError as PlaywrightTimeoutError
+
+        class FakePage:
+            def __init__(self):
+                self.calls = []
+                self.load_states = []
+
+            async def goto(self, url, wait_until, timeout):
+                self.calls.append((url, wait_until, timeout))
+                if wait_until == "domcontentloaded":
+                    raise PlaywrightTimeoutError("simulated slow DOM")
+                return "committed-response"
+
+            async def wait_for_load_state(self, state, timeout):
+                self.load_states.append((state, timeout))
+
+        page = FakePage()
+        response = asyncio.run(crawler.goto_with_fallback(page, "https://kb.solo.cloud/DrillSpot+Object+Tree", 90000))
+        self.assertEqual(response, "committed-response")
+        self.assertEqual([call[1] for call in page.calls], ["domcontentloaded", "commit"])
+        self.assertEqual(page.load_states, [("domcontentloaded", 15000)])
+
 if __name__ == "__main__":
     unittest.main()
