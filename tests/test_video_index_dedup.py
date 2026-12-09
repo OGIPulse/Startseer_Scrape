@@ -51,5 +51,50 @@ class VideoIndexDeduplicationTests(unittest.TestCase):
         self.assertEqual(len(result), 2)
 
 
+    def test_generic_video_filename_uses_meaningful_source_page_title(self):
+        result = deduplicate_video_entities([
+            {
+                "page_url": "https://kb.solo.cloud/5.9+Well+Planning",
+                "page_title": "ROGII | Help Resources",
+                "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4080763190/video.mp4",
+                "title": "Video",
+            },
+            {
+                "page_url": "https://kb.solo.cloud/5.5+Image+Log+Interpretation",
+                "page_title": "ROGII | Help Resources",
+                "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009320011/Video.mp4",
+                "title": "ROGII | Help Resources",
+            },
+        ])
+        self.assertEqual(
+            [item["title"] for item in result],
+            ["Well Planning video", "Image Log Interpretation video"],
+        )
+
+    def test_duplicate_url_fragments_merge_without_losing_download_metadata(self):
+        result = deduplicate_video_entities([
+            {
+                "page_url": "https://kb.solo.cloud/Page+A",
+                "video_url": "https://cdn.example/lesson.mp4#t=0",
+                "title": "Lesson",
+            },
+            {
+                "page_url": "https://kb.solo.cloud/Page+B",
+                "video_url": "https://cdn.example/lesson.mp4#t=30",
+                "title": "Lesson",
+                "binary_downloaded": True,
+                "local_path": "videos/media/lesson.mp4",
+                "bytes": 123,
+            },
+        ])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(
+            set(result[0]["source_pages"]),
+            {"https://kb.solo.cloud/Page+A", "https://kb.solo.cloud/Page+B"},
+        )
+        self.assertTrue(result[0]["binary_downloaded"])
+        self.assertEqual(result[0]["local_path"], "videos/media/lesson.mp4")
+
+
 if __name__ == "__main__":
     unittest.main()
