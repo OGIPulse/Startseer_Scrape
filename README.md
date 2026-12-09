@@ -1,82 +1,81 @@
-# StarSteer Knowledge Base archive crawler
+# StarSteer Knowledge Base archive
 
-Private GitHub Actions crawler for the authorized StarSteer Knowledge Base on Solo Cloud. **The intended execution environment is GitHub Actions; no crawler installation or execution on your PC is required.**
+Private, GitHub Actions–operated archive of the authorized StarSteer Knowledge Base on Solo Cloud. The purpose is to preserve the complete help corpus as a searchable technical reference for ChatGPT-assisted development of Geosteering Pro.
 
 ## GitHub-only operation
 
 1. Keep this repository **private**.
-2. Configure repository secrets under **Settings → Secrets and variables → Actions**:
-   - `ROGII_USERNAME` — authorized Solo/ROGII login
-   - `ROGII_PASSWORD` — password
-3. Open **Actions → StarSteer KB crawl → Run workflow → Run workflow**.
-4. Open the run to monitor page/resource discovery, authentication, test results and artifact upload.
-5. Download the `starsteer-kb-nonvideo-crawl` artifact from the completed run. It contains the rendered pages and downloaded non-video resources.
+2. Configure ROGII_USERNAME and ROGII_PASSWORD under **Settings → Secrets and variables → Actions**.
+3. Run **Actions → StarSteer KB crawl → Run workflow** on main after reviewing/merging the archive implementation.
+4. Repeat the workflow until the crawl report confirms that all discovered pages and resources are accounted for.
+5. Inspect the archive and workflow artifact after each run.
 
-The workflow uses a GitHub-hosted Ubuntu runner, Python 3.11 and Playwright Chromium. Credentials are injected only as process environment variables from Actions Secrets. They are not written to the repository, logs, artifacts, cache or crawler source.
+Credentials are injected only as process environment variables from Actions Secrets. They are never written to source, logs, artifacts, caches or browser-state files. The crawler respects Solo authentication and licensing controls; it does not bypass MFA, CAPTCHA or access restrictions.
 
-Solo authentication remains subject to the provider's access controls. The crawler does not bypass CAPTCHA, MFA, licensing or other verification. If Solo presents an interactive challenge that cannot be completed non-interactively in GitHub Actions, the run stops and uploads diagnostics. Do not place cookies or browser profiles in the repository as a workaround.
+## Scope
 
-## Crawl scope
+The crawler seeds all eight known StarSteer sections:
 
-The crawler starts from all eight known StarSteer sections:
+1. /StarSteer
+2. /StarSteer+Quick+Start+Guide
+3. /StarSteer+Manual
+4. /Best+Geosteering+Practices
+5. /Webinar+Recordings
+6. /Additional+Modules
+7. /Python+Script+Database
+8. /Limitations
 
-1. `/StarSteer`
-2. `/StarSteer+Quick+Start+Guide`
-3. `/StarSteer+Manual`
-4. `/Best+Geosteering+Practices`
-5. `/Webinar+Recordings`
-6. `/Additional+Modules`
-7. `/Python+Script+Database`
-8. `/Limitations`
+It recursively follows discovered article/chapter links and inventories/downloads resources exposed by the pages, including images, responsive images, diagrams, GIFs, PDFs, Office files, ZIP/sample archives, scripts, datasets, fonts, CSS, JavaScript, source maps and audio.
 
-It follows same-KB article and chapter-tree links and saves rendered HTML plus searchable Markdown. It discovers resources from page markup and observed browser responses, including:
+### Video policy: preserve the knowledge, not necessarily the binary
 
-- Images and responsive image variants
-- PDF, Word, Excel, PowerPoint, ZIP and other linked documents/attachments
-- Extensionless downloads identified through response MIME type, `Content-Disposition`, download attributes, and download-oriented link metadata
-- CSS, JavaScript, source maps and fonts
-- CSS-referenced images, fonts and imported stylesheets
-- Audio files where they are exposed as help resources
+Video files and streaming segments are **not downloaded**. Each discovered video is represented in documentation/videos/video_index.json with its source page, page title, video/embed URL, title, description, poster/thumbnail URL, source type, caption/transcript references and an explicit binary-download status. Captions/subtitles such as VTT and SRT are treated as text documentation and downloaded when accessible. Video posters remain normal image assets.
 
-**Video files and streams are deliberately excluded.** MP4, WebM, MOV, AVI, MKV, HLS playlists, DASH manifests and video-segment responses are marked `skipped_video`; they are not downloaded. Video poster images remain eligible as ordinary images.
+The index captures native HTML5 video, source/track elements, common embedded players, OpenGraph/Twitter metadata, Schema.org VideoObject metadata and direct video links. It cannot guarantee a transcript where the provider does not expose captions or transcript text.
 
-The crawler does not blindly save arbitrary HTML or API responses as attachments. It uses MIME types and response headers to identify extensionless files and records failures rather than silently treating them as successful.
+## Repository storage policy
 
-## GitHub Actions limits and resume
+**The repository is the durable archive; Actions artifacts and cache are supplementary.**
 
-- Each run processes at most 1,000 pages, subject to the six-hour runner timeout.
-- The workflow restores the previous archive cache and saves a new cache even if a run fails, preserving the crawl checkpoint and resource inventory where the runner reaches the save step.
-- Run the workflow again to continue remaining pages and retry failed pages.
-- The cache is temporary and may be evicted; it is not the permanent archive.
-- The Actions artifact is retained for 30 days by this workflow. Download and preserve the final artifact in an approved storage location before it expires.
-- The workflow commits searchable Markdown and crawl reports to the private repository. Large binary assets, rendered HTML and diagnostics are excluded from Git history and retained in the artifact/cache.
-- `MAX_ASSET_BYTES=0` means there is no crawler-imposed per-file size cap. GitHub runner disk capacity, network limits, artifact limits and Solo permissions still apply. A 900 MB archive is not guaranteed; use the coverage report to assess completeness.
+- Markdown pages, rendered HTML, media files, manifests, video metadata, crawl indexes and reports are committed to this private repository.
+- Assets up to the LFS threshold remain ordinary Git files.
+- Individual assets larger than 50 MiB are tracked with Git LFS by the workflow. LFS storage/bandwidth quotas still apply; an LFS quota failure must be treated as an archive failure, not as successful preservation.
+- The crawler has no per-file download cap by default (MAX_ASSET_BYTES=0), and streams downloads to disk rather than buffering entire files in memory.
+- Actions cache is used only to resume the crawl. The artifact is a convenience copy, not the sole location of the archive.
+
+GitHub rejects ordinary Git files above 100 MiB. Git LFS is used for large individual assets; check the account's LFS quota before a large archive run. Keep the repository private because the help materials may be proprietary.
 
 ## Output layout
 
-- `documentation/pages/*.md` — searchable Markdown copies
-- `documentation/pages/*.html` — rendered HTML copies (artifact/cache, not Git history)
-- `documentation/assets/images/` — images
-- `documentation/assets/attachments/` — documents and downloadable attachments
-- `documentation/assets/web_resources/` — CSS, JavaScript, source maps and fonts
-- `documentation/assets/audio/` — audio help resources, if any
-- `documentation/media_manifest.json` — URL, local path, byte size, MIME type and status
-- `documentation/index.json` and `documentation/crawl_report.md` — crawl totals, bytes, queue state and skipped-video counts
-- `documentation/failed_pages.csv` — failed page/resource attempts
-- `documentation/crawl_state.json` — resumable page queue when work remains
-- `documentation/diagnostics/` — authentication and page-scope diagnostics (artifact only)
+    documentation/
+    ├── pages/                 # Markdown + rendered HTML for every visited page
+    ├── assets/
+    │   ├── images/            # Screenshots, diagrams, posters, GIFs
+    │   ├── attachments/       # PDFs, Office docs, ZIPs, scripts, datasets
+    │   ├── web_resources/     # CSS, JS, source maps, fonts
+    │   └── audio/             # Audio help resources, when present
+    ├── videos/
+    │   └── video_index.json  # Video entities, URLs, metadata and captions
+    ├── media_manifest.json   # Per-resource URL, path, bytes, MIME and status
+    ├── index.json            # Visited pages and crawl totals
+    ├── crawl_report.md       # Human-readable completion/coverage report
+    ├── failed_pages.csv      # Failed page and resource attempts
+    └── crawl_state.json      # Resume queue while work remains
 
-## Acceptance checks
+## Completion criteria
 
-A crawl is not complete merely because the workflow is green or the artifact is large. Review:
+A green workflow or a large archive is not proof of completeness. The archive is complete only when:
 
-1. All eight seed URLs have been visited successfully.
-2. The remaining page queue is zero.
-3. The page count is plausible compared with all visible StarSteer tree branches.
-4. Images, documents, web resources and audio (if present) have meaningful downloaded counts.
-5. Failed resources are reviewed; repeated 401/403, 404, unclassified MIME or download errors are resolved or explicitly accepted.
-6. The manifest shows videos as skipped, with no downloaded video category.
+1. All eight seed sections are visited successfully.
+2. The discovered page queue and retry queue are empty.
+3. Every discovered image, GIF, document, attachment, script, dataset and other non-video resource has a recorded status.
+4. Every discovered video has a metadata entity, and any available captions/transcripts are captured.
+5. No video binaries or stream segments are present in the archive.
+6. Failures, inaccessible resources, unsupported formats and oversized/LFS quota errors are explicitly reviewed.
+7. The page/resource manifests reconcile with files actually present in the repository.
 
-## Security and licensing
+A provider-side authentication failure means the crawl is blocked; it must not be reported as complete. If Solo SSO fails to initialize on GitHub-hosted runners, retain the diagnostic artifact and request a supported automation path from ROGII/Solo. Never add passwords, cookies or browser profiles to the repository.
 
-Use only the account's authorized access and comply with Solo/ROGII licensing and terms. Keep the repository private. Never commit passwords, tokens, cookies, browser state or proprietary archive binaries to Git history. Actions artifacts and caches are still hosted copies of proprietary documentation; restrict repository and artifact access accordingly.
+## Current status
+
+The current implementation is still subject to a successful authenticated full crawl. Previous attempts were blocked before the Solo login interface initialized, and the earlier crawl checkpoint had a non-empty queue. Do not treat the existing partial Markdown corpus as the complete StarSteer manual.
