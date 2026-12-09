@@ -141,11 +141,11 @@ jobs:
           )
           PY
 
-      - name: Upload StarSteer non-video archive (pages, images, documents, static resources and reports)
+      - name: Upload complete StarSteer KB archive (pages, media, videos, documents and reports)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: starsteer-kb-nonvideo-crawl
+          name: starsteer-kb-complete-archive
           path: documentation/**
           if-no-files-found: error
           compression-level: 0
