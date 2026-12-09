@@ -131,6 +131,8 @@ jobs:
           # they must not make an otherwise completed crawl fail.
           if int(report.get("remaining_queue", 0)):
               problems.append(f"remaining_queue={report.get('remaining_queue')}")
+          if int(report.get("pages_to_retry", 0)):
+              problems.append(f"pages_to_retry={report.get('pages_to_retry')}")
           if int(report.get("seed_urls_visited", 0)) != int(report.get("seed_urls_total", 0)):
               problems.append("not all configured root sections were visited")
           if not Path("documentation/failed_pages.csv").is_file():
