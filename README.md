@@ -29,7 +29,7 @@ It recursively follows discovered article/chapter links and inventories/download
 
 ### Video policy: preserve the knowledge, not necessarily the binary
 
-Video files and streaming segments are **not downloaded**. Each discovered video is represented in documentation/videos/video_index.json with its source page, page title, video/embed URL, title, description, poster/thumbnail URL, source type, caption/transcript references and an explicit binary-download status. Captions/subtitles such as VTT and SRT are treated as text documentation and downloaded when accessible. Video posters remain normal image assets.
+Streaming manifests and segments are never downloaded. Direct ROGII-hosted tutorial videos may be downloaded only within the configured limits (50 MiB per file and 250 MiB total); other videos remain indexed as metadata. Every discovered video is represented in documentation/videos/video_index.json with source-page associations, page title, media/embed URL, title, description, poster/thumbnail URL, source type, caption/transcript references and binary-download status. Captions/subtitles such as VTT and SRT are treated as text documentation and downloaded when accessible. Video posters remain normal image assets.
 
 The index captures native HTML5 video, source/track elements, common embedded players, OpenGraph/Twitter metadata, Schema.org VideoObject metadata and direct video links. It cannot guarantee a transcript where the provider does not expose captions or transcript text.
 
@@ -55,7 +55,7 @@ GitHub rejects ordinary Git files above 100 MiB. Git LFS is used for large indiv
     │   ├── web_resources/     # CSS, JS, source maps, fonts
     │   └── audio/             # Audio help resources, when present
     ├── videos/
-    │   └── video_index.json  # Video entities, URLs, metadata and captions
+    │   ├── video_index.json  # Deduplicated video entities, source pages, metadata and captions\n    │   └── media/             # Small direct ROGII-hosted videos within strict limits
     ├── media_manifest.json   # Per-resource URL, path, bytes, MIME and status
     ├── index.json            # Visited pages and crawl totals
     ├── crawl_report.md       # Human-readable completion/coverage report
@@ -70,7 +70,7 @@ A green workflow or a large archive is not proof of completeness. The archive is
 2. The discovered page queue and retry queue are empty.
 3. Every discovered image, GIF, document, attachment, script, dataset and other non-video resource has a recorded status.
 4. Every discovered video has a metadata entity, and any available captions/transcripts are captured.
-5. No video binaries or stream segments are present in the archive.
+5. No streaming manifests or segments are present; direct ROGII video binaries obey the per-file and aggregate limits.
 6. Failures, inaccessible resources, unsupported formats and oversized/LFS quota errors are explicitly reviewed.
 7. The page/resource manifests reconcile with files actually present in the repository.
 
