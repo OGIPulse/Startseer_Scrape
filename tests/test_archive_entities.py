@@ -39,6 +39,15 @@ class VideoEntityExtractionTests(unittest.TestCase):
         self.assertEqual(items[0]["description"], "A tutorial")
         self.assertEqual(items[0]["source_type"], "schema.org/VideoObject")
 
+    def test_generic_page_title_is_replaced_by_video_filename(self):
+        soup = BeautifulSoup("""
+        <html><head><title>ROGII | Help Resources</title></head><body>
+          <video><source src="https://rogii-portal-prod.s3.amazonaws.com/tutorials/Well_Correlation_Mode.mp4"></video>
+        </body></html>
+        """, "html.parser")
+        items = extract_video_entities(soup, "https://kb.solo.cloud/page", "ROGII | Help Resources")
+        self.assertEqual(items[0]["title"], "Well Correlation Mode")
+
     def test_video_link_and_transcript(self):
         soup = BeautifulSoup("""
         <html><body>

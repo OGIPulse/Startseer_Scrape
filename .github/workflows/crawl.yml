@@ -76,10 +76,11 @@ jobs:
           MAX_ASSET_BYTES: "0"
         run: python crawler.py
 
-      - name: Verify video-free output
+      - name: Verify bounded video downloads
         if: always()
         run: |
-          if find documentation -type f \( \
+          # Legacy video binaries are purged from the general assets cache.
+          if find documentation/assets -type f \( \
             -iname '*.mp4' -o -iname '*.m4v' -o -iname '*.mov' -o -iname '*.avi' \
             -o -iname '*.mkv' -o -iname '*.webm' -o -iname '*.ogv' -o -iname '*.mpeg' \
             -o -iname '*.mpg' -o -iname '*.m3u8' -o -iname '*.m3u' -o -iname '*.mpd' \
@@ -87,10 +88,22 @@ jobs:
             -o -iname '*.f4v' -o -iname '*.wmv' -o -iname '*.asf' -o -iname '*.vob' \
             -o -iname '*.m2ts' -o -iname '*.mts' -o -iname '*.m2v' -o -iname '*.rm' \
             -o -iname '*.rmvb' -o -iname '*.mxf' \) -print -quit | grep -q .; then
-            echo "ERROR: video file or stream artifact found in documentation output."
+            echo "ERROR: legacy video binary found in general assets."
             exit 1
           fi
-          echo "Verified: no video files or video-stream manifests in documentation output."
+          python - <<'PY'
+          from pathlib import Path
+          media = Path("documentation/videos/media")
+          files = [p for p in media.glob("*") if p.is_file()] if media.exists() else []
+          total = sum(p.stat().st_size for p in files)
+          if any(p.stat().st_size > 50 * 1024 * 1024 for p in files):
+              raise SystemExit("A video exceeds the 50 MiB per-file limit.")
+          if total > 250 * 1024 * 1024:
+              raise SystemExit("Downloaded videos exceed the 250 MiB archive budget.")
+          if any(p.suffix.lower() in {".m3u8", ".m3u", ".mpd", ".ts"} for p in files):
+              raise SystemExit("Streaming manifests/segments are not allowed in the archive.")
+          print(f"Verified {len(files)} bounded direct video files ({total:,} bytes).")
+          PY
 
       - name: Save resumable archive cache
         if: always()

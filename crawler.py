@@ -70,6 +70,74 @@ def persist_video_index():
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"videos": VIDEO_ENTITIES}, indent=2, ensure_ascii=False), encoding="utf-8")
 
+# Direct ROGII-hosted tutorial clips are downloaded only when small enough to
+# keep the Git repository practical. Larger videos remain fully indexed.
+MAX_VIDEO_FILE_BYTES = 50 * 1024 * 1024
+MAX_VIDEO_TOTAL_BYTES = 250 * 1024 * 1024
+
+
+async def download_small_direct_videos(session):
+    media_dir = OUTPUT / "videos" / "media"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    downloaded_total = sum(p.stat().st_size for p in media_dir.glob("*") if p.is_file())
+    for item in VIDEO_ENTITIES:
+        url = item.get("video_url", "")
+        parsed = urlparse(url)
+        ext = Path(unquote(parsed.path)).suffix.lower()
+        if parsed.hostname != "rogii-portal-prod.s3.amazonaws.com" or ext not in {".mp4", ".m4v", ".webm", ".mov"}:
+            continue
+        existing = item.get("local_path")
+        if item.get("binary_downloaded") and existing and (OUTPUT / existing).is_file():
+            continue
+        if downloaded_total >= MAX_VIDEO_TOTAL_BYTES:
+            item["binary_policy"] = "metadata_only_archive_budget_reached"
+            continue
+        raw_name = Path(unquote(parsed.path)).name or "tutorial" + ext
+        safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", raw_name)[:120]
+        destination = media_dir / (hashlib.sha256(url.encode()).hexdigest()[:14] + "_" + safe_name)
+        temporary = destination.with_suffix(destination.suffix + ".part")
+        timeout = aiohttp.ClientTimeout(total=None, connect=45, sock_read=180)
+        try:
+            async with session.get(url, headers={"Referer": item.get("page_url") or START_URL},
+                                   timeout=timeout, allow_redirects=True) as response:
+                if response.status >= 400:
+                    item["binary_policy"] = f"metadata_only_http_{response.status}"
+                    item["download_error"] = f"HTTP {response.status}"
+                    continue
+                mime = response.headers.get("content-type", "").split(";", 1)[0].lower()
+                declared = int(response.headers.get("content-length", "0") or 0)
+                if declared > MAX_VIDEO_FILE_BYTES or (declared and downloaded_total + declared > MAX_VIDEO_TOTAL_BYTES):
+                    item["binary_policy"] = "metadata_only_size_limit"
+                    item["declared_bytes"] = declared
+                    continue
+                total = 0
+                digest = hashlib.sha256()
+                with temporary.open("wb") as out:
+                    async for chunk in response.content.iter_chunked(1024 * 1024):
+                        total += len(chunk)
+                        if total > MAX_VIDEO_FILE_BYTES or downloaded_total + total > MAX_VIDEO_TOTAL_BYTES:
+                            raise RuntimeError("video exceeded configured per-file or archive download budget")
+                        out.write(chunk)
+                        digest.update(chunk)
+                if total == 0:
+                    raise RuntimeError("empty video response")
+                temporary.replace(destination)
+                downloaded_total += total
+                item["binary_downloaded"] = True
+                item["binary_policy"] = "downloaded_within_repository_limits"
+                item["local_path"] = str(destination.relative_to(OUTPUT))
+                item["bytes"] = total
+                item["sha256"] = digest.hexdigest()
+                item["content_type"] = mime
+                print(f"[VIDEO-SAVED] {total:,} bytes — {safe_log_url(url)}", flush=True)
+        except Exception as exc:
+            temporary.unlink(missing_ok=True)
+            item["binary_policy"] = "metadata_only_download_error"
+            item["download_error"] = str(exc)[:400]
+            print(f"[VIDEO-METADATA-ONLY] {safe_log_url(url)}: {exc}", flush=True)
+        persist_video_index()
+    print(f"[VIDEO-SUMMARY] Downloaded {downloaded_total:,} bytes of direct ROGII-hosted video.", flush=True)
+
 VIDEO_EXTENSIONS = {
     ".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm", ".ogv",
     ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd", ".ts", ".3gp", ".3g2", ".flv", ".f4v", ".wmv", ".asf", ".vob", ".m2ts", ".mts", ".m2v", ".rm", ".rmvb", ".mxf"
@@ -1280,6 +1348,7 @@ async def main():
                 print(f"[ERROR] {url}: {e}",flush=True)
                 print(traceback.format_exc(), flush=True)
         persist_asset_manifest()
+        await download_small_direct_videos(asset_session)
         persist_video_index()
         await asset_session.close()
         await browser.close()
