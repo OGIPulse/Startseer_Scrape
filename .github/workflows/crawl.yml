@@ -124,6 +124,25 @@ jobs:
             git commit -m "Update StarSteer documentation archive"
             git push
           fi
+      - name: Enforce archive completion criteria
+        if: success()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("documentation/index.json").read_text(encoding="utf-8"))["report"]
+          problems = []
+          for key in ("remaining_queue", "pages_to_retry", "assets_failed"):
+              value = int(report.get(key, 0))
+              if value:
+                  problems.append(f"{key}={value}")
+          if int(report.get("seed_urls_visited", 0)) != int(report.get("seed_urls_total", 0)):
+              problems.append("not all configured root sections were visited")
+          if problems:
+              raise SystemExit("Archive is still incomplete: " + ", ".join(problems))
+          print("Archive completion criteria passed.")
+          PY
+
       - name: Upload StarSteer non-video archive (pages, images, documents, static resources and reports)
         if: always()
         uses: actions/upload-artifact@v4
