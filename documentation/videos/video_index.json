@@ -522,12 +522,16 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
       "declared_bytes": 17699589,
       "source_pages": [
         "https://kb.solo.cloud/2.+Communicating+Target+Changes"
-      ]
+      ],
+      "local_path": "videos/media/18645efc0c5727_Target_Waypoints.mp4",
+      "bytes": 17699589,
+      "sha256": "8410fa35838fa423428a241e4b08b134e72fbac1f3d03e57bb8b95196a2f97c5",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -633,12 +637,16 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
       "declared_bytes": 10093797,
       "source_pages": [
         "https://kb.solo.cloud/Creating+and+customizing+Horizons+in+Starsteer"
-      ]
+      ],
+      "local_path": "videos/media/9cae2331a30fec_Create_and_customize_horizons_in_StarSteer_posted_SSUG_Sept_7_2022.mp4",
+      "bytes": 10093797,
+      "sha256": "2cbdba3d5c870849270db1a8237554f71356bcf7fa1284bc1cdb88bef9558e17",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -1961,12 +1969,16 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
       "declared_bytes": 6330253,
       "source_pages": [
         "https://kb.solo.cloud/2.25+Completions"
-      ]
+      ],
+      "local_path": "videos/media/cef2afa23d0a5b_2026-04-12_14-05-51.mp4",
+      "bytes": 6330253,
+      "sha256": "2259f3513a78b8d92f6601bf8d9fd8c0fe8d3550c84c16b627bb7466ad2a8f1d",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
