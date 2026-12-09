@@ -47,3 +47,22 @@ The retry is **not yet verified complete**. Run the **StarSteer KB crawl** workf
 ## Authentication and access
 
 The current crawl uses the configured ROGII/Solo credentials through GitHub Actions secrets. Do not bypass MFA/CAPTCHA or store passwords, cookies or browser profiles in the repository.
+
+## Repository integrity audit — 2026-12-09
+
+The full Git Trees API audit of `main` at commit `06b9588bf3de94dead36a32c011b6e4826113b81` returned **5,809 tree entries** with `truncated=false`. The archive is not missing the files hidden by GitHub's web directory browser.
+
+GitHub's directory page truncation message is a presentation limit, not a repository deletion or upload error. For `documentation/assets/images/`, the exact reconciliation is **1,000 displayed + 3,246 omitted = 4,246 files**; the complete Git tree independently confirms all **4,246 image blobs**.
+
+Verified tracked-file counts from that complete tree:
+
+- Images: **4,246 files** (2,371,446,529 bytes).
+- Attachments: **137 files** (69,192,470 bytes).
+- Downloaded videos: **25 files** (227,973,430 bytes).
+- HTML page snapshots: **668 files**.
+- Markdown page snapshots: **669 files**.
+
+The media manifest contains **4,635 records**: 4,413 with status `saved`, 3 `saved_inline`, 49 `skipped_html_page`, 163 `skipped_video`, and 7 `failed`. Thus the saved/saved-inline total is **4,416**, consistent with the crawl report. The 49 HTML-page classifications and 163 video skips are not binary-download failures; the seven `failed` records remain separately documented for review.
+
+The latest validation workflow run [#51](https://github.com/OGIPulse/Startseer_Scrape/actions/runs/48347043221) completed successfully against this commit. The remaining crawl-completion blocker is still the single `DrillSpot+Object+Tree` retry recorded above; the integrity audit does not mark the crawl 100% complete.
+
