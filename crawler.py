@@ -242,7 +242,18 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
             category = classify_asset(final_url, mime, disposition,
                                       observed.get("resource_type", ""), download_attr)
             if not category:
-                # Do not save HTML/login pages or arbitrary API responses as attachments.
+                # A link that resolves to an HTML landing/article page is not a
+                # binary attachment. Preserve its source link in Markdown, but
+                # do not pollute the failed-resource queue with an HTML page.
+                if mime.split(";", 1)[0].strip().lower() in {"text/html", "application/xhtml+xml"}:
+                    ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
+                    ASSET_RECORDS.append({
+                        "url": asset_url, "final_url": final_url,
+                        "status": "skipped_html_page", "content_type": mime,
+                        "referer": observed.get("referer", "")
+                    })
+                    persist_asset_manifest()
+                    return False
                 raise RuntimeError(f"Unclassified response; content-type={mime!r}, disposition={disposition!r}")
             if category == "video_skipped":
                 return False
@@ -911,7 +922,7 @@ async def main():
                 ASSET_RECORDS.append(record)
             SAVED_ASSET_URLS.update(
                 x.get("url") for x in ASSET_RECORDS
-                if x.get("url") and x.get("status") == "saved" and x.get("path")
+                if x.get("url") and x.get("status") in {"saved", "saved_inline"} and x.get("path")
                 and (OUTPUT / x["path"]).is_file()
             )
         except Exception as exc:
@@ -1244,7 +1255,7 @@ async def main():
         state_file.unlink(missing_ok=True)
         print("[COMPLETE] All discovered documentation URLs have been processed.", flush=True)
     (OUTPUT/"media_manifest.json").write_text(json.dumps({"assets": ASSET_RECORDS}, indent=2), encoding="utf-8")
-    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"pages_seen_total":len(seen),"seed_urls_total":len(seed_urls),"seed_urls_visited":sum(1 for seed in seed_urls if seed in seen),"assets_saved":sum(1 for x in ASSET_RECORDS if x.get("status")=="saved"),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS if x.get("status")=="saved"),"videos_skipped":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_video"),"assets_failed":sum(1 for x in ASSET_RECORDS if x.get("status")=="failed"),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"pages_seen_total":len(seen),"seed_urls_total":len(seed_urls),"seed_urls_visited":sum(1 for seed in seed_urls if seed in seen),"assets_saved":sum(1 for x in ASSET_RECORDS if x.get("status") in {"saved", "saved_inline"}),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS if x.get("status") in {"saved", "saved_inline"}),"videos_skipped":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_video"),"assets_failed":sum(1 for x in ASSET_RECORDS if x.get("status")=="failed"),"assets_skipped_html":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_html_page"),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
