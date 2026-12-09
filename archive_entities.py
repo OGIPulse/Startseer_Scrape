@@ -183,6 +183,21 @@ def _video_filename_title(url: str) -> str:
     acronyms = {"xyz":"XYZ","api":"API","pdf":"PDF","las":"LAS","segy":"SEGY","rop":"ROP","tvd":"TVD","md":"MD","ssug":"SSUG","witsml":"WITSML"}
     return " ".join(acronyms.get(word.lower(), word[:1].upper()+word[1:]) for word in name.split())
 
+
+def _video_fallback_title(url: str, page_url: str = "") -> str:
+    """Use page context when the media filename itself is only 'video'."""
+    filename = _video_filename_title(url)
+    if filename and filename.lower() not in _GENERIC_VIDEO_TITLES:
+        return filename
+    from urllib.parse import unquote
+    page_name = unquote(urlparse(page_url).path.rsplit("/", 1)[-1]).replace("+", " ")
+    page_name = re.sub(r"\\s+", " ", page_name).strip(" ._-")
+    page_name = re.sub(r"^\\d+(?:\\.\\d+)*\\s*", "", page_name).strip()
+    if page_name and page_name.lower() not in _GENERIC_VIDEO_TITLES:
+        return f"{page_name} video"
+    return filename or page_name
+
+
 def deduplicate_video_entities(items):
     """Merge records by media URL; retain source pages, captions and downloaded-file metadata."""
     merged = {}
@@ -196,7 +211,7 @@ def deduplicate_video_entities(items):
         item["source_pages"] = list(dict.fromkeys((item.get("source_pages") or []) + ([page] if page else [])))
         title = (item.get("title") or "").strip()
         if title.lower() in _GENERIC_VIDEO_TITLES or title.lower() == (item.get("page_title") or "").strip().lower():
-            item["title"] = _video_filename_title(url) or title
+            item["title"] = _video_fallback_title(url, item.get("page_url", "")) or title
         if key not in merged:
             merged[key] = item
             continue
