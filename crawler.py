@@ -1,5 +1,5 @@
 from __future__ import annotations
-import asyncio, csv, json, os, re, hashlib, gc, mimetypes
+import asyncio, csv, json, os, re, hashlib, gc, mimetypes, base64, traceback
 import aiohttp
 from yarl import URL
 from collections import deque
@@ -121,7 +121,11 @@ def classify_asset(url: str, content_type: str = "", disposition: str = "",
         "application/zip", "application/x-7z-compressed", "application/x-rar-compressed"
     }:
         return "attachments"
-    if mime == "application/octet-stream" and ("attachment" in (disposition or "").lower() or download_attr):
+    if mime == "application/octet-stream" and (
+        "attachment" in (disposition or "").lower() or download_attr
+        or "/attachments/" in urlparse(url).path.lower()
+        or "/static/kb/" in urlparse(url).path.lower()
+    ):
         return "attachments"
     if "attachment" in (disposition or "").lower() or download_attr:
         return "attachments"
@@ -163,9 +167,45 @@ def persist_asset_manifest():
         encoding="utf-8"
     )
 
+def save_inline_image_asset(asset_url: str) -> bool:
+    """Recover base64 image payloads incorrectly converted to relative KB URLs."""
+    path = unquote(urlparse(asset_url).path).lstrip("/")
+    try:
+        payload = base64.b64decode(path, validate=False)
+        if payload.startswith(b"\x89PNG\r\n\x1a\n"):
+            extension, mime = ".png", "image/png"
+        elif payload.startswith((b"GIF87a", b"GIF89a")):
+            extension, mime = ".gif", "image/gif"
+        elif payload.startswith(b"RIFF") and payload[8:12] == b"WEBP":
+            extension, mime = ".webp", "image/webp"
+        elif payload.startswith(b"\xff\xd8\xff"):
+            extension, mime = ".jpg", "image/jpeg"
+        else:
+            return False
+        directory = OUTPUT / "assets" / "images"
+        directory.mkdir(parents=True, exist_ok=True)
+        destination = directory / (hashlib.sha256(asset_url.encode()).hexdigest()[:14] + "_inline" + extension)
+        if not destination.exists():
+            destination.write_bytes(payload)
+        ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
+        ASSET_RECORDS.append({
+            "url": asset_url, "path": str(destination.relative_to(OUTPUT)),
+            "bytes": len(payload), "content_type": mime, "category": "images",
+            "status": "saved_inline", "source": "embedded_base64_recovered"
+        })
+        SAVED_ASSET_URLS.add(asset_url)
+        persist_asset_manifest()
+        return True
+    except Exception as exc:
+        print(f"[INLINE-IMAGE-WARNING] Could not decode embedded image ({len(path)} chars): {exc}", flush=True)
+        return False
+
+
 async def save_asset(session, asset_url: str, fallback_name: str = "asset",
                      download_attr: bool = False, observed: dict | None = None) -> bool:
     """Stream one authorized, non-video asset; classify using response MIME/headers."""
+    if save_inline_image_asset(asset_url):
+        return True
     if not asset_url.startswith("https://"):
         return False
     if asset_url in SAVED_ASSET_URLS:
@@ -200,7 +240,18 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
             category = classify_asset(final_url, mime, disposition,
                                       observed.get("resource_type", ""), download_attr)
             if not category:
-                # Do not save HTML/login pages or arbitrary API responses as attachments.
+                # A link that resolves to an HTML landing/article page is not a
+                # binary attachment. Preserve its source link in Markdown, but
+                # do not pollute the failed-resource queue with an HTML page.
+                if mime.split(";", 1)[0].strip().lower() in {"text/html", "application/xhtml+xml"}:
+                    ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
+                    ASSET_RECORDS.append({
+                        "url": asset_url, "final_url": final_url,
+                        "status": "skipped_html_page", "content_type": mime,
+                        "referer": observed.get("referer", "")
+                    })
+                    persist_asset_manifest()
+                    return False
                 raise RuntimeError(f"Unclassified response; content-type={mime!r}, disposition={disposition!r}")
             if category == "video_skipped":
                 return False
@@ -257,7 +308,8 @@ async def save_asset(session, asset_url: str, fallback_name: str = "asset",
         ASSET_RECORDS[:] = [x for x in ASSET_RECORDS if x.get("url") != asset_url]
         ASSET_RECORDS.append({
             "url": asset_url, "status": "failed", "error": str(exc)[:500],
-            "referer": observed.get("referer", "")
+            "referer": observed.get("referer", ""),
+            "traceback": traceback.format_exc()[-3000:]
         })
         persist_asset_manifest()
         raise
@@ -868,7 +920,7 @@ async def main():
                 ASSET_RECORDS.append(record)
             SAVED_ASSET_URLS.update(
                 x.get("url") for x in ASSET_RECORDS
-                if x.get("url") and x.get("status") == "saved" and x.get("path")
+                if x.get("url") and x.get("status") in {"saved", "saved_inline"} and x.get("path")
                 and (OUTPUT / x["path"]).is_file()
             )
         except Exception as exc:
@@ -921,7 +973,7 @@ async def main():
             url=urldefrag(queue.popleft())[0]
             if url in seen or not allowed(url): continue
             try:
-                response=await page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                response=await page.goto(url, wait_until="domcontentloaded", timeout=90000)
                 status = response.status if response else None
                 response_url = response.url if response else page.url
                 print(f"[PAGE] requested={url} status={status} response_url={response_url} final_url={page.url}", flush=True)
@@ -991,11 +1043,39 @@ async def main():
                     }, indent=2), encoding="utf-8",
                 )
                 if content_root is None:
+                    # Solo folder/container routes often have no article body but
+                    # expose the next level of the documentation tree. Preserve
+                    # their links and HTML instead of retrying them forever.
+                    structural_links = list(dict.fromkeys(
+                        list(soup.find_all("a", href=True)) + navigation_tree_anchors(soup)
+                    ))
+                    discovered_children = 0
+                    for anchor in structural_links:
+                        href = anchor.get("href") or anchor.get("data-href") or anchor.get("data-url")
+                        if not href:
+                            continue
+                        target = urldefrag(urljoin(final_url, href))[0]
+                        if in_starsteer_tree(target) and target not in seen and target not in queue:
+                            queue.append(target)
+                            discovered_children += 1
                     (diagnostics_dir / f"unparsed_{diag_stem}.html").write_text(html, encoding="utf-8")
-                    failures.append({"url": url, "error": "No trustworthy article body detected; raw HTML and scope audit saved."})
-                    if url not in page_failures:
-                        page_failures.append(url)
-                    print(f"[SCOPE-ERROR] No trustworthy article body found on {final_url}; raw HTML and DOM audit saved; URL retained for retry.", flush=True)
+                    if discovered_children:
+                        title = soup.title.get_text(" ", strip=True) if soup.title else final_url
+                        links_md = "\n".join(
+                            f"- [{a.get_text(' ', strip=True) or a.get('href')}]({urljoin(final_url, a.get('href'))})"
+                            for a in structural_links if a.get("href") and in_starsteer_tree(urljoin(final_url, a.get("href")))
+                        )
+                        (OUTPUT / "pages" / (stem + ".md")).write_text(
+                            f"# {title}\n\nSource: {final_url}\n\nStructural navigation/container page; article body not exposed.\n\n{links_md}\n",
+                            encoding="utf-8"
+                        )
+                        (OUTPUT / "pages" / (stem + ".html")).write_text(html, encoding="utf-8")
+                        seen.add(url); seen.add(final_url); pages += 1
+                        print(f"[CONTAINER] Preserved navigation container {final_url}; discovered {discovered_children} child links.", flush=True)
+                    else:
+                        failures.append({"url": url, "error": "No article body or discoverable child links; raw HTML and scope audit saved."})
+                        if url not in page_failures:
+                            page_failures.append(url)
                     continue
 
                 article_soup = BeautifulSoup(str(content_root), "html.parser")
@@ -1047,7 +1127,12 @@ async def main():
                         if not any(x.get("url") == target for x in ASSET_RECORDS):
                             ASSET_RECORDS.append({"url": target, "status": "skipped_video"})
                         continue
-                    if download_attr or download_hint or attachment_path or ext in ATTACHMENTS:
+                    # Internal flat-URL knowledge-base pages must be crawled as
+                    # pages even when their labels contain "Export", "PDF" or "File".
+                    if allowed(target) and not ext and not download_attr and not attachment_path:
+                        if in_starsteer_tree(target) and target not in seen and target not in queue:
+                            queue.append(target)
+                    elif download_attr or download_hint or attachment_path or ext in ATTACHMENTS:
                         if target.startswith("https://") and not is_video_resource(target):
                             download_links.append((target, download_attr or attachment_path))
                     elif in_starsteer_tree(target) and target not in seen and target not in queue:
@@ -1156,6 +1241,7 @@ async def main():
                 if url not in page_failures and url not in seen:
                     page_failures.append(url)
                 print(f"[ERROR] {url}: {e}",flush=True)
+                print(traceback.format_exc(), flush=True)
         persist_asset_manifest()
         persist_video_index()
         await asset_session.close()
@@ -1167,7 +1253,7 @@ async def main():
         state_file.unlink(missing_ok=True)
         print("[COMPLETE] All discovered documentation URLs have been processed.", flush=True)
     (OUTPUT/"media_manifest.json").write_text(json.dumps({"assets": ASSET_RECORDS}, indent=2), encoding="utf-8")
-    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"pages_seen_total":len(seen),"seed_urls_total":len(seed_urls),"seed_urls_visited":sum(1 for seed in seed_urls if seed in seen),"assets_saved":sum(1 for x in ASSET_RECORDS if x.get("status")=="saved"),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS if x.get("status")=="saved"),"videos_skipped":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_video"),"assets_failed":sum(1 for x in ASSET_RECORDS if x.get("status")=="failed"),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
+    report={"started_at":crawl_started_at,"finished_at":datetime.now(timezone.utc).isoformat(),"start_url":START_URL,"seed_urls":seed_urls,"allowed_hosts":sorted(ALLOWED_HOSTS),"pages_saved":pages,"pages_seen_total":len(seen),"seed_urls_total":len(seed_urls),"seed_urls_visited":sum(1 for seed in seed_urls if seed in seen),"assets_saved":sum(1 for x in ASSET_RECORDS if x.get("status") in {"saved", "saved_inline"}),"assets_bytes":sum(x.get("bytes",0) for x in ASSET_RECORDS if x.get("status") in {"saved", "saved_inline"}),"videos_skipped":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_video"),"assets_failed":sum(1 for x in ASSET_RECORDS if x.get("status")=="failed"),"assets_skipped_html":sum(1 for x in ASSET_RECORDS if x.get("status")=="skipped_html_page"),"failed_items":len(failures),"remaining_queue":len(queue),"pages_to_retry":len(page_failures)}
     (OUTPUT/"index.json").write_text(json.dumps({"report":report,"visited":sorted(seen)},indent=2),encoding="utf-8")
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
