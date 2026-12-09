@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from bs4 import BeautifulSoup
 from markdownify import markdownify as to_markdown
 from playwright.async_api import async_playwright
-from archive_entities import extract_video_entities
+from archive_entities import extract_video_entities, deduplicate_video_entities
 
 START_URL = os.getenv("KB_START_URL", "https://kb.solo.cloud/StarSteer")
 ALLOWED_HOSTS = {x.strip().lower() for x in os.getenv("KB_ALLOWED_HOSTS", "kb.solo.cloud").split(",") if x.strip()}
@@ -66,6 +66,7 @@ NETWORK_TASKS = set()
 VIDEO_ENTITIES = []
 
 def persist_video_index():
+    VIDEO_ENTITIES[:] = deduplicate_video_entities(VIDEO_ENTITIES)
     path = OUTPUT / "videos" / "video_index.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"videos": VIDEO_ENTITIES}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -989,7 +990,7 @@ async def main():
     video_index_path = OUTPUT / "videos" / "video_index.json"
     if video_index_path.exists():
         try:
-            VIDEO_ENTITIES.extend(json.loads(video_index_path.read_text(encoding="utf-8")).get("videos", []))
+            VIDEO_ENTITIES.extend(deduplicate_video_entities(json.loads(video_index_path.read_text(encoding="utf-8")).get("videos", [])))
         except Exception as exc:
             print(f"[VIDEO-INDEX-WARNING] Could not restore prior video index: {exc}", flush=True)
     manifest_path = OUTPUT / "media_manifest.json"
@@ -1109,12 +1110,8 @@ async def main():
                 html=await page.content()
                 soup=BeautifulSoup(html,"html.parser")
                 page_title_for_video = soup.title.get_text(" ", strip=True) if soup.title else final_url
-                known_video_keys = {(item.get("page_url"), item.get("video_url")) for item in VIDEO_ENTITIES}
-                for video_entity in extract_video_entities(soup, final_url, page_title_for_video):
-                    key = (video_entity.get("page_url"), video_entity.get("video_url"))
-                    if key not in known_video_keys:
-                        VIDEO_ENTITIES.append(video_entity)
-                        known_video_keys.add(key)
+                VIDEO_ENTITIES.extend(extract_video_entities(soup, final_url, page_title_for_video))
+                VIDEO_ENTITIES[:] = deduplicate_video_entities(VIDEO_ENTITIES)
                 persist_video_index()
                 stem=safe_name(final_url)
                 diag_stem = f"{stem}_{hashlib.sha1(final_url.encode('utf-8')).hexdigest()[:8]}"
