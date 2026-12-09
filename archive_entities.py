@@ -191,8 +191,8 @@ def _video_fallback_title(url: str, page_url: str = "") -> str:
         return filename
     from urllib.parse import unquote
     page_name = unquote(urlparse(page_url).path.rsplit("/", 1)[-1]).replace("+", " ")
-    page_name = re.sub(r"\\s+", " ", page_name).strip(" ._-")
-    page_name = re.sub(r"^\\d+(?:\\.\\d+)*\\s*", "", page_name).strip()
+    page_name = re.sub(r"\s+", " ", page_name).strip(" ._-")
+    page_name = re.sub(r"^\d+(?:\.\d+)*\s*", "", page_name).strip()
     if page_name and page_name.lower() not in _GENERIC_VIDEO_TITLES:
         return f"{page_name} video"
     return filename or page_name
