@@ -1762,9 +1762,11 @@
     },
     {
       "url": "https://kb.solo.cloud/StarSim+Scripts",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/StarSim"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/StarSim",
+      "final_url": "https://kb.solo.cloud/StarSim+Scripts",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1608712201/Geosteering%20Simulator.ssscript?version=1&modificationDate=1664908650857&cacheVersion=1&api=v2",
@@ -12028,141 +12030,187 @@
     },
     {
       "url": "https://kb.solo.cloud/DrillSpot+Data+Export",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/DrillSpot+Data+Export",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Import+OWX+File-Canada",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Import+OWX+File-Canada",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Import+Earth+Model+SEG-Y+file+from+Petrel",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Import+Earth+Model+SEG-Y+file+from+Petrel",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Data",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Data",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Batch+Fault+Data+Export",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Batch+Fault+Data+Export",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Log+Averages",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Log+Averages",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+logs",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+logs",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+well+plan",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+well+plan",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+wells",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+wells",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Log+export+-+One+file+per+well",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Log+export+-+One+file+per+well",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Image+log+to+LAS",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Image+log+to+LAS",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Universal+Interpretation+Export",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Universal+Interpretation+Export",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Grid+s+in+EarthVision+format.",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Grid+s+in+EarthVision+format.",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Earth+Model+Petrel+points+with+attributes",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Earth+Model+Petrel+points+with+attributes",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Dynamic+Logs",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Dynamic+Logs",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Grids+in+Zmap+Format",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Grids+in+Zmap+Format",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Typewells+Data",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Typewells+Data",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Earth+Model+segy",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Earth+Model+segy",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Inversion+Results",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Inversion+Results",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+sticks+as+CSV",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+sticks+as+CSV",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Export+Sticks+as+SHP",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Export+Sticks+as+SHP",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Import+Sticks+from+PDF",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Import+Sticks+from+PDF",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://kb.solo.cloud/Process+PDF+Striplog",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Slide+Sheets"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Slide+Sheets",
+      "final_url": "https://kb.solo.cloud/Process+PDF+Striplog",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4257087667/image-20240124-224908.png?version=1&modificationDate=1706136553223&cacheVersion=1&api=v2&width=296&height=274",
@@ -20066,9 +20114,11 @@
     },
     {
       "url": "https://kb.solo.cloud/Bulk+Export+from+3rd+Party+Geoscience+Software",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/Exporting+well+and+log+data+from+GVERSE+GeoGraphix"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/Exporting+well+and+log+data+from+GVERSE+GeoGraphix",
+      "final_url": "https://kb.solo.cloud/Bulk+Export+from+3rd+Party+Geoscience+Software",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030726187/Rename%20x-sect.jpg?version=1&modificationDate=1677789119107&cacheVersion=1&api=v2",
@@ -20922,9 +20972,11 @@
     },
     {
       "url": "https://kb.solo.cloud/DrillSpot+Wells+Information",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/DrillSpot+What+s+new"
+      "status": "skipped_html_page",
+      "referer": "https://kb.solo.cloud/DrillSpot+What+s+new",
+      "final_url": "https://kb.solo.cloud/DrillSpot+Wells+Information",
+      "content_type": "text/html",
+      "classification_note": "Legacy HTML page response reclassified; not a downloadable binary asset."
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763779083/54b34f44-b821-4a0d-bc17-6903438056fe.png?version=1&modificationDate=1734638008184&cacheVersion=1&api=v2&width=100&height=21",
