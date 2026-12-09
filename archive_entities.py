@@ -51,6 +51,12 @@ def extract_video_entities(soup, page_url: str, page_title: str = "") -> list[di
         embed_url = _absolute(page_url, embed_url)
         if not url and not embed_url:
             return
+        # Prefer a useful source filename over the generic Solo page title.
+        candidate = title.strip()
+        filename = re.sub(r"[_-]+", " ", Path(urlparse(url or embed_url).path).stem).strip()
+        generic = {"", "video", "watch the video", "watch video", "rogii | help resources"}
+        if candidate.lower() in generic or candidate == page_title:
+            title = filename.title() if filename else candidate or page_title
         key = url or embed_url
         item = entities.setdefault(key, {
             "entity_type": "video",
