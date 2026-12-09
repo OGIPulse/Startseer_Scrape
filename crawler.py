@@ -174,7 +174,7 @@ def save_inline_image_asset(asset_url: str) -> bool:
         ("iVBORw0KGgo", ".png", "image/png"),
         ("R0lGOD", ".gif", "image/gif"),
         ("UklGR", ".webp", "image/webp"),
-        ("/9j/", ".jpg", "image/jpeg"),
+        ("9j/", ".jpg", "image/jpeg"),
     )
     match = next((item for item in signatures if path.startswith(item[0])), None)
     if not match:
