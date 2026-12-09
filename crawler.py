@@ -168,21 +168,19 @@ def persist_asset_manifest():
     )
 
 def save_inline_image_asset(asset_url: str) -> bool:
-    """Recover legacy Solo inline base64 images that were incorrectly url-joined as paths."""
+    """Recover base64 image payloads incorrectly converted to relative KB URLs."""
     path = unquote(urlparse(asset_url).path).lstrip("/")
-    signatures = (
-        ("iVBORw0KGgo", ".png", "image/png"),
-        ("R0lGOD", ".gif", "image/gif"),
-        ("UklGR", ".webp", "image/webp"),
-        ("9j/", ".jpg", "image/jpeg"),
-    )
-    match = next((item for item in signatures if path.startswith(item[0])), None)
-    if not match:
-        return False
-    signature, extension, mime = match
     try:
         payload = base64.b64decode(path, validate=False)
-        if not payload or len(payload) < 16:
+        if payload.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+            extension, mime = ".png", "image/png"
+        elif payload.startswith((b"GIF87a", b"GIF89a")):
+            extension, mime = ".gif", "image/gif"
+        elif payload.startswith(b"RIFF") and payload[8:12] == b"WEBP":
+            extension, mime = ".webp", "image/webp"
+        elif payload.startswith(b"\\xff\\xd8\\xff"):
+            extension, mime = ".jpg", "image/jpeg"
+        else:
             return False
         directory = OUTPUT / "assets" / "images"
         directory.mkdir(parents=True, exist_ok=True)
