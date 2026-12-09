@@ -1001,8 +1001,8 @@ async def main():
                 url = record.get("url", "")
                 if is_video_resource(url, record.get("content_type", "")) or record.get("status") == "skipped_video":
                     old_path = OUTPUT / record.get("path", "") if record.get("path") else None
-                    if old_path and old_path.is_file():
-                        old_path.unlink(missing_ok=True)
+                    # Keep previously downloaded video binaries intact. The video index
+                    # remains the authoritative metadata inventory for these files.
                     continue
                 ASSET_RECORDS.append(record)
             SAVED_ASSET_URLS.update(
@@ -1032,7 +1032,35 @@ async def main():
             print(f"[RESUME-WARNING] Could not read checkpoint ({exc}); starting from the eight seed sections.", flush=True)
             queue = deque(seed_urls); seen = set()
     else:
-        queue = deque(seed_urls); seen = set()
+        # A completed run removes crawl_state.json. Reuse its persisted index rather
+        # than interpreting the missing checkpoint as an instruction to recrawl all roots.
+        prior_index = OUTPUT / "index.json"
+        prior_complete = False
+        if prior_index.exists():
+            try:
+                prior_data = json.loads(prior_index.read_text(encoding="utf-8"))
+                prior_report = prior_data.get("report", {})
+                prior_seen = set(prior_data.get("visited", []))
+                saved_html_pages = sum(1 for path in (OUTPUT/"pages").glob("*.html") if path.is_file())
+                prior_complete = (
+                    int(prior_report.get("remaining_queue", 1)) == 0
+                    and int(prior_report.get("seed_urls_visited", 0)) == int(prior_report.get("seed_urls_total", -1))
+                    and len(prior_seen) > 0
+                    and saved_html_pages > 0
+                )
+                if prior_complete:
+                    queue = deque()
+                    seen = prior_seen
+                    print(
+                        f"[ARCHIVE-COMPLETE] Reusing completed archive: "
+                        f"{len(seen)} indexed URLs and {saved_html_pages} saved HTML pages; "
+                        "no full recrawl required.",
+                        flush=True,
+                    )
+            except Exception as exc:
+                print(f"[ARCHIVE-INDEX-WARNING] Could not verify prior completion ({exc}); starting from the eight seed sections.", flush=True)
+        if not prior_complete:
+            queue = deque(seed_urls); seen = set()
     failures=[]; page_failures=[]; pages=0; assets=0
     (OUTPUT/"pages").mkdir(exist_ok=True); (OUTPUT/"assets").mkdir(exist_ok=True)
     async with async_playwright() as p:
