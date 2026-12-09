@@ -1,4 +1,0 @@
-Well Tortuosity
-
-Version	Author	Date		Min SS Version	Min Lib Version	Changes
-1.0 	AP	01/01/2020	2019.4.38	2019.4.1	This script outputs a new Log that represents the cumulative Well Tortuosity at any point along the lateral.	

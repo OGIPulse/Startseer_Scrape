@@ -1,4 +1,0 @@
-Last Survey and Target Line TVD Difference
-
-Version	Author	Date		Min SS Version	Min Lib Version	Changes
-1.0 	AP	01/01/2020	2019.4.38	2019.4.1	Outputs the distance from the well to the Target Line.	

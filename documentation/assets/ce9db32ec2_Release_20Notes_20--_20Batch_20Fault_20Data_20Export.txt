@@ -1,4 +1,0 @@
-Batch Fault Data Export
-
-Version	Author	Date		Min SS Version	Min Lib Version	Changes
-1.0 	AP	01/01/2020	2019.4.38	none		Exports fault data into a single spreadsheet
