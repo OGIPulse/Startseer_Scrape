@@ -47,6 +47,21 @@ jobs:
           key: starsteer-archive-${{ github.run_id }}
           restore-keys: |
             starsteer-archive-
+      - name: Purge legacy video files from restored cache
+        run: |
+          # Older cache generations may contain videos from before video blocking
+          # was added. Remove them so the published artifact stays non-video.
+          find documentation/assets -type f \\( \
+            -iname '*.mp4' -o -iname '*.m4v' -o -iname '*.mov' -o -iname '*.avi' \
+            -o -iname '*.mkv' -o -iname '*.webm' -o -iname '*.ogv' -o -iname '*.mpeg' \
+            -o -iname '*.mpg' -o -iname '*.m3u8' -o -iname '*.m3u' -o -iname '*.mpd' \
+            -o -iname '*.ts' -o -iname '*.3gp' -o -iname '*.3g2' -o -iname '*.flv' \
+            -o -iname '*.f4v' -o -iname '*.wmv' -o -iname '*.asf' -o -iname '*.vob' \
+            -o -iname '*.m2ts' -o -iname '*.mts' -o -iname '*.m2v' -o -iname '*.rm' \
+            -o -iname '*.rmvb' -o -iname '*.mxf' \\) -print -delete
+          # Never carry forward an old manifest that could list removed video files.
+          rm -f documentation/media_manifest.json
+
       - name: Run authenticated crawl
         env:
           ROGII_USERNAME: ${{ secrets.ROGII_USERNAME }}
