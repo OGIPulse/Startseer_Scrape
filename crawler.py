@@ -1092,9 +1092,9 @@ async def main():
                         title = soup.title.get_text(" ", strip=True) if soup.title else final_url
                         (OUTPUT / "pages" / (stem + ".html")).write_text(html, encoding="utf-8")
                         (OUTPUT / "pages" / (stem + ".md")).write_text(
-                            f"# {title}\\n\\nSource: {final_url}\\n\\n"
+                            f"# {title}\n\nSource: {final_url}\n\n"
                             "Archive note: Solo returned no extractable article body or child links. "
-                            "The original HTML snapshot is preserved beside this file.\\n",
+                            "The original HTML snapshot is preserved beside this file.\n",
                             encoding="utf-8"
                         )
                         seen.add(url); seen.add(final_url); pages += 1
@@ -1116,9 +1116,9 @@ async def main():
                     (diagnostics_dir / f"unparsed_{stem}.html").write_text(html, encoding="utf-8")
                     (OUTPUT / "pages" / (stem + ".html")).write_text(html, encoding="utf-8")
                     (OUTPUT / "pages" / (stem + ".md")).write_text(
-                        f"# {title}\\n\\nSource: {final_url}\\n\\n"
+                        f"# {title}\n\nSource: {final_url}\n\n"
                         f"Archive note: source page exposed only {len(article_text)} extractable text characters. "
-                        "Original HTML snapshot retained.\\n",
+                        "Original HTML snapshot retained.\n",
                         encoding="utf-8"
                     )
                     seen.add(url); seen.add(final_url); pages += 1
