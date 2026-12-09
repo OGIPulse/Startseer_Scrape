@@ -6,7 +6,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20XYZ%20import%20Sept%2027%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To XYZ Import Sept 27 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -16,7 +16,10 @@
       "local_path": "videos/media/88041f509224d0_How_to_XYZ_import_Sept_27_2022.mp4",
       "bytes": 9558605,
       "sha256": "9d7e1f2f389774f29fbd87a4e4fe2d5281f9eabd76351e18843a097841fe77d7",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -24,7 +27,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Well%20Header%20Import%20posted%20May%2031%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Well Header Import Posted May 31 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -34,7 +37,10 @@
       "local_path": "videos/media/d4801a1c49420a_Well_Header_Import_posted_May_31_2022.mp4",
       "bytes": 4576917,
       "sha256": "2ca07dea84bf7cbb417b3dec829d2ac00501bd9b1d497f057f4bb48f51af1eb1",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -42,7 +48,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030726187/Well%20Correlation%20Mode.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Well Correlation Mode",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -52,7 +58,11 @@
       "local_path": "videos/media/aa4dc867b7716b_Well_Correlation_Mode.mp4",
       "bytes": 7979433,
       "sha256": "bd19d92af9984d5ef1144ebb55fb31756fca1155c63749ed810c46d8152b7ead",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices",
+        "https://kb.solo.cloud/Well+Correlation+Mode"
+      ]
     },
     {
       "entity_type": "video",
@@ -60,7 +70,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Making%20logs%20look%20the%20same%20ver%202%20May%206%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Making Logs Look The Same Ver 2 May 6 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -70,7 +80,10 @@
       "local_path": "videos/media/f5b5131ec9f2f5_Making_logs_look_the_same_ver_2_May_6_2022.mp4",
       "bytes": 2346587,
       "sha256": "eb9f0901e5deb942dfe24631f86e77c79157f5f1e1e517f8954fe3ab30821fca",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -78,7 +91,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Datums%20-%20Correlation%20Panel%20%20June%202%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Datums Correlation Panel June 2 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -88,7 +101,10 @@
       "local_path": "videos/media/876554827b625e_Datums_-_Correlation_Panel__June_2_2022.mp4",
       "bytes": 4695044,
       "sha256": "b45bdc7e73a4bae114bb2464e22393d8335d3074432543e6aa5cd4b8300b4485",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -96,7 +112,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Thickness%20change%20in%20the%20vertical%20POSTED%20SSUG%20June%2028%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Thickness Change In The Vertical POSTED SSUG June 28 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -106,7 +122,10 @@
       "local_path": "videos/media/fbf3addbf59ac5_Thickness_change_in_the_vertical_POSTED_SSUG_June_28_2022.mp4",
       "bytes": 15718781,
       "sha256": "4422b59f5679bfd440427b790c53dddd56d52130ce9b41b29fb0c80c9a62c6f1",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -114,7 +133,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Thickness%20Change%20Tool%20June%2014%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Thickness Change Tool June 14 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -124,7 +143,10 @@
       "local_path": "videos/media/c160afae6244f6_Thickness_Change_Tool_June_14_2022.mp4",
       "bytes": 15059276,
       "sha256": "8d75191567ffd6805b944e8a5483335920c77256babdefc5aded7ff7e6695d30",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -132,7 +154,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Dynamic%20Horizons%20and%20Target%20Line_posted%20June%208.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Dynamic Horizons And Target Line Posted June 8",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -142,7 +164,10 @@
       "local_path": "videos/media/1a2c77b444a7f8_Dynamic_Horizons_and_Target_Line_posted_June_8.mp4",
       "bytes": 10022197,
       "sha256": "e4d4ef770fa7e19393eff7b8cdbac3dd987f40c33bbfb4c6b0f4d74b89fe015c",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -150,7 +175,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20Update%20Grids%202.0%20SSUG%20July%2013,%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To Update Grids 2.0 SSUG July 13, 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -160,7 +185,10 @@
       "local_path": "videos/media/1f020cbe6581a2_How_to_Update_Grids_2.0_SSUG_July_13__2022.mp4",
       "bytes": 17868969,
       "sha256": "e7e51b5efb30eeeffa15e52f5580cdce80ea479d59e5f8839df076c1902198a8",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -168,7 +196,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Undocking%20-%20Check%20June%209%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Undocking Check June 9 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -178,7 +206,10 @@
       "local_path": "videos/media/93ee0088a0b92d_Undocking_-_Check_June_9_2022.mp4",
       "bytes": 13806013,
       "sha256": "caaf8897009abc6e012f551fafc9a8828b7732dbe3a2cf8567e71e7e5b6a5eac",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -186,7 +217,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Gun%20Barrel%20Plot%20Posted%20to%20SSUG%20July%205%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Gun Barrel Plot Posted To SSUG July 5 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -196,7 +227,10 @@
       "local_path": "videos/media/be53020ab61df8_Gun_Barrel_Plot_Posted_to_SSUG_July_5_2022.mp4",
       "bytes": 11678436,
       "sha256": "4669ffcc3c2e3f3fe2c0bd3af58efe425725f61068a539762d0585a15fd9f083",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -204,7 +238,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Geo%20Prog%20demo%20Linkedin.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Geo Prog Demo Linkedin",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -214,7 +248,10 @@
       "local_path": "videos/media/01a462c7c63ed0_Geo_Prog_demo_Linkedin.mp4",
       "bytes": 3533820,
       "sha256": "2266d61c64145a23a27690ab4962647ae2bdbfd17499ba9abd142bce3741295f",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -222,7 +259,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Completions%20Python%20Script%20ver%202.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Completions Python Script Ver 2",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -232,7 +269,10 @@
       "local_path": "videos/media/acb53286d65e39_Completions_Python_Script_ver_2.mp4",
       "bytes": 10448558,
       "sha256": "4c236c860910aa37dde2ce300b647469807501dfa5141bfa1896fa46d8f12a82",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -240,7 +280,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Gun%20Barrel%20Demo%20Posted%20Nov%207%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Gun Barrel Demo Posted Nov 7 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -250,7 +290,10 @@
       "local_path": "videos/media/6115f0fc71e172_Gun_Barrel_Demo_Posted_Nov_7_2022.mp4",
       "bytes": 7026999,
       "sha256": "a1ac18475850334bab6ff1be34cf8e4585d2095561294a2f477f479b569c3c04",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -258,7 +301,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20recover%20a%20deleted%20object.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To Recover A Deleted Object",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -268,7 +311,10 @@
       "local_path": "videos/media/f78819a6f7098b_How_to_recover_a_deleted_object.mp4",
       "bytes": 9517021,
       "sha256": "2a7be6070d6dc8997b86b3bb95b254337cdb28f368a705cc1c81e40db96f2e92",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -276,7 +322,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/StarLite%20Access%20projects%20%20-SSUG%20Sept%2013%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarLite Access Projects SSUG Sept 13 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -286,7 +332,10 @@
       "local_path": "videos/media/d580678f5feb99_StarLite_Access_projects__-SSUG_Sept_13_2022.mp4",
       "bytes": 11905909,
       "sha256": "9da9c7bb7985e1ed60a1ebfb4afb7430370a06d0807282ae0899fa9bec080e77",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -294,7 +343,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/GaaS%20for%20StarLite%20Posted%20SSUG%20Oct%2014%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "GaaS For StarLite Posted SSUG Oct 14 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -304,7 +353,10 @@
       "local_path": "videos/media/87f4d8266e94e8_GaaS_for_StarLite_Posted_SSUG_Oct_14_2022.mp4",
       "bytes": 8015859,
       "sha256": "7d8c8d6ba096a1799fe9a385a626f8d789f1db83b9366bbb551981019dc6356d",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -312,7 +364,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Intro%20to%20Admin%20Panel.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Intro To Admin Panel",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -322,7 +374,10 @@
       "local_path": "videos/media/b9610e0312dce5_Intro_to_Admin_Panel.mp4",
       "bytes": 6966955,
       "sha256": "8c3307002a3e93449629ec53a5cd14c5f6d18c6796bf9eeba79556c08b567325",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -330,7 +385,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20Reset%20SOLO%20Password%20Aug%2024%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To Reset SOLO Password Aug 24 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -340,7 +395,10 @@
       "local_path": "videos/media/6ee8a06c6d0348_How_to_Reset_SOLO_Password_Aug_24_2022.mp4",
       "bytes": 1337558,
       "sha256": "25ace253c7e3110e6e572cd396af9efd38014e0d2aeb75b80046ea9f72cd187f",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Best+Geosteering+Practices"
+      ]
     },
     {
       "entity_type": "video",
@@ -354,7 +412,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Webinar+Recordings"
+      ]
     },
     {
       "entity_type": "video",
@@ -368,7 +429,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -376,13 +440,16 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://youtu.be/mVGQnvAVgxQ?si=J01C9DYRKMWnJ0eZ",
       "embed_url": "",
-      "title": "Watch the video",
+      "title": "MVGQnvAVgxQ",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -396,7 +463,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -404,7 +474,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1452343359/Untitled Project.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Untitled Project",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -414,25 +484,11 @@
       "local_path": "videos/media/6ff3cb32b5e9bc_Untitled_Project.mp4",
       "bytes": 34024684,
       "sha256": "c6fd2e0c6314ccf17e397f1ce0553856095002bf83752477286232f82a93347a",
-      "content_type": "video/mp4"
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/5.3+Auto+Steer",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1452343359/Untitled Project.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": true,
-      "binary_policy": "downloaded_within_repository_limits",
-      "local_path": "videos/media/6ff3cb32b5e9bc_Untitled_Project.mp4",
-      "bytes": 34024684,
-      "sha256": "c6fd2e0c6314ccf17e397f1ce0553856095002bf83752477286232f82a93347a",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/5.3+Auto+Steer?updated_at=1735920092333",
+        "https://kb.solo.cloud/5.3+Auto+Steer"
+      ]
     },
     {
       "entity_type": "video",
@@ -440,7 +496,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1433468945/Well planning demonstration video.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Well Planning Demonstration Video",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -450,7 +506,10 @@
       "local_path": "videos/media/e2d63605c77b56_Well_planning_demonstration_video.mp4",
       "bytes": 8821496,
       "sha256": "3dd1556987cff54d1e95e94b846fa13b4c20516725b4c1e56325ccc8a5ab7176",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/3.+Well+Planning+in+StarSteer"
+      ]
     },
     {
       "entity_type": "video",
@@ -458,14 +517,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1404469249/Target Waypoints.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Target Waypoints",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 17699589
+      "declared_bytes": 17699589,
+      "source_pages": [
+        "https://kb.solo.cloud/2.+Communicating+Target+Changes"
+      ]
     },
     {
       "entity_type": "video",
@@ -473,14 +535,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443627239/Mapping FINAL.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Mapping FINAL",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 32054764
+      "declared_bytes": 32054764,
+      "source_pages": [
+        "https://kb.solo.cloud/1.+Updating+Regional+Grids+using+Artificial+Control+Points"
+      ]
     },
     {
       "entity_type": "video",
@@ -488,14 +553,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443627239/Artificial control points FINAL.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Artificial Control Points FINAL",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 33662116
+      "declared_bytes": 33662116,
+      "source_pages": [
+        "https://kb.solo.cloud/1.+Updating+Regional+Grids+using+Artificial+Control+Points"
+      ]
     },
     {
       "entity_type": "video",
@@ -503,14 +571,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443365661/Completions Import with Python Video.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Completions Import With Python Video",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 21807204
+      "declared_bytes": 21807204,
+      "source_pages": [
+        "https://kb.solo.cloud/3.+Python+Based+Post-drill+Completions+Import"
+      ]
     },
     {
       "entity_type": "video",
@@ -518,14 +589,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030922798/Multi-well%20import.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Multi Well Import",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 25112591
+      "declared_bytes": 25112591,
+      "source_pages": [
+        "https://kb.solo.cloud/Multiwell+Import"
+      ]
     },
     {
       "entity_type": "video",
@@ -533,7 +607,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030857293/Editing%20Correlation%20Line%20SSUG%20Mar%201%202023.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Editing Correlation Line SSUG Mar 1 2023",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -543,7 +617,10 @@
       "local_path": "videos/media/34e1ccc4f8b490_Editing_Correlation_Line_SSUG_Mar_1_2023.mp4",
       "bytes": 7751593,
       "sha256": "b98a4204d153625f0c9f0062c752939e8cd64fab1d15fee01de953d4477a8d02",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/Editing+Well+Correlation+Lines"
+      ]
     },
     {
       "entity_type": "video",
@@ -551,14 +628,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923574896/Create%20and%20customize%20horizons%20in%20StarSteer%20posted%20SSUG%20Sept%207%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Create And Customize Horizons In StarSteer Posted SSUG Sept 7 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 10093797
+      "declared_bytes": 10093797,
+      "source_pages": [
+        "https://kb.solo.cloud/Creating+and+customizing+Horizons+in+Starsteer"
+      ]
     },
     {
       "entity_type": "video",
@@ -566,14 +646,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030791716/Make_a_Report_Camtasia_4.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Make A Report Camtasia 4",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 7878679
+      "declared_bytes": 7878679,
+      "source_pages": [
+        "https://kb.solo.cloud/Making+a+Report+in+StarSteer"
+      ]
     },
     {
       "entity_type": "video",
@@ -581,14 +664,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443365398/Completions%20Python%20Script%20ver%202.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Completions Python Script Ver 2",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 10448558
+      "declared_bytes": 10448558,
+      "source_pages": [
+        "https://kb.solo.cloud/Completions+Data+Import"
+      ]
     },
     {
       "entity_type": "video",
@@ -596,14 +682,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3874193420/StarSim%20Demo.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarSim Demo",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 24597113
+      "declared_bytes": 24597113,
+      "source_pages": [
+        "https://kb.solo.cloud/10.+Geosteering+Simulator+StarSim"
+      ]
     },
     {
       "entity_type": "video",
@@ -617,7 +706,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2025.3+What+s+New+January+15+2026"
+      ]
     },
     {
       "entity_type": "video",
@@ -631,7 +723,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Lightning+Round+November+20+2025"
+      ]
     },
     {
       "entity_type": "video",
@@ -645,7 +740,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Quarterly+roundup+Solo+New+Release+Features+Oct+9+2025"
+      ]
     },
     {
       "entity_type": "video",
@@ -659,7 +757,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2025.2+New+Release+Features+Sept+18+2025"
+      ]
     },
     {
       "entity_type": "video",
@@ -673,7 +774,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Introducing+TLOG+June+19+2025"
+      ]
     },
     {
       "entity_type": "video",
@@ -687,7 +791,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2025.1+New+Release+Features+May+15+2025"
+      ]
     },
     {
       "entity_type": "video",
@@ -701,7 +808,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2024.3+New+Release+Features+Jan+24+2025"
+      ]
     },
     {
       "entity_type": "video",
@@ -709,14 +819,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4797628417/Third%20Thursday%20Web_70mb.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Web 70mb",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 64956199
+      "declared_bytes": 64956199,
+      "source_pages": [
+        "https://kb.solo.cloud/Lightning+Round+Oct+24+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -730,7 +843,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2024.2+New+Release+Features+Sept+26+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -738,14 +854,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4632641537/From%20Well%20Plats%20to%20Sticks%20in%20three%20clicks.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "From Well Plats To Sticks In Three Clicks",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 69582148
+      "declared_bytes": 69582148,
+      "source_pages": [
+        "https://kb.solo.cloud/From+Well+Plats+to+Sticks+in+3+Clicks+-+Converting+your+PDFs+to+StarSteer+Well+Plans+July+18+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -753,14 +872,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4587520004/Untitled%20Project.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Untitled Project",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 89785945
+      "declared_bytes": 89785945,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Quickly+Build+a+Solo+Project+Using+Data+Manager+StarSteer+June+27+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -768,14 +890,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4474961921/Whats%20new%20StarSteer%202024.1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Whats New StarSteer 2024.1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 98726288
+      "declared_bytes": 98726288,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2024.1+New+Release+Features+April+25+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -783,14 +908,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4427546625/March%2028,2024-resize%20test2.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "March 28,2024 Resize Test2",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 79794873
+      "declared_bytes": 79794873,
+      "source_pages": [
+        "https://kb.solo.cloud/Dealing+with+stratigraphic+heterogeneity+using+StarSteer+March+28+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -798,14 +926,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4360536071/Third%20Thursday%20Webinar%20Advanced%20Data%20Manager-20240215%202029-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Webinar Advanced Data Manager 20240215 2029 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 66012145
+      "declared_bytes": 66012145,
+      "source_pages": [
+        "https://kb.solo.cloud/Advanced+Data+Manager+February+15+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -813,14 +944,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4314890254/StarSteer%202023.3%20Whats%20new%20webinar%20KB.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarSteer 2023.3 Whats New Webinar KB",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 94763141
+      "declared_bytes": 94763141,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+New+Release+Features+2023.3+January+18+2024"
+      ]
     },
     {
       "entity_type": "video",
@@ -828,14 +962,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4226875393/Third%20Thursday%20Webinar%20StarSteer%202023.2%20New%20Release%20Features-20231026%201930-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Webinar StarSteer 2023.2 New Release Features 20231026 1930 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 86477593
+      "declared_bytes": 86477593,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2023.2+New+Release+Features+Oct+26+2023"
+      ]
     },
     {
       "entity_type": "video",
@@ -843,14 +980,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4118544397/Featured%20Geoscience%20Workflows%20in%20StarSteer%202023.1-20230622_132851-Meeting%20Recording.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Featured Geoscience Workflows In StarSteer 2023.1 20230622 132851 Meeting Recording",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 566507445
+      "declared_bytes": 566507445,
+      "source_pages": [
+        "https://kb.solo.cloud/Featured+Geoscience+Workflows+using+StarSteer+2023.1+June+22+2023"
+      ]
     },
     {
       "entity_type": "video",
@@ -858,14 +998,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4087873537/StarSteer%202023.1%20New%20Release%20Features-20230518_133049-Meeting%20Recording.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarSteer 2023.1 New Release Features 20230518 133049 Meeting Recording",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 537807179
+      "declared_bytes": 537807179,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2023.1+New+Release+Features+May+18+2023"
+      ]
     },
     {
       "entity_type": "video",
@@ -873,14 +1016,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3993436161/Third%20Thursday%20Webinar-%20Workflows%20in%20StarSteer%20From%20One%20Well%20to%20the%20Next-20230223%202033-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Webinar Workflows In StarSteer From One Well To The Next 20230223 2033 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 100469900
+      "declared_bytes": 100469900,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+Workflows+From+One+Well+to+the+Next"
+      ]
     },
     {
       "entity_type": "video",
@@ -888,14 +1034,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4029743105/Third%20Thursday%20Webinar%20StarSteer%202022.3%20New%20Release%20Features-20230119%202030-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Webinar StarSteer 2022.3 New Release Features 20230119 2030 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 100123147
+      "declared_bytes": 100123147,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2022.3+New+Release+Features"
+      ]
     },
     {
       "entity_type": "video",
@@ -903,14 +1052,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3942612993/Third%20Thursday%20Webinar_%20Python%20SDK_%20Integrating%20Python%20with%20Solo%20Cloud%202022-11-17-13-31-32.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Webinar Python SDK Integrating Python With Solo Cloud 2022 11 17 13 31 32",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 112649125
+      "declared_bytes": 112649125,
+      "source_pages": [
+        "https://kb.solo.cloud/Python+SDK+Integrating+Python+with+Solo+Cloud+Nov+17+2022"
+      ]
     },
     {
       "entity_type": "video",
@@ -918,14 +1070,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3898245121/Third%20Thursday%20Webinar%20StarSim%20How%20Rogii%27s%20geosteering%20simulator%20is%20the%20ultimate%20training%20tool-20221020%201934-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Webinar StarSim How Rogii's Geosteering Simulator Is The Ultimate Training Tool 20221020 1934 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 83791368
+      "declared_bytes": 83791368,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSim+How+Rogii+s+Geosteering+simulator+is+the+ultimate+training+tool+Oct+20+2022"
+      ]
     },
     {
       "entity_type": "video",
@@ -933,14 +1088,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3825860609/Third%20Thursday%20Webinar%20StarSteer%202022.2%20New%20Release%20Features-20220825%201931-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Third Thursday Webinar StarSteer 2022.2 New Release Features 20220825 1931 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 144130610
+      "declared_bytes": 144130610,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2022.2+New+Release+Features+Aug+25+2022"
+      ]
     },
     {
       "entity_type": "video",
@@ -948,14 +1106,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3787522049/3rd%20Thursday%20July%202022%20Geosteering%20World%20Cup%202022%20-%20Preview!-20220721%201932-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday July 2022 Geosteering World Cup 2022 Preview! 20220721 1932 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 58615542
+      "declared_bytes": 58615542,
+      "source_pages": [
+        "https://kb.solo.cloud/Geosteering+World+Cup+2022+-+Preview+July+21+2022"
+      ]
     },
     {
       "entity_type": "video",
@@ -963,14 +1124,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3749576705/3rd%20Thursday%20June%202022%20Power-Up%20Post%20Drill%20Analysis%20with%20Power%20BI%20and%20Solo%20Connect-20220616%201932-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday June 2022 Power Up Post Drill Analysis With Power BI And Solo Connect 20220616 1932 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 43541124
+      "declared_bytes": 43541124,
+      "source_pages": [
+        "https://kb.solo.cloud/Power-up+Post-drill+analytics+with+Power+BI+and+Solo+Connect"
+      ]
     },
     {
       "entity_type": "video",
@@ -978,14 +1142,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3728179201/3rd%20Thursday%20May%202022%20What%27s%20new%20in%20StarSteer%202022.1-20220519%201931-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday May 2022 What's New In StarSteer 2022.1 20220519 1931 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 106638576
+      "declared_bytes": 106638576,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+New+in+StarSteer+2022.1"
+      ]
     },
     {
       "entity_type": "video",
@@ -993,14 +1160,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3620274258/3rd%20Thursday%20February%202022%20WITS%20%26%20WITSML-%20A%20Data%20Journey%20From%20The%20Rig%20To%20Your%20Desktop-20220217%202035-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday February 2022 WITS & WITSML A Data Journey From The Rig To Your Desktop 20220217 2035 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 97359701
+      "declared_bytes": 97359701,
+      "source_pages": [
+        "https://kb.solo.cloud/WITS+WITSML-+A+Data+Journey+From+The+Rig+To+Your+Desktop"
+      ]
     },
     {
       "entity_type": "video",
@@ -1008,14 +1178,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3586129926/3rd%20Thursday%20January%202022%20What%27s%20new%20in%20StarSteer%202021.3-20220120%202031-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday January 2022 What's New In StarSteer 2021.3 20220120 2031 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 118010886
+      "declared_bytes": 118010886,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2021.3+What+s+New"
+      ]
     },
     {
       "entity_type": "video",
@@ -1023,14 +1196,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3500670977/Oct%20Webinar%202021%20StarSim-%20Leveraging%20the%20Engine%20behind%20the%20Geosteering%20World%20Cup%20for%20Training,%20Marketing%20and%20Ga-20211028%201930-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Oct Webinar 2021 StarSim Leveraging The Engine Behind The Geosteering World Cup For Training, Marketing And Ga 20211028 1930 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 104060383
+      "declared_bytes": 104060383,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSim+Leveraging+the+Engine+behind+the+Geosteering+World+Cup+Training+Marketing+Material+and+Game+Night"
+      ]
     },
     {
       "entity_type": "video",
@@ -1038,14 +1214,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3426025486/3rd%20Thursday%20September%202021%20What%27s%20new%20in%20StarSteer%202021.2-20210923%201929-2.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday September 2021 What's New In StarSteer 2021.2 20210923 1929 2",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 107826254
+      "declared_bytes": 107826254,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2021.2+What+s+New"
+      ]
     },
     {
       "entity_type": "video",
@@ -1053,14 +1232,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3334144073/3rd%20Thursday%20July%202021%20The%20Variety%20of%20Deep%20Azimuthal%20Resistivity%20Measurements%20and%20Independent%20Stochastic%20Invers-20210722%201930-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday July 2021 The Variety Of Deep Azimuthal Resistivity Measurements And Independent Stochastic Invers 20210722 1930 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 70788972
+      "declared_bytes": 70788972,
+      "source_pages": [
+        "https://kb.solo.cloud/The+Variety+of+Deep+Azimuthal+Resistivity+Measurements+and+Independent+Stochastic+Inversion"
+      ]
     },
     {
       "entity_type": "video",
@@ -1068,14 +1250,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2899181618/3rd%20Thursday%20March%202021%20Correlation%20Panel%20More%20Than%20Just%20Picking%20Tops-20210318%201931-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday March 2021 Correlation Panel More Than Just Picking Tops 20210318 1931 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 94698617
+      "declared_bytes": 94698617,
+      "source_pages": [
+        "https://kb.solo.cloud/Correlation+Panel+More+Than+Picking+Tops"
+      ]
     },
     {
       "entity_type": "video",
@@ -1083,14 +1268,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2899181569/Using%20StarSteer%27s%20Vendor-Independent%20Resistivity%20in%20Australia-20210316%200101-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Using StarSteer's Vendor Independent Resistivity In Australia 20210316 0101 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 80246462
+      "declared_bytes": 80246462,
+      "source_pages": [
+        "https://kb.solo.cloud/Using+StarSteer+s+Vendor-Independent+Resistivity+in+Australia"
+      ]
     },
     {
       "entity_type": "video",
@@ -1098,14 +1286,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2900492490/3rd%20Thursday%20--%20February%202021%20Machine%20Learning%20--%20Moving%20Pas%20-20210218%202030-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday February 2021 Machine Learning Moving Pas 20210218 2030 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 99119436
+      "declared_bytes": 99119436,
+      "source_pages": [
+        "https://kb.solo.cloud/Rogii+s+Machine+Learning+Moving+past+buzzwords"
+      ]
     },
     {
       "entity_type": "video",
@@ -1113,14 +1304,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2736848905/StarSteer%202020.4%20What%27s%20New-20210121%202031-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarSteer 2020.4 What's New 20210121 2031 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 101905079
+      "declared_bytes": 101905079,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2020.4+New+Release+Features"
+      ]
     },
     {
       "entity_type": "video",
@@ -1128,14 +1322,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2544959490/ROGII%20Sport%20Science%202020%20Geosteering%20Word%20Cup%20Recap-20201203%202030-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "ROGII Sport Science 2020 Geosteering Word Cup Recap 20201203 2030 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 80962006
+      "declared_bytes": 80962006,
+      "source_pages": [
+        "https://kb.solo.cloud/Geosteering+Decision+Insights+from+the+2020+World+Cup"
+      ]
     },
     {
       "entity_type": "video",
@@ -1143,14 +1340,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2402680937/2020%20Geosteering%20World%20Cup%20Primer%20(English).mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2020 Geosteering World Cup Primer (English)",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 47872522
+      "declared_bytes": 47872522,
+      "source_pages": [
+        "https://kb.solo.cloud/Geosteering+World+Cup+-+FAQ"
+      ]
     },
     {
       "entity_type": "video",
@@ -1158,14 +1358,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2382692420/October%203rd%20Thursday%20--%20StarFrac%20A%20Sneak%20Preview-20201015%201928-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "October 3rd Thursday StarFrac A Sneak Preview 20201015 1928 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 80447688
+      "declared_bytes": 80447688,
+      "source_pages": [
+        "https://kb.solo.cloud/StarFrac+Sneak+Preview+Oct+15th+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1173,14 +1376,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2303295515/3rd%20Thursday%20September%202020%20What%27s%20new%20in%20StarSteer%202020.3-20200917%201930-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday September 2020 What's New In StarSteer 2020.3 20200917 1930 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 83561426
+      "declared_bytes": 83561426,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2020.3+New+Release+Features+Sept+17th+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1188,14 +1394,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2226716856/All%20Models%20Are%20Wrong%20But%20Some%20Models%20Are%20Useful%20StarSteering%20with%20Seismic-20200820%201929-1.mp4?version=1&modificationDate=1597963185639&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "All Models Are Wrong But Some Models Are Useful StarSteering With Seismic 20200820 1929 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 70598030
+      "declared_bytes": 70598030,
+      "source_pages": [
+        "https://kb.solo.cloud/All+Models+Are+Wrong+but+Some+Models+Are+Useful+StarSteering+with+Seismic+Data+-+August+20+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1203,14 +1412,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2226716843/Modern%20geosteering%20techniques%20for%20unconventional%20shale%20gas%20and%20CSG%20A%20case%20study%20into%20the%20Amunghee%201HZ%20in%20the%20Be-20200812%200048-1_Trim.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Modern Geosteering Techniques For Unconventional Shale Gas And CSG A Case Study Into The Amunghee 1HZ In The Be 20200812 0048 1 Trim",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 139480746
+      "declared_bytes": 139480746,
+      "source_pages": [
+        "https://kb.solo.cloud/Modern+geosteering+techniques+for+unconventional+shale+gas+and+Coal+Seam+Gas+A+case+study+into+the+Amungee+NW-1H+in+the+Beetaloo+Sub-Basin+Australia+Aug+11+2020+Special+Webinar"
+      ]
     },
     {
       "entity_type": "video",
@@ -1218,14 +1430,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2129428632/July%20Webinar%20De-Silo%20your%20Data%20with%20Solo%20Connect-20200716%201930-2.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "July Webinar De Silo Your Data With Solo Connect 20200716 1930 2",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 88406361
+      "declared_bytes": 88406361,
+      "source_pages": [
+        "https://kb.solo.cloud/De-Silo+Your+Data+With+Solo+Connect+July+16th+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1233,14 +1448,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2034336356/3rd%20Thursday%20Webinar%20StarSteer%202020.2%20Release%20Features-20200618%201931-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday Webinar StarSteer 2020.2 Release Features 20200618 1931 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 70748107
+      "declared_bytes": 70748107,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2020.2+New+Release+Features+June+18+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1248,14 +1466,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2014708475/Special_Webinar_Vendor_Neutral_Resistivity_Modeling_Case_Studies_Part%201.mp4?version=1&modificationDate=1592258073685&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Special Webinar Vendor Neutral Resistivity Modeling Case Studies Part 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 92505964
+      "declared_bytes": 92505964,
+      "source_pages": [
+        "https://kb.solo.cloud/Vendor-Neutral+Resistivity+Modeling+Case+Studies+-+Special+Webinar+June+11+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1263,14 +1484,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2014708475/Special_Webinar_Vendor_Neutral_Resistivity_Modeling_Case_Studies_Part%202.mp4?version=1&modificationDate=1592258130486&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Special Webinar Vendor Neutral Resistivity Modeling Case Studies Part 2",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 13704678
+      "declared_bytes": 13704678,
+      "source_pages": [
+        "https://kb.solo.cloud/Vendor-Neutral+Resistivity+Modeling+Case+Studies+-+Special+Webinar+June+11+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1278,14 +1502,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1958379770/Science%20Time!-20200521%201931-1.mp4?version=1&modificationDate=1590175157386&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Science Time! 20200521 1931 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 66390556
+      "declared_bytes": 66390556,
+      "source_pages": [
+        "https://kb.solo.cloud/Science+Time+Using+StarSteer+for+science+and+analytic+projects+May+21+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1293,14 +1520,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1891336760/Data%20Science%20for%20Geologists-20200430%201902-1.mp4?version=1&modificationDate=1588706999356&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Data Science For Geologists 20200430 1902 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 54473058
+      "declared_bytes": 54473058,
+      "source_pages": [
+        "https://kb.solo.cloud/Data+Science+for+Geologists+April+16+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1308,14 +1538,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1778581579/ROGII%203rd%20Thursday%20Webinar%20March-20200319%201931-1.mp4?version=1&modificationDate=1585000169566&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "ROGII 3rd Thursday Webinar March 20200319 1931 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 57354342
+      "declared_bytes": 57354342,
+      "source_pages": [
+        "https://kb.solo.cloud/Bulk+Loading+Wells+and+Assisted+Geosteering+3.0+March+19+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1323,14 +1556,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1720811624/Bulk%20Loading%20Data%20and%20Competitor%20Analysis-20200227%202030-1.mp4?version=1&modificationDate=1583193705310&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Bulk Loading Data And Competitor Analysis 20200227 2030 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 51684265
+      "declared_bytes": 51684265,
+      "source_pages": [
+        "https://kb.solo.cloud/Bulk+Data+Loading+Competitor+Analyses+February+27+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1338,14 +1574,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1611104374/ROGII%203rd%20Thursday%20StarSim-20200116%202030-1.mp4?version=1&modificationDate=1579288745612&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "ROGII 3rd Thursday StarSim 20200116 2030 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 51570070
+      "declared_bytes": 51570070,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSim+Geosteering+Simulator+January+16+2020"
+      ]
     },
     {
       "entity_type": "video",
@@ -1353,14 +1592,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1542291502/StarSteer%202019.4-20191121%202033-1.mp4?version=1&modificationDate=1574976253840&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarSteer 2019.4 20191121 2033 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 41369407
+      "declared_bytes": 41369407,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+2019.4+New+Release+Features+and+Overview+Nov+21+2019"
+      ]
     },
     {
       "entity_type": "video",
@@ -1368,14 +1610,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1492451418/Where_in_the_StarSteer_World_Coordinate.mp4?version=3&modificationDate=1570554199817&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Where In The StarSteer World Coordinate",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 31536551
+      "declared_bytes": 31536551,
+      "source_pages": [
+        "https://kb.solo.cloud/Where+in+the+World+Is+My+Well+Coordinate+Systems+Projections+Convergence+Angles+and+Datums+in+StarSteer+Sept+19th+2019"
+      ]
     },
     {
       "entity_type": "video",
@@ -1383,14 +1628,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1445724221/Starsteer%202019%20New%20Features%20Overview-20190718%201930-1-1.m4v?version=1&modificationDate=1564063132821&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Starsteer 2019 New Features Overview 20190718 1930 1 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 64282777
+      "declared_bytes": 64282777,
+      "source_pages": [
+        "https://kb.solo.cloud/Starsteer+2019.3+New+Features+Overview+July+18th+2019"
+      ]
     },
     {
       "entity_type": "video",
@@ -1398,14 +1646,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1403224065/Python,%20Cloud%20and%20Machine%20Learning%20Taking%20StarSteer%20efficiency%20to%20the%20next%20level!-20190613%201905-1.mp4?version=1&modificationDate=1560551670464&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Python, Cloud And Machine Learning Taking StarSteer Efficiency To The Next Level! 20190613 1905 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 59656147
+      "declared_bytes": 59656147,
+      "source_pages": [
+        "https://kb.solo.cloud/Python+Cloud+and+Machine+Learning+Taking+StarSteer+efficiency+to+the+next+level"
+      ]
     },
     {
       "entity_type": "video",
@@ -1413,14 +1664,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976385/StarSteer%20for%20Interns%20and%20New%20Hires-20190523%201501-1.mp4?version=1&modificationDate=1559159231496&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarSteer For Interns And New Hires 20190523 1501 1",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 104746175
+      "declared_bytes": 104746175,
+      "source_pages": [
+        "https://kb.solo.cloud/Introduction+to+StarSteer+for+Summer+Interns."
+      ]
     },
     {
       "entity_type": "video",
@@ -1428,14 +1682,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1321009210/Well%20Planning%20in%20StarSteer-20190418%201900-1%20(1).mp4?version=1&modificationDate=1556719880805&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Well Planning In StarSteer 20190418 1900 1 (1)",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 46129505
+      "declared_bytes": 46129505,
+      "source_pages": [
+        "https://kb.solo.cloud/Well+Planning+in+StarSteer."
+      ]
     },
     {
       "entity_type": "video",
@@ -1443,14 +1700,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1325465629/9.%20March%2021%202019%20Hidden%20Tricks%20in%20StarSteer.mp4?version=1&modificationDate=1555082674504&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "9. March 21 2019 Hidden Tricks In StarSteer",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 48459511
+      "declared_bytes": 48459511,
+      "source_pages": [
+        "https://kb.solo.cloud/Hidden+Tricks+in+StarSteer."
+      ]
     },
     {
       "entity_type": "video",
@@ -1458,14 +1718,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976467/8.%20Python%20Webinar_Feb2019.mp4?version=1&modificationDate=1559658858260&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "8. Python Webinar Feb2019",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 51702997
+      "declared_bytes": 51702997,
+      "source_pages": [
+        "https://kb.solo.cloud/Python+Webinar."
+      ]
     },
     {
       "entity_type": "video",
@@ -1473,14 +1736,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1325465625/7.%20Jan%2017%202019%20%20StarSteer%27s%20New%20Features%20Investigated.mp4?version=1&modificationDate=1555082414992&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "7. Jan 17 2019 StarSteer's New Features Investigated",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 62254340
+      "declared_bytes": 62254340,
+      "source_pages": [
+        "https://kb.solo.cloud/StarSteer+s+New+Features+Investigated."
+      ]
     },
     {
       "entity_type": "video",
@@ -1488,14 +1754,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320779846/6.%20Nov%2029%202018%20Differing%20Workflows%20for%20Landing%20a%20Well%20in%20StarSteer.mp4?version=1&modificationDate=1555082370232&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "6. Nov 29 2018 Differing Workflows For Landing A Well In StarSteer",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 66552947
+      "declared_bytes": 66552947,
+      "source_pages": [
+        "https://kb.solo.cloud/Differing+Workflows+for+Landing+a+Well+in+StarSteer."
+      ]
     },
     {
       "entity_type": "video",
@@ -1503,14 +1772,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976452/5.%20Oct%2025%202018%20%20Data%20Integration%20for%20Completions%20Optimization%20in%20StarSteer.mp4?version=2&modificationDate=1555093694934&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "5. Oct 25 2018 Data Integration For Completions Optimization In StarSteer",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 59194842
+      "declared_bytes": 59194842,
+      "source_pages": [
+        "https://kb.solo.cloud/Data+Integration+for+Completions+Optimization+in+StarSteer."
+      ]
     },
     {
       "entity_type": "video",
@@ -1518,14 +1790,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1321631802/4Aug162018GridsandMapsin.mp4?version=1&modificationDate=1559576915867&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "4Aug162018GridsandMapsin",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 44923791
+      "declared_bytes": 44923791,
+      "source_pages": [
+        "https://kb.solo.cloud/Grids+and+Maps+in+StarSteer."
+      ]
     },
     {
       "entity_type": "video",
@@ -1533,14 +1808,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320550522/3July192019Thefutureishe.mp4?version=1&modificationDate=1559573015794&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3July192019Thefutureishe",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 67051428
+      "declared_bytes": 67051428,
+      "source_pages": [
+        "https://kb.solo.cloud/The+Future+is+Here+and+It+is+SOLO."
+      ]
     },
     {
       "entity_type": "video",
@@ -1548,14 +1826,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1321009214/Thickness%20Changes%20in%20the%20Vertical.mp4?version=2&modificationDate=1571410535889&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Thickness Changes In The Vertical",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 87442052
+      "declared_bytes": 87442052,
+      "source_pages": [
+        "https://kb.solo.cloud/Thickness+Changes+in+the+Vertical."
+      ]
     },
     {
       "entity_type": "video",
@@ -1563,14 +1844,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976448/1April122018IntroductoryWe.mp4?version=1&modificationDate=1563206377586&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "1April122018IntroductoryWe",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 65670697
+      "declared_bytes": 65670697,
+      "source_pages": [
+        "https://kb.solo.cloud/Version+2018.2+Release+Webinar."
+      ]
     },
     {
       "entity_type": "video",
@@ -1578,14 +1862,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3124428806/3rd%20Thursday%20April%202021%20Using%20Predictive%20Models%20to%20Enhance%20Forecasting%20Workflows%20and%20Optimize%20Asset%20Planning-20210422%201930-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday April 2021 Using Predictive Models To Enhance Forecasting Workflows And Optimize Asset Planning 20210422 1930 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 95717799
+      "declared_bytes": 95717799,
+      "source_pages": [
+        "https://kb.solo.cloud/Using+Predictive+Models+to+Enhance+Forecasting+Workflows+and+Optimize+Asset+Planning"
+      ]
     },
     {
       "entity_type": "video",
@@ -1593,14 +1880,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3124396058/3rd%20Thursday%20May%202021%20What%27s%20new%20in%20StarSteer%202021.1-20210520%201930-1.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3rd Thursday May 2021 What's New In StarSteer 2021.1 20210520 1930 1",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 37833602
+      "declared_bytes": 37833602,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+New+In+StarSteer+2021.1"
+      ]
     },
     {
       "entity_type": "video",
@@ -1608,14 +1898,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/348028978/detachwindows.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Detachwindows",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 25697452
+      "declared_bytes": 25697452,
+      "source_pages": [
+        "https://kb.solo.cloud/1.2+Windows"
+      ]
     },
     {
       "entity_type": "video",
@@ -1623,14 +1916,18 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/413466803/Discrete log and Extend horizons.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Discrete Log And Extend Horizons",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 46939332
+      "declared_bytes": 46939332,
+      "source_pages": [
+        "https://kb.solo.cloud/2.5+Logs",
+        "https://kb.solo.cloud/2.5+Logs?updated_at=1766511954077"
+      ]
     },
     {
       "entity_type": "video",
@@ -1638,7 +1935,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5107483315/2026-04-12_13-41-29.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2026 04 12 13 41 29",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -1648,7 +1945,10 @@
       "local_path": "videos/media/3f490e912b6808_2026-04-12_13-41-29.mp4",
       "bytes": 2822403,
       "sha256": "8b364b866569367053fc81baaefe97614bd71be5d9b322224a1c3cbd0ebb760e",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/2.25+Completions"
+      ]
     },
     {
       "entity_type": "video",
@@ -1656,14 +1956,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5107483315/2026-04-12_14-05-51.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2026 04 12 14 05 51",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 6330253
+      "declared_bytes": 6330253,
+      "source_pages": [
+        "https://kb.solo.cloud/2.25+Completions"
+      ]
     },
     {
       "entity_type": "video",
@@ -1671,14 +1974,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4115103745/2026-04-13_11-10-39.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2026 04 13 11 10 39",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 10066686
+      "declared_bytes": 10066686,
+      "source_pages": [
+        "https://kb.solo.cloud/2.24+Sticks"
+      ]
     },
     {
       "entity_type": "video",
@@ -1686,14 +1992,18 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009221769/Mapping FINAL.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Mapping FINAL",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 32054764
+      "declared_bytes": 32054764,
+      "source_pages": [
+        "https://kb.solo.cloud/5.6+Mapping",
+        "https://kb.solo.cloud/5.6+Mapping?updated_at=1747426671452"
+      ]
     },
     {
       "entity_type": "video",
@@ -1701,14 +2011,18 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4080763190/video.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Video",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 4464093
+      "declared_bytes": 4464093,
+      "source_pages": [
+        "https://kb.solo.cloud/5.9+Well+Planning",
+        "https://kb.solo.cloud/5.9+Well+Planning?updated_at=1766074411909"
+      ]
     },
     {
       "entity_type": "video",
@@ -1716,7 +2030,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1382613059/Assisted Tops Correlation - For Giff 1.5X Speed.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Assisted Tops Correlation For Giff 1.5X Speed",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -1726,7 +2040,10 @@
       "local_path": "videos/media/67716ebf93abf0_Assisted_Tops_Correlation_-_For_Giff_1.5X_Speed.mp4",
       "bytes": 2242625,
       "sha256": "84807a09854b8008a7776a23dc38e4dd3a6cfb6c41e11dfed6ced025f15bfb40",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/5.7+Correlation+Panel"
+      ]
     },
     {
       "entity_type": "video",
@@ -1734,13 +2051,16 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://www.youtube.com/embed/WieowvWf3yI?wmode=opaque",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "WieowvWf3yI",
       "description": "",
       "poster_url": "",
       "source_type": "iframe_or_embed",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/5.7+Correlation+Panel"
+      ]
     },
     {
       "entity_type": "video",
@@ -1754,22 +2074,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/5.9+Well+Planning?updated_at=1766074411909",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4080763190/video.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 4464093
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/5.7+Correlation+Panel"
+      ]
     },
     {
       "entity_type": "video",
@@ -1777,14 +2085,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997490689/typewellreferencing.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Typewellreferencing",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 10684468
+      "declared_bytes": 10684468,
+      "source_pages": [
+        "https://kb.solo.cloud/5.1+Typewell+Referencing"
+      ]
     },
     {
       "entity_type": "video",
@@ -1792,14 +2103,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997490689/TWREF.mp4?version=2&modificationDate=1756292615703&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "TWREF",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2308524
+      "declared_bytes": 2308524,
+      "source_pages": [
+        "https://kb.solo.cloud/5.1+Typewell+Referencing"
+      ]
     },
     {
       "entity_type": "video",
@@ -1807,29 +2121,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/990248982/Unedited%20with%20text-long%20video-V2-high%20res.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Unedited With Text Long Video V2 High Res",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 15822790
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/5.6+Mapping?updated_at=1747426671452",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009221769/Mapping FINAL.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 32054764
+      "declared_bytes": 15822790,
+      "source_pages": [
+        "https://kb.solo.cloud/Accessing+the+Admin+Panel+in+Starsteer+Documentation"
+      ]
     },
     {
       "entity_type": "video",
@@ -1837,7 +2139,7 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997720121/Geosteering.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Geosteering",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
@@ -1847,7 +2149,10 @@
       "local_path": "videos/media/3063fcdc14d26e_Geosteering.mp4",
       "bytes": 247692,
       "sha256": "49000565245ac938a92d05c5548dd027e14c350c1769a1abed9f12ccaab2195a",
-      "content_type": "video/mp4"
+      "content_type": "video/mp4",
+      "source_pages": [
+        "https://kb.solo.cloud/5.2+Geosteering"
+      ]
     },
     {
       "entity_type": "video",
@@ -1855,14 +2160,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997720121/creating a fault.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Creating A Fault",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 216356
+      "declared_bytes": 216356,
+      "source_pages": [
+        "https://kb.solo.cloud/5.2+Geosteering"
+      ]
     },
     {
       "entity_type": "video",
@@ -1870,14 +2178,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997720121/Removing a fault.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Removing A Fault",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1510009
+      "declared_bytes": 1510009,
+      "source_pages": [
+        "https://kb.solo.cloud/5.2+Geosteering"
+      ]
     },
     {
       "entity_type": "video",
@@ -1885,14 +2196,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5422088287/2023-11-22_10-10-01.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2023 11 22 10 10 01",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1749391
+      "declared_bytes": 1749391,
+      "source_pages": [
+        "https://kb.solo.cloud/Object+Tree."
+      ]
     },
     {
       "entity_type": "video",
@@ -1900,14 +2214,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6778224653/solo-feed-well-streaming-voice.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Solo Feed Well Streaming Voice",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 30066405
+      "declared_bytes": 30066405,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Start+Streaming"
+      ]
     },
     {
       "entity_type": "video",
@@ -1921,7 +2238,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Start+Streaming"
+      ]
     },
     {
       "entity_type": "video",
@@ -1929,14 +2249,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6239027208/2026-06-12_10-12-06.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2026 06 12 10 12 06",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1515395
+      "declared_bytes": 1515395,
+      "source_pages": [
+        "https://kb.solo.cloud/ROP+Heatmap"
+      ]
     },
     {
       "entity_type": "video",
@@ -1944,14 +2267,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/1-%20Why%20Connect%20TLog%20to%20Solo%20Cloud-.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "1 Why Connect TLog To Solo Cloud",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 97121181
+      "declared_bytes": 97121181,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Get+Started+with+TLog"
+      ]
     },
     {
       "entity_type": "video",
@@ -1959,14 +2285,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/2-%20How%20To%20Install%20Tlog.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2 How To Install Tlog",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 18098181
+      "declared_bytes": 18098181,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Get+Started+with+TLog"
+      ]
     },
     {
       "entity_type": "video",
@@ -1974,14 +2303,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/3-%20Manage%20TLog%20Licenses.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "3 Manage TLog Licenses",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 79197814
+      "declared_bytes": 79197814,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Get+Started+with+TLog"
+      ]
     },
     {
       "entity_type": "video",
@@ -1989,14 +2321,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/4-%20Create%20Solo%20Projects.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "4 Create Solo Projects",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 23243661
+      "declared_bytes": 23243661,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Get+Started+with+TLog"
+      ]
     },
     {
       "entity_type": "video",
@@ -2004,14 +2339,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/5-%20Connect%20Mudlogs%20To%20Solo%20Cloud.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "5 Connect Mudlogs To Solo Cloud",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 18469567
+      "declared_bytes": 18469567,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+Get+Started+with+TLog"
+      ]
     },
     {
       "entity_type": "video",
@@ -2019,14 +2357,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/489848859/image scaling.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Image Scaling",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2792585
+      "declared_bytes": 2792585,
+      "source_pages": [
+        "https://kb.solo.cloud/2.14+Image"
+      ]
     },
     {
       "entity_type": "video",
@@ -2034,14 +2375,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/Geosteering.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Geosteering",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 247692
+      "declared_bytes": 247692,
+      "source_pages": [
+        "https://kb.solo.cloud/5.2.1+Getting+Started"
+      ]
     },
     {
       "entity_type": "video",
@@ -2049,14 +2393,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/creating a fault.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Creating A Fault",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 216356
+      "declared_bytes": 216356,
+      "source_pages": [
+        "https://kb.solo.cloud/5.2.1+Getting+Started"
+      ]
     },
     {
       "entity_type": "video",
@@ -2064,14 +2411,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/Removing a fault.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Removing A Fault",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1510009
+      "declared_bytes": 1510009,
+      "source_pages": [
+        "https://kb.solo.cloud/5.2.1+Getting+Started"
+      ]
     },
     {
       "entity_type": "video",
@@ -2079,14 +2429,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009320011/Video.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Video",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 4703640
+      "declared_bytes": 4703640,
+      "source_pages": [
+        "https://kb.solo.cloud/5.5+Image+Log+Interpretation"
+      ]
     },
     {
       "entity_type": "video",
@@ -2094,14 +2447,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3972726796/Create%20new%20correlation%20line.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Create New Correlation Line",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 4186060
+      "declared_bytes": 4186060,
+      "source_pages": [
+        "https://kb.solo.cloud/5.8+Well+Correlation+Mode"
+      ]
     },
     {
       "entity_type": "video",
@@ -2109,14 +2465,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3972726796/Editing%20Correlation%20Line.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Editing Correlation Line",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 7751593
+      "declared_bytes": 7751593,
+      "source_pages": [
+        "https://kb.solo.cloud/5.8+Well+Correlation+Mode"
+      ]
     },
     {
       "entity_type": "video",
@@ -2124,14 +2483,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3921051706/How%20to%20XYZ%20import%20Sept%2027%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To XYZ Import Sept 27 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 9558605
+      "declared_bytes": 9558605,
+      "source_pages": [
+        "https://kb.solo.cloud/Import+XYZ+Survey+Files"
+      ]
     },
     {
       "entity_type": "video",
@@ -2139,29 +2501,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3919675622/Well%20Header%20Import%20posted%20May%2031%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Well Header Import Posted May 31 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 4576917
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/Well+Correlation+Mode",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030726187/Well%20Correlation%20Mode.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 7979433
+      "declared_bytes": 4576917,
+      "source_pages": [
+        "https://kb.solo.cloud/Import+Well+Headers"
+      ]
     },
     {
       "entity_type": "video",
@@ -2169,14 +2519,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923050533/Making%20logs%20look%20the%20same%20ver%202.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Making Logs Look The Same Ver 2",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2346587
+      "declared_bytes": 2346587,
+      "source_pages": [
+        "https://kb.solo.cloud/Correlation+Panel+Making+all+logs+look+the+same"
+      ]
     },
     {
       "entity_type": "video",
@@ -2184,14 +2537,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923509291/Datums%20-%20Correlation%20Panel%20%20June%202%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Datums Correlation Panel June 2 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 4695044
+      "declared_bytes": 4695044,
+      "source_pages": [
+        "https://kb.solo.cloud/Correlation+Panel+Changing+Datum"
+      ]
     },
     {
       "entity_type": "video",
@@ -2199,14 +2555,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3922591814/Thickness%20change%20in%20the%20vertical%20POSTED%20SSUG%20June%2028%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Thickness Change In The Vertical POSTED SSUG June 28 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 15718781
+      "declared_bytes": 15718781,
+      "source_pages": [
+        "https://kb.solo.cloud/Thickness+Change+tool+Use+in+the+Vertical"
+      ]
     },
     {
       "entity_type": "video",
@@ -2214,14 +2573,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923509312/Thickness%20Change%20Tool%20June%2014%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Thickness Change Tool June 14 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 15059276
+      "declared_bytes": 15059276,
+      "source_pages": [
+        "https://kb.solo.cloud/Thickness+Change+Tool+Use+in+the+lateral"
+      ]
     },
     {
       "entity_type": "video",
@@ -2229,14 +2591,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3922591821/Dynamic%20Horizons%20and%20Target%20Line_posted%20June%208.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Dynamic Horizons And Target Line Posted June 8",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 10022197
+      "declared_bytes": 10022197,
+      "source_pages": [
+        "https://kb.solo.cloud/Using+Dynamic+Horizons+and+the+Target+Line"
+      ]
     },
     {
       "entity_type": "video",
@@ -2244,14 +2609,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3922559071/Gun%20Barrel%20Plot%20Posted%20to%20SSUG%20July%205%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Gun Barrel Plot Posted To SSUG July 5 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 11678436
+      "declared_bytes": 11678436,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+make+a+Gun+Barrel+plot+in+StarSteer"
+      ]
     },
     {
       "entity_type": "video",
@@ -2259,14 +2627,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923476549/DTM%20Gun%20Barrel%20Demo%20Posted%20Nov%207%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "DTM Gun Barrel Demo Posted Nov 7 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 7026999
+      "declared_bytes": 7026999,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+make+a+Gun+Barrel+plot+in+Data+Manager"
+      ]
     },
     {
       "entity_type": "video",
@@ -2274,14 +2645,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923542067/How%20to%20Update%20Grids%202.0%20SSUG%20July%2013,%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To Update Grids 2.0 SSUG July 13, 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 17868969
+      "declared_bytes": 17868969,
+      "source_pages": [
+        "https://kb.solo.cloud/How+to+update+grids+with+new+data"
+      ]
     },
     {
       "entity_type": "video",
@@ -2289,14 +2663,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923378256/Undocking%20-%20Check%20June%209%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Undocking Check June 9 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 13806013
+      "declared_bytes": 13806013,
+      "source_pages": [
+        "https://kb.solo.cloud/Undocking+and+Redocking+windows"
+      ]
     },
     {
       "entity_type": "video",
@@ -2304,14 +2681,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443811/Intro%20to%20Activity%20Log.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Intro To Activity Log",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 6182935
+      "declared_bytes": 6182935,
+      "source_pages": [
+        "https://kb.solo.cloud/Activity+Log+Functionality"
+      ]
     },
     {
       "entity_type": "video",
@@ -2319,14 +2699,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443811/How%20to%20recover%20a%20deleted%20object.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To Recover A Deleted Object",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 9517021
+      "declared_bytes": 9517021,
+      "source_pages": [
+        "https://kb.solo.cloud/Activity+Log+Functionality"
+      ]
     },
     {
       "entity_type": "video",
@@ -2334,14 +2717,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443830/StarLite%20Access%20projects%20%20-SSUG%20Sept%2013%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarLite Access Projects SSUG Sept 13 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 11905909
+      "declared_bytes": 11905909,
+      "source_pages": [
+        "https://kb.solo.cloud/Accessing+your+projects+in+Starlite"
+      ]
     },
     {
       "entity_type": "video",
@@ -2349,14 +2735,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923247213/Geo%20Prog%20demo%20Linkedin.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Geo Prog Demo Linkedin",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 3533820
+      "declared_bytes": 3533820,
+      "source_pages": [
+        "https://kb.solo.cloud/Create+a+Geo+Prog"
+      ]
     },
     {
       "entity_type": "video",
@@ -2364,14 +2753,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443821/Completions%20video%20for%20KB.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Completions Video For KB",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 6826089
+      "declared_bytes": 6826089,
+      "source_pages": [
+        "https://kb.solo.cloud/Completions+Visualization+using+Python"
+      ]
     },
     {
       "entity_type": "video",
@@ -2379,14 +2771,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923476605/Intro%20to%20Admin%20Panel.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Intro To Admin Panel",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 6966955
+      "declared_bytes": 6966955,
+      "source_pages": [
+        "https://kb.solo.cloud/An+Introduction+to+the+Admin+Panel"
+      ]
     },
     {
       "entity_type": "video",
@@ -2394,14 +2789,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923247229/How%20to%20Reset%20SOLO%20Password%20Aug%2024%202022.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "How To Reset SOLO Password Aug 24 2022",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1337558
+      "declared_bytes": 1337558,
+      "source_pages": [
+        "https://kb.solo.cloud/Admin+Panel+Resetting+your+SOLO+Password"
+      ]
     },
     {
       "entity_type": "video",
@@ -2415,7 +2813,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Quarterly+Solo+Features+Roundup"
+      ]
     },
     {
       "entity_type": "video",
@@ -2429,7 +2830,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Quarterly+Solo+Features+Roundup"
+      ]
     },
     {
       "entity_type": "video",
@@ -2443,7 +2847,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Quarterly+Solo+Features+Roundup"
+      ]
     },
     {
       "entity_type": "video",
@@ -2457,7 +2864,10 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/Quarterly+Solo+Features+Roundup"
+      ]
     },
     {
       "entity_type": "video",
@@ -2465,14 +2875,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763975703/20250820-1649-42.3184564.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "20250820 1649 42.3184564",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 12186960
+      "declared_bytes": 12186960,
+      "source_pages": [
+        "https://kb.solo.cloud/StarLite+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2480,14 +2893,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763975703/chrome_VGeOve9alj.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Chrome VGeOve9alj",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 3849830
+      "declared_bytes": 3849830,
+      "source_pages": [
+        "https://kb.solo.cloud/StarLite+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2495,14 +2911,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763975703/IMG_0125.MP4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "IMG 0125",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 12818138
+      "declared_bytes": 12818138,
+      "source_pages": [
+        "https://kb.solo.cloud/StarLite+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2510,14 +2929,18 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Components.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Components",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2367528
+      "declared_bytes": 2367528,
+      "source_pages": [
+        "https://kb.solo.cloud/Solo+Feed+What+s+new",
+        "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859"
+      ]
     },
     {
       "entity_type": "video",
@@ -2525,14 +2948,18 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/New%20UX%20Traces.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "New UX Traces",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 5133489
+      "declared_bytes": 5133489,
+      "source_pages": [
+        "https://kb.solo.cloud/Solo+Feed+What+s+new",
+        "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859"
+      ]
     },
     {
       "entity_type": "video",
@@ -2540,14 +2967,18 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Project%20Status%20Display.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Project Status Display",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 746669
+      "declared_bytes": 746669,
+      "source_pages": [
+        "https://kb.solo.cloud/Solo+Feed+What+s+new",
+        "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859"
+      ]
     },
     {
       "entity_type": "video",
@@ -2555,14 +2986,18 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Sources%20Management.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Sources Management",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1580396
+      "declared_bytes": 1580396,
+      "source_pages": [
+        "https://kb.solo.cloud/Solo+Feed+What+s+new",
+        "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859"
+      ]
     },
     {
       "entity_type": "video",
@@ -2570,14 +3005,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/20250819-2142-48.8534691.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "20250819 2142 48.8534691",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 22393557
+      "declared_bytes": 22393557,
+      "source_pages": [
+        "https://kb.solo.cloud/Data+Manager+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2585,14 +3023,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/20250731-2321-06.1731103.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "20250731 2321 06.1731103",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 11622271
+      "declared_bytes": 11622271,
+      "source_pages": [
+        "https://kb.solo.cloud/Data+Manager+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2600,14 +3041,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_Zags5cTcRT.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Chrome Zags5cTcRT",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 820224
+      "declared_bytes": 820224,
+      "source_pages": [
+        "https://kb.solo.cloud/Data+Manager+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2615,14 +3059,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_QMnwPcRKuh.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Chrome QMnwPcRKuh",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2971398
+      "declared_bytes": 2971398,
+      "source_pages": [
+        "https://kb.solo.cloud/Data+Manager+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2630,14 +3077,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_qoickz6Xoc.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Chrome Qoickz6Xoc",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1799174
+      "declared_bytes": 1799174,
+      "source_pages": [
+        "https://kb.solo.cloud/Data+Manager+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2645,14 +3095,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/M_4_17_0.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "M 4 17 0",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 16789044
+      "declared_bytes": 16789044,
+      "source_pages": [
+        "https://kb.solo.cloud/DrillSpot+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2660,14 +3113,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/DS_M415.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "DS M415",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 66260928
+      "declared_bytes": 66260928,
+      "source_pages": [
+        "https://kb.solo.cloud/DrillSpot+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2675,14 +3131,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/DS_M4120.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "DS M4120",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 47394096
+      "declared_bytes": 47394096,
+      "source_pages": [
+        "https://kb.solo.cloud/DrillSpot+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2690,14 +3149,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/Recording%20%23857.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Recording #857",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 5640024
+      "declared_bytes": 5640024,
+      "source_pages": [
+        "https://kb.solo.cloud/DrillSpot+What+s+new"
+      ]
     },
     {
       "entity_type": "video",
@@ -2705,14 +3167,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/2022-10-23_18-02-04.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2022 10 23 18 02 04",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2286077
+      "declared_bytes": 2286077,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+new+2022"
+      ]
     },
     {
       "entity_type": "video",
@@ -2720,14 +3185,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/2022-09-09_13-04-37.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "2022 09 09 13 04 37",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2544687
+      "declared_bytes": 2544687,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+new+2022"
+      ]
     },
     {
       "entity_type": "video",
@@ -2735,14 +3203,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/StarLite%20Android%20ROGII%20ENG.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarLite Android ROGII ENG",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 18199685
+      "declared_bytes": 18199685,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+new+2022"
+      ]
     },
     {
       "entity_type": "video",
@@ -2750,14 +3221,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/StarLite%20Starred%20View%20(1).mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarLite Starred View (1)",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 21742798
+      "declared_bytes": 21742798,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+new+2021+and+older"
+      ]
     },
     {
       "entity_type": "video",
@@ -2765,14 +3239,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/StarFrac%20video_ROGII%20LOGO%20white.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "StarFrac Video ROGII LOGO White",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 20485924
+      "declared_bytes": 20485924,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+new+2021+and+older"
+      ]
     },
     {
       "entity_type": "video",
@@ -2780,14 +3257,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/Free%20Select%20and%20Trajectories%20release.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Free Select And Trajectories Release",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2616888
+      "declared_bytes": 2616888,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+new+2021+and+older"
+      ]
     },
     {
       "entity_type": "video",
@@ -2795,14 +3275,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/DTM%20-%20Map%20View.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "DTM Map View",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 16361385
+      "declared_bytes": 16361385,
+      "source_pages": [
+        "https://kb.solo.cloud/What+s+new+2021+and+older"
+      ]
     },
     {
       "entity_type": "video",
@@ -2810,14 +3293,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1993572431/Solo%20Alerts%20Video.mp4?version=2&modificationDate=1591301212632&cacheVersion=1&api=v2",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Solo Alerts Video",
       "description": "",
       "poster_url": "",
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 487707
+      "declared_bytes": 487707,
+      "source_pages": [
+        "https://kb.solo.cloud/Alerts+Manual"
+      ]
     },
     {
       "entity_type": "video",
@@ -2831,7 +3317,11 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "not_downloaded_video_metadata_only",
+      "source_pages": [
+        "https://kb.solo.cloud/DTM+Gun+Barrel+Plot",
+        "https://kb.solo.cloud/Gun+Barrel"
+      ]
     },
     {
       "entity_type": "video",
@@ -2839,14 +3329,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4863819778/Filters%20mp4.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Filters Mp4",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 533065
+      "declared_bytes": 533065,
+      "source_pages": [
+        "https://kb.solo.cloud/Filters"
+      ]
     },
     {
       "entity_type": "video",
@@ -2854,103 +3347,17 @@
       "page_title": "ROGII | Help Resources",
       "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5532319752/Filters%20mp4.mp4",
       "embed_url": "",
-      "title": "ROGII | Help Resources",
+      "title": "Filters Mp4",
       "description": "",
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 533065
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/Gun+Barrel",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://www.youtube.com/watch?v=L6Aa3b9NtV8",
-      "embed_url": "",
-      "title": "https://www.youtube.com/watch?v=L6Aa3b9NtV8",
-      "description": "",
-      "poster_url": "",
-      "source_type": "video_hyperlink",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/2.5+Logs?updated_at=1766511954077",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/413466803/Discrete log and Extend horizons.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 46939332
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Components.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 2367528
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/New%20UX%20Traces.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 5133489
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Project%20Status%20Display.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 746669
-    },
-    {
-      "entity_type": "video",
-      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
-      "page_title": "ROGII | Help Resources",
-      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Sources%20Management.mp4",
-      "embed_url": "",
-      "title": "ROGII | Help Resources",
-      "description": "",
-      "poster_url": "",
-      "source_type": "html5_video",
-      "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "metadata_only_size_limit",
-      "declared_bytes": 1580396
+      "declared_bytes": 533065,
+      "source_pages": [
+        "https://kb.solo.cloud/Filters.."
+      ]
     }
   ]
 }
