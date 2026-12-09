@@ -517,82 +517,6 @@
       "referer": "https://kb.solo.cloud/Additional+Modules"
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20XYZ%20import%20Sept%2027%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Well%20Header%20Import%20posted%20May%2031%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030726187/Well%20Correlation%20Mode.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Making%20logs%20look%20the%20same%20ver%202%20May%206%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Datums%20-%20Correlation%20Panel%20%20June%202%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Thickness%20change%20in%20the%20vertical%20POSTED%20SSUG%20June%2028%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Thickness%20Change%20Tool%20June%2014%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Dynamic%20Horizons%20and%20Target%20Line_posted%20June%208.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20Update%20Grids%202.0%20SSUG%20July%2013,%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Undocking%20-%20Check%20June%209%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Gun%20Barrel%20Plot%20Posted%20to%20SSUG%20July%205%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Geo%20Prog%20demo%20Linkedin.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Completions%20Python%20Script%20ver%202.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Gun%20Barrel%20Demo%20Posted%20Nov%207%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20recover%20a%20deleted%20object.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/StarLite%20Access%20projects%20%20-SSUG%20Sept%2013%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/GaaS%20for%20StarLite%20Posted%20SSUG%20Oct%2014%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Intro%20to%20Admin%20Panel.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/How%20to%20Reset%20SOLO%20Password%20Aug%2024%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Grid%20North%20vs%20True%20North%20ver%203%20ref%20as%20footer%20posted%20June%2021%202022.docx?version=1&modificationDate=1669650529158&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1043300779/Grid%20North%20vs%20True%20North%20ver%203%20ref%20as%20footer%20posted%20June%2021%202022.docx?version=1&modificationDate=1669650529158&cacheVersion=1&api=v2",
       "path": "assets/attachments/d286a0a612342e_Grid_North_vs_True_North_ver_3_ref_as_footer_posted_June_21_2022.docx",
@@ -641,10 +565,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1452343359/Untitled%20Project.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1452343359/image2023-8-1_15-33-8.png?version=1&modificationDate=1690921987773&cacheVersion=1&api=v2",
@@ -765,14 +685,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1433468945/Well%20planning%20demonstration%20video.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1404469249/Target%20Waypoints.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1382547471/ImageLogCut.png?version=1&modificationDate=1557539954387&cacheVersion=1&api=v2&width=400&height=487",
@@ -975,34 +887,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443627239/Mapping%20FINAL.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443627239/Artificial%20control%20points%20FINAL.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443365661/Completions%20Import%20with%20Python%20Video.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030922798/Multi-well%20import.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030857293/Editing%20Correlation%20Line%20SSUG%20Mar%201%202023.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923574896/Create%20and%20customize%20horizons%20in%20StarSteer%20posted%20SSUG%20Sept%207%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030791716/Make_a_Report_Camtasia_4.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1523515654/image-20191105-211439.png?version=1&modificationDate=1572988491516&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1523515654/image-20191105-211439.png?version=1&modificationDate=1572988491516&cacheVersion=1&api=v2",
       "path": "assets/images/28d861f36ac8e0_image-20191105-211439.png",
@@ -1117,10 +1001,6 @@
       "status": "failed",
       "error": "Unclassified response; content-type='text/html; charset=UTF-8', disposition=''",
       "referer": "https://kb.solo.cloud/Installing+and+Troubleshooting+the+ROGII+Plotly+Package"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443365398/Completions%20Python%20Script%20ver%202.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://kb.solo.cloud/script.png",
@@ -2179,10 +2059,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3874193420/StarSim%20Demo.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4986732545/Well%20Data%20QC.ssscript?version=1&modificationDate=1738904754157&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4986732545/Well%20Data%20QC.ssscript?version=1&modificationDate=1738904754157&cacheVersion=1&api=v2",
       "path": "assets/attachments/a133699acd4779_Well_Data_QC.ssscript",
@@ -2223,50 +2099,10 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4797628417/Third%20Thursday%20Web_70mb.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4632641537/From%20Well%20Plats%20to%20Sticks%20in%20three%20clicks.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4587520004/Untitled%20Project.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4474961921/Whats%20new%20StarSteer%202024.1.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4427546625/March%2028,2024-resize%20test2.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4360536071/Third%20Thursday%20Webinar%20Advanced%20Data%20Manager-20240215%202029-1.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4314890254/StarSteer%202023.3%20Whats%20new%20webinar%20KB.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4226875393/Third%20Thursday%20Webinar%20StarSteer%202023.2%20New%20Release%20Features-20231026%201930-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://software.rogii.com/2023.2/StarSteer-2023.2.ActivationCode.zip",
       "status": "failed",
       "error": "HTTP 403 while downloading resource",
       "referer": "https://kb.solo.cloud/StarSteer+2023.2+New+Release+Features+Oct+26+2023"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4118544397/Featured%20Geoscience%20Workflows%20in%20StarSteer%202023.1-20230622_132851-Meeting%20Recording.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4087873537/StarSteer%202023.1%20New%20Release%20Features-20230518_133049-Meeting%20Recording.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4087873537/1842_StarSteer_2023_1%20Webinar_2160x1080_1%20(1).png?version=1&modificationDate=1684441034051&cacheVersion=1&api=v2&width=224&height=112",
@@ -2289,10 +2125,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3993436161/Third%20Thursday%20Webinar-%20Workflows%20in%20StarSteer%20From%20One%20Well%20to%20the%20Next-20230223%202033-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3993436161/IMG_4623%20(2).png?version=1&modificationDate=1677715170964&cacheVersion=1&api=v2&width=217&height=122",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3993436161/IMG_4623%20(2).png?version=1&modificationDate=1677715170964&cacheVersion=1&api=v2&width=217&height=122",
       "path": "assets/images/480e1d7fbd8e7a_IMG_4623__2_.png",
@@ -2311,10 +2143,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4029743105/Third%20Thursday%20Webinar%20StarSteer%202022.3%20New%20Release%20Features-20230119%202030-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4029743105/1842_StarSteer_2022_3%20Webinar_1920x1080%20(3).png?version=1&modificationDate=1677715506877&cacheVersion=1&api=v2&width=226&height=127",
@@ -2337,10 +2165,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3942612993/Third%20Thursday%20Webinar_%20Python%20SDK_%20Integrating%20Python%20with%20Solo%20Cloud%202022-11-17-13-31-32.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3942612993/1842_3rd%20Thursday%20Webinar%20Banner_1920x1080_1.png?version=1&modificationDate=1669133380267&cacheVersion=1&api=v2&width=226&height=127",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3942612993/1842_3rd%20Thursday%20Webinar%20Banner_1920x1080_1.png?version=1&modificationDate=1669133380267&cacheVersion=1&api=v2&width=226&height=127",
       "path": "assets/images/8fa19fb77f2afe_1842_3rd_Thursday_Webinar_Banner_1920x1080_1.png",
@@ -2359,10 +2183,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3898245121/Third%20Thursday%20Webinar%20StarSim%20How%20Rogii%27s%20geosteering%20simulator%20is%20the%20ultimate%20training%20tool-20221020%201934-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3898245121/image-20221020-202912.png?version=1&modificationDate=1666297754754&cacheVersion=1&api=v2&width=210&height=118",
@@ -2385,10 +2205,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3825860609/Third%20Thursday%20Webinar%20StarSteer%202022.2%20New%20Release%20Features-20220825%201931-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3825860609/image-20220825-222014.png?version=1&modificationDate=1661466015360&cacheVersion=1&api=v2&width=340&height=191",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3825860609/image-20220825-222014.png?version=1&modificationDate=1661466015360&cacheVersion=1&api=v2&width=340&height=191",
       "path": "assets/images/c3f1ebdb55a70f_image-20220825-222014.png",
@@ -2407,10 +2223,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3787522049/3rd%20Thursday%20July%202022%20Geosteering%20World%20Cup%202022%20-%20Preview!-20220721%201932-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3787522049/image-20220721-203040.png?version=1&modificationDate=1658435442761&cacheVersion=1&api=v2&width=566&height=318",
@@ -2433,10 +2245,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3749576705/3rd%20Thursday%20June%202022%20Power-Up%20Post%20Drill%20Analysis%20with%20Power%20BI%20and%20Solo%20Connect-20220616%201932-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3749576705/image-20220616-204912.png?version=1&modificationDate=1655412553766&cacheVersion=1&api=v2&width=453&height=254",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3749576705/image-20220616-204912.png?version=1&modificationDate=1655412553766&cacheVersion=1&api=v2&width=453&height=254",
       "path": "assets/images/149194ed0efae7_image-20220616-204912.png",
@@ -2455,10 +2263,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3728179201/3rd%20Thursday%20May%202022%20What%27s%20new%20in%20StarSteer%202022.1-20220519%201931-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3728179201/Third%20Thursday%20Webinar%20Banner%20for%20May%2019th_LinkedIn_1200x627.png?version=1&modificationDate=1653689270859&cacheVersion=1&api=v2&width=453&height=236",
@@ -2481,10 +2285,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3620274258/3rd%20Thursday%20February%202022%20WITS%20%26%20WITSML-%20A%20Data%20Journey%20From%20The%20Rig%20To%20Your%20Desktop-20220217%202035-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3620274258/image-20220218-014754.png?version=1&modificationDate=1645148878285&cacheVersion=1&api=v2&width=340&height=177",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3620274258/image-20220218-014754.png?version=1&modificationDate=1645148878285&cacheVersion=1&api=v2&width=340&height=177",
       "path": "assets/images/095efcdcb9ae39_image-20220218-014754.png",
@@ -2503,10 +2303,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3586129926/3rd%20Thursday%20January%202022%20What%27s%20new%20in%20StarSteer%202021.3-20220120%202031-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3586129926/Jan%2020.png?version=1&modificationDate=1642725765870&cacheVersion=1&api=v2&width=226&height=118",
@@ -2529,18 +2325,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3500670977/Oct%20Webinar%202021%20StarSim-%20Leveraging%20the%20Engine%20behind%20the%20Geosteering%20World%20Cup%20for%20Training,%20Marketing%20and%20Ga-20211028%201930-1.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3426025486/3rd%20Thursday%20September%202021%20What%27s%20new%20in%20StarSteer%202021.2-20210923%201929-2.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3334144073/3rd%20Thursday%20July%202021%20The%20Variety%20of%20Deep%20Azimuthal%20Resistivity%20Measurements%20and%20Independent%20Stochastic%20Invers-20210722%201930-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3334144073/July2021.jpg?version=1&modificationDate=1627073103858&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3334144073/July2021.jpg?version=1&modificationDate=1627073103858&cacheVersion=1&api=v2",
       "path": "assets/images/3c959634e33d0d_July2021.jpg",
@@ -2549,10 +2333,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2899181618/3rd%20Thursday%20March%202021%20Correlation%20Panel%20More%20Than%20Just%20Picking%20Tops-20210318%201931-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2899181618/March18%20webinar.png?version=1&modificationDate=1616103993747&cacheVersion=1&api=v2&width=448&height=234",
@@ -2575,10 +2355,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2899181569/Using%20StarSteer%27s%20Vendor-Independent%20Resistivity%20in%20Australia-20210316%200101-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2899181569/image-20210318-220418.png?version=1&modificationDate=1616105064933&cacheVersion=1&api=v2&width=566&height=295",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2899181569/image-20210318-220418.png?version=1&modificationDate=1616105064933&cacheVersion=1&api=v2&width=566&height=295",
       "path": "assets/images/319209d662847b_image-20210318-220418.png",
@@ -2597,10 +2373,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2900492490/3rd%20Thursday%20--%20February%202021%20Machine%20Learning%20--%20Moving%20Pas%20-20210218%202030-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2900492490/image-20210322-233420.png?version=1&modificationDate=1616456064566&cacheVersion=1&api=v2&width=226&height=118",
@@ -2623,10 +2395,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2736848905/StarSteer%202020.4%20What%27s%20New-20210121%202031-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2736848905/image-20210201-214046.png?version=1&modificationDate=1612215648774&cacheVersion=1&api=v2&width=226&height=113",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2736848905/image-20210201-214046.png?version=1&modificationDate=1612215648774&cacheVersion=1&api=v2&width=226&height=113",
       "path": "assets/images/cf55f0be5a6d7a_image-20210201-214046.png",
@@ -2647,10 +2415,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2544959490/ROGII%20Sport%20Science%202020%20Geosteering%20Word%20Cup%20Recap-20201203%202030-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2544959490/1607022379358.jpg?version=1&modificationDate=1607120177956&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2544959490/1607022379358.jpg?version=1&modificationDate=1607120177956&cacheVersion=1&api=v2",
       "path": "assets/images/909b56a90af0b8_1607022379358.jpg",
@@ -2659,14 +2423,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2402680937/2020%20Geosteering%20World%20Cup%20Primer%20(English).mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2382692420/October%203rd%20Thursday%20--%20StarFrac%20A%20Sneak%20Preview-20201015%201928-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2382692420/starfrac%20banner.jpg?version=1&modificationDate=1602798094455&cacheVersion=1&api=v2&width=340&height=170",
@@ -2689,10 +2445,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2303295515/3rd%20Thursday%20September%202020%20What%27s%20new%20in%20StarSteer%202020.3-20200917%201930-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2303295515/image-20200918-170833.png?version=1&modificationDate=1600448961198&cacheVersion=1&api=v2&width=340&height=170",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2303295515/image-20200918-170833.png?version=1&modificationDate=1600448961198&cacheVersion=1&api=v2&width=340&height=170",
       "path": "assets/images/cf3929e0ed72ff_image-20200918-170833.png",
@@ -2711,10 +2463,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2226716856/All%20Models%20Are%20Wrong%20But%20Some%20Models%20Are%20Useful%20StarSteering%20with%20Seismic-20200820%201929-1.mp4?version=1&modificationDate=1597963185639&cacheVersion=1&api=v2",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2226716856/Aug%2020.jpg?version=1&modificationDate=1597953532308&cacheVersion=1&api=v2&width=800&height=400",
@@ -2737,10 +2485,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2226716843/Modern%20geosteering%20techniques%20for%20unconventional%20shale%20gas%20and%20CSG%20A%20case%20study%20into%20the%20Amunghee%201HZ%20in%20the%20Be-20200812%200048-1_Trim.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2226716843/Australia%20Webinar%20120820.png?version=1&modificationDate=1597954038614&cacheVersion=1&api=v2&width=340&height=226",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2226716843/Australia%20Webinar%20120820.png?version=1&modificationDate=1597954038614&cacheVersion=1&api=v2&width=340&height=226",
       "path": "assets/images/80c22889d53452_Australia_Webinar_120820.png",
@@ -2759,10 +2503,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2129428632/July%20Webinar%20De-Silo%20your%20Data%20with%20Solo%20Connect-20200716%201930-2.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2129428632/july%2016.jpg?version=1&modificationDate=1595001981154&cacheVersion=1&api=v2&width=340&height=170",
@@ -2785,10 +2525,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2034336356/3rd%20Thursday%20Webinar%20StarSteer%202020.2%20Release%20Features-20200618%201931-1.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2034336356/ROGII_Webinar_June_2020.png?version=1&modificationDate=1592762851334&cacheVersion=1&api=v2&width=387&height=193",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2034336356/ROGII_Webinar_June_2020.png?version=1&modificationDate=1592762851334&cacheVersion=1&api=v2&width=387&height=193",
       "path": "assets/images/e2eccc89db9e1f_ROGII_Webinar_June_2020.png",
@@ -2807,14 +2543,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2014708475/Special_Webinar_Vendor_Neutral_Resistivity_Modeling_Case_Studies_Part%201.mp4?version=1&modificationDate=1592258073685&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2014708475/Special_Webinar_Vendor_Neutral_Resistivity_Modeling_Case_Studies_Part%202.mp4?version=1&modificationDate=1592258130486&cacheVersion=1&api=v2",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/2014708475/Resistivity%20special%20webinar_linkedin%20banner.png?version=1&modificationDate=1591991954415&cacheVersion=1&api=v2&width=800&height=400",
@@ -2837,10 +2565,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1958379770/Science%20Time!-20200521%201931-1.mp4?version=1&modificationDate=1590175157386&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1958379770/webinar.png?version=1&modificationDate=1590175092237&cacheVersion=1&api=v2&width=500&height=250",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1958379770/webinar.png?version=1&modificationDate=1590175092237&cacheVersion=1&api=v2&width=500&height=250",
       "path": "assets/images/fadc373866d570_webinar.png",
@@ -2861,18 +2585,10 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1891336760/Data%20Science%20for%20Geologists-20200430%201902-1.mp4?version=1&modificationDate=1588706999356&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://media-exp1.licdn.com/dms/image/C5622AQEFOnXDcpxRJw/feedshare-shrink_800/0?e=1591228800&v=beta&t=lqlqffJq7qFh9iH2H6VBfAEru46Qbavz_-oRL0gck4M",
       "status": "failed",
       "error": "HTTP 403 while downloading resource",
       "referer": "https://kb.solo.cloud/Data+Science+for+Geologists+April+16+2020"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1778581579/ROGII%203rd%20Thursday%20Webinar%20March-20200319%201931-1.mp4?version=1&modificationDate=1585000169566&cacheVersion=1&api=v2",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1778581579/Webinar%20banner.png?version=2&modificationDate=1585114994243&cacheVersion=1&api=v2&width=499&height=250",
@@ -2895,10 +2611,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1720811624/Bulk%20Loading%20Data%20and%20Competitor%20Analysis-20200227%202030-1.mp4?version=1&modificationDate=1583193705310&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1720811624/bulk%20loading.png?version=1&modificationDate=1583193655697&cacheVersion=1&api=v2&width=500&height=250",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1720811624/bulk%20loading.png?version=1&modificationDate=1583193655697&cacheVersion=1&api=v2&width=500&height=250",
       "path": "assets/images/ddf980cf891fb5_bulk_loading.png",
@@ -2919,78 +2631,10 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1611104374/ROGII%203rd%20Thursday%20StarSim-20200116%202030-1.mp4?version=1&modificationDate=1579288745612&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1542291502/StarSteer%202019.4-20191121%202033-1.mp4?version=1&modificationDate=1574976253840&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://kb.solo.cloud/wiki/plugins/servlet/confluence/placeholder/unknown-attachment?locale=en_US",
       "status": "failed",
       "error": "Unclassified response; content-type='text/html', disposition=''",
       "referer": "https://kb.solo.cloud/StarSteer+2019.4+New+Release+Features+and+Overview+Nov+21+2019"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1492451418/Where_in_the_StarSteer_World_Coordinate.mp4?version=3&modificationDate=1570554199817&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1445724221/Starsteer%202019%20New%20Features%20Overview-20190718%201930-1-1.m4v?version=1&modificationDate=1564063132821&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1403224065/Python,%20Cloud%20and%20Machine%20Learning%20Taking%20StarSteer%20efficiency%20to%20the%20next%20level!-20190613%201905-1.mp4?version=1&modificationDate=1560551670464&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976385/StarSteer%20for%20Interns%20and%20New%20Hires-20190523%201501-1.mp4?version=1&modificationDate=1559159231496&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1321009210/Well%20Planning%20in%20StarSteer-20190418%201900-1%20(1).mp4?version=1&modificationDate=1556719880805&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1325465629/9.%20March%2021%202019%20Hidden%20Tricks%20in%20StarSteer.mp4?version=1&modificationDate=1555082674504&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976467/8.%20Python%20Webinar_Feb2019.mp4?version=1&modificationDate=1559658858260&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1325465625/7.%20Jan%2017%202019%20%20StarSteer%27s%20New%20Features%20Investigated.mp4?version=1&modificationDate=1555082414992&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320779846/6.%20Nov%2029%202018%20Differing%20Workflows%20for%20Landing%20a%20Well%20in%20StarSteer.mp4?version=1&modificationDate=1555082370232&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976452/5.%20Oct%2025%202018%20%20Data%20Integration%20for%20Completions%20Optimization%20in%20StarSteer.mp4?version=2&modificationDate=1555093694934&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1321631802/4Aug162018GridsandMapsin.mp4?version=1&modificationDate=1559576915867&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320550522/3July192019Thefutureishe.mp4?version=1&modificationDate=1559573015794&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1321009214/Thickness%20Changes%20in%20the%20Vertical.mp4?version=2&modificationDate=1571410535889&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1320976448/1April122018IntroductoryWe.mp4?version=1&modificationDate=1563206377586&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3124428806/3rd%20Thursday%20April%202021%20Using%20Predictive%20Models%20to%20Enhance%20Forecasting%20Workflows%20and%20Optimize%20Asset%20Planning-20210422%201930-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3124428806/image-20210521-214654.png?version=1&modificationDate=1621633618581&cacheVersion=1&api=v2&width=340&height=177",
@@ -3011,10 +2655,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3124396058/3rd%20Thursday%20May%202021%20What%27s%20new%20in%20StarSteer%202021.1-20210520%201930-1.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3124396058/image-20210521-214232.png?version=1&modificationDate=1621633356438&cacheVersion=1&api=v2&width=226&height=118",
@@ -3239,10 +2879,6 @@
       "status": "failed",
       "error": "Unclassified response; content-type='application/octet-stream', disposition=''",
       "referer": "https://kb.solo.cloud/1.3.7+Tools+Ribbon"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/348028978/detachwindows.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/348028978/Windows%20OverView.png?version=1&modificationDate=1673292649568&cacheVersion=1&api=v2&width=680&height=309",
@@ -4615,10 +4251,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/413466803/Discrete%20log%20and%20Extend%20horizons.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/413466803/log%20format%20tab.png?version=4&modificationDate=1734541842538&cacheVersion=1&api=v2&width=1519&height=149",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/413466803/log%20format%20tab.png?version=4&modificationDate=1734541842538&cacheVersion=1&api=v2&width=1519&height=149",
       "path": "assets/images/fb1a065bdfcefe_log_format_tab.png",
@@ -5519,14 +5151,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5107483315/2026-04-12_13-41-29.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5107483315/2026-04-12_14-05-51.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5107483315/image-20250411-153408.png?version=1&modificationDate=1744385607666&cacheVersion=1&api=v2&width=556&height=473",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5107483315/image-20250411-153408.png?version=1&modificationDate=1744385607666&cacheVersion=1&api=v2&width=556&height=473",
       "path": "assets/images/9da1a6f2b8f085_image-20250411-153408.png",
@@ -5695,10 +5319,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4115103745/2026-04-13_11-10-39.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4115103745/Well%20Planning%20-%20Stick%20Creation.png?version=1&modificationDate=1687185354889&cacheVersion=1&api=v2&width=960&height=146",
@@ -5939,18 +5559,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009221769/Mapping%20FINAL.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4080763190/video.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1382613059/Assisted%20Tops%20Correlation%20-%20For%20Giff%201.5X%20Speed.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5669027846/Convert%20CRS%20Step%201.png?version=1&modificationDate=1765993640858&cacheVersion=1&api=v2&width=356&height=336",
@@ -6723,14 +6331,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997490689/typewellreferencing.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997490689/TWREF.mp4?version=2&modificationDate=1756292615703&cacheVersion=1&api=v2",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997490689/image2025-8-27_11-6-19.png?version=1&modificationDate=1756281980683&cacheVersion=1&api=v2&width=256&height=400",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997490689/image2025-8-27_11-6-19.png?version=1&modificationDate=1756281980683&cacheVersion=1&api=v2&width=256&height=400",
       "path": "assets/images/f52945330a3039_image2025-8-27_11-6-19.png",
@@ -6839,10 +6439,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/990248982/Unedited%20with%20text-long%20video-V2-high%20res.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/422805540/image2020-9-8_15-27-12.png?version=1&modificationDate=1599600433929&cacheVersion=1&api=v2",
@@ -6993,18 +6589,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997720121/Geosteering.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997720121/creating%20a%20fault.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997720121/Removing%20a%20fault.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/997720121/image2025-5-2_14-8-48.png?version=1&modificationDate=1746216529345&cacheVersion=1&api=v2&width=1745&height=150",
@@ -7935,10 +7519,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5422088287/2023-11-22_10-10-01.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6236700680/image-20260611-171252.png?version=1&modificationDate=1781197973586&cacheVersion=1&api=v2&width=657&height=341",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6236700680/image-20260611-171252.png?version=1&modificationDate=1781197973586&cacheVersion=1&api=v2&width=657&height=341",
       "path": "assets/images/34d44d1a8087f2_image-20260611-171252.png",
@@ -8207,10 +7787,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6778224653/solo-feed-well-streaming-voice.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6778224653/image-20261112-160745.png?version=1&modificationDate=1794499666509&cacheVersion=1&api=v2&width=760&height=270",
@@ -13323,10 +12899,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6239027208/2026-06-12_10-12-06.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6239027208/image-20260612-160908.png?version=1&modificationDate=1781280548770&cacheVersion=1&api=v2&width=676&height=332",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6239027208/image-20260612-160908.png?version=1&modificationDate=1781280548770&cacheVersion=1&api=v2&width=676&height=332",
       "path": "assets/images/466745292d9e13_image-20260612-160908.png",
@@ -14879,26 +14451,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/1-%20Why%20Connect%20TLog%20to%20Solo%20Cloud-.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/2-%20How%20To%20Install%20Tlog.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/3-%20Manage%20TLog%20Licenses.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/4-%20Create%20Solo%20Projects.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6031671409/5-%20Connect%20Mudlogs%20To%20Solo%20Cloud.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/6118572107/image-20260504-073302.png?version=1&modificationDate=1778067481331&cacheVersion=1&api=v2&width=760&height=494",
@@ -17251,10 +16803,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/489848859/image%20scaling.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/489848859/image2020-9-8_15-56-20.png?version=1&modificationDate=1599602181749&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/489848859/image2020-9-8_15-56-20.png?version=1&modificationDate=1599602181749&cacheVersion=1&api=v2",
       "path": "assets/images/1abed2a1ad1660_image2020-9-8_15-56-20.png",
@@ -19291,18 +18839,6 @@
       "referer": "https://kb.solo.cloud/4.11+Petrel+Plugin"
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/Geosteering.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/creating%20a%20fault.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/Removing%20a%20fault.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/image2020-9-9_15-30-2.png?version=1&modificationDate=1647284203981&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3643604993/image2020-9-9_15-30-2.png?version=1&modificationDate=1647284203981&cacheVersion=1&api=v2",
       "path": "assets/images/bab7d39f30f6cb_image2020-9-9_15-30-2.png",
@@ -19493,10 +19029,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009320011/Video.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009320011/ImageLog.png?version=1&modificationDate=1544028580142&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009320011/ImageLog.png?version=1&modificationDate=1544028580142&cacheVersion=1&api=v2",
       "path": "assets/images/412fdedf8ada06_ImageLog.png",
@@ -19535,14 +19067,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3972726796/Create%20new%20correlation%20line.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3972726796/Editing%20Correlation%20Line.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3972726796/image-20230113-193848.png?version=1&modificationDate=1673638730821&cacheVersion=1&api=v2&width=448&height=122",
@@ -20763,14 +20287,6 @@
       "referer": "https://kb.solo.cloud/Exporting+well+and+log+data+from+GVERSE+GeoGraphix"
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3921051706/How%20to%20XYZ%20import%20Sept%2027%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3919675622/Well%20Header%20Import%20posted%20May%2031%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030726187/Rename%20x-sect.jpg?version=1&modificationDate=1677789119107&cacheVersion=1&api=v2",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4030726187/Rename%20x-sect.jpg?version=1&modificationDate=1677789119107&cacheVersion=1&api=v2",
       "path": "assets/images/36ff696f53ccab_Rename_x-sect.jpg",
@@ -20779,70 +20295,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923050533/Making%20logs%20look%20the%20same%20ver%202.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923509291/Datums%20-%20Correlation%20Panel%20%20June%202%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3922591814/Thickness%20change%20in%20the%20vertical%20POSTED%20SSUG%20June%2028%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923509312/Thickness%20Change%20Tool%20June%2014%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3922591821/Dynamic%20Horizons%20and%20Target%20Line_posted%20June%208.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3922559071/Gun%20Barrel%20Plot%20Posted%20to%20SSUG%20July%205%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923476549/DTM%20Gun%20Barrel%20Demo%20Posted%20Nov%207%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923542067/How%20to%20Update%20Grids%202.0%20SSUG%20July%2013,%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923378256/Undocking%20-%20Check%20June%209%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443811/Intro%20to%20Activity%20Log.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443811/How%20to%20recover%20a%20deleted%20object.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443830/StarLite%20Access%20projects%20%20-SSUG%20Sept%2013%202022.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923247213/Geo%20Prog%20demo%20Linkedin.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923443821/Completions%20video%20for%20KB.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923476605/Intro%20to%20Admin%20Panel.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3923247229/How%20to%20Reset%20SOLO%20Password%20Aug%2024%202022.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1830489670/StarSteer-logo-black-20220421-184050.png?version=1&modificationDate=1729524359659&cacheVersion=1&api=v2&width=146&height=28",
@@ -21023,18 +20475,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763975703/20250820-1649-42.3184564.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763975703/chrome_VGeOve9alj.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763975703/IMG_0125.MP4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763975703/StarLite-logo-black.png?version=1&modificationDate=1729528975496&cacheVersion=1&api=v2&width=128&height=28",
@@ -21535,58 +20975,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Components.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/New%20UX%20Traces.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Project%20Status%20Display.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Sources%20Management.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/20250819-2142-48.8534691.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/20250731-2321-06.1731103.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_Zags5cTcRT.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_QMnwPcRKuh.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_qoickz6Xoc.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/M_4_17_0.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/DS_M415.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/DS_M4120.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/Recording%20%23857.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4763844639/DrillSpot-logo-black-20220421-203246.png?version=1&modificationDate=1729524862714&cacheVersion=1&api=v2&width=138&height=28",
@@ -23553,18 +22941,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/2022-10-23_18-02-04.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/2022-09-09_13-04-37.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/StarLite%20Android%20ROGII%20ENG.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/chrome_IyaHZBit3O.jpg?version=2&modificationDate=1719338807111&cacheVersion=1&api=v2&width=781&height=386",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4584603659/chrome_IyaHZBit3O.jpg?version=2&modificationDate=1719338807111&cacheVersion=1&api=v2&width=781&height=386",
       "path": "assets/images/951d54be1854ff_chrome_IyaHZBit3O.jpg",
@@ -24945,22 +24321,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/StarLite%20Starred%20View%20(1).mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/StarFrac%20video_ROGII%20LOGO%20white.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/Free%20Select%20and%20Trajectories%20release.mp4",
-      "status": "skipped_video"
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/DTM%20-%20Map%20View.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/Merry%20Christmas.png?version=1&modificationDate=1719413330780&cacheVersion=1&api=v2&width=476&height=476",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4585947184/Merry%20Christmas.png?version=1&modificationDate=1719413330780&cacheVersion=1&api=v2&width=476&height=476",
       "path": "assets/images/c414e88befdeac_Merry_Christmas.png",
@@ -25661,10 +25021,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1993572431/Solo%20Alerts%20Video.mp4?version=2&modificationDate=1591301212632&cacheVersion=1&api=v2",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1790869660/image2020-3-27_14-57-10.png?version=1&modificationDate=1585342632285&cacheVersion=1&api=v2",
@@ -26755,10 +26111,6 @@
       "category": "images",
       "status": "saved",
       "content_disposition": ""
-    },
-    {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4863819778/Filters%20mp4.mp4",
-      "status": "skipped_video"
     },
     {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4863819778/image-20250424-024205.png?version=1&modificationDate=1745462527155&cacheVersion=1&api=v2&width=274&height=312",
@@ -29541,10 +28893,6 @@
       "content_disposition": ""
     },
     {
-      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5532319752/Filters%20mp4.mp4",
-      "status": "skipped_video"
-    },
-    {
       "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5532319752/image-20250424-024205.png?version=1&modificationDate=1762844706099&cacheVersion=1&api=v2&width=274&height=312",
       "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/5532319752/image-20250424-024205.png?version=1&modificationDate=1762844706099&cacheVersion=1&api=v2&width=274&height=312",
       "path": "assets/images/f5bd50ef856299_image-20250424-024205.png",
@@ -31843,16 +31191,287 @@
       "content_disposition": ""
     },
     {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1433468945/Well%20planning%20demonstration%20video.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1404469249/Target%20Waypoints.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443627239/Mapping%20FINAL.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443627239/Artificial%20control%20points%20FINAL.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1443365661/Completions%20Import%20with%20Python%20Video.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/3874193420/StarSim%20Demo.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1009221769/Mapping%20FINAL.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4080763190/video.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1382613059/Assisted%20Tops%20Correlation%20-%20For%20Giff%201.5X%20Speed.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/990248982/Unedited%20with%20text-long%20video-V2-high%20res.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Components.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/New%20UX%20Traces.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Project%20Status%20Display.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Sources%20Management.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/20250819-2142-48.8534691.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/20250731-2321-06.1731103.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_Zags5cTcRT.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_QMnwPcRKuh.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499989/chrome_qoickz6Xoc.mp4",
+      "status": "skipped_video"
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/Solo-Connect-logo-black.png?version=1&modificationDate=1729528893360&cacheVersion=1&api=v2&width=190&height=28",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/Solo-Connect-logo-black.png?version=1&modificationDate=1729528893360&cacheVersion=1&api=v2&width=190&height=28",
+      "path": "assets/images/71b71868ba24a0_Solo-Connect-logo-black.png",
+      "bytes": 41516,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/Solo-Connect-logo-black.png?version=1&modificationDate=1729528893360&cacheVersion=1&api=v2&width=380&height=56",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/Solo-Connect-logo-black.png?version=1&modificationDate=1729528893360&cacheVersion=1&api=v2&width=380&height=56",
+      "path": "assets/images/e8912ac2020ea8_Solo-Connect-logo-black.png",
+      "bytes": 41516,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20260629-165702.png?version=1&modificationDate=1782752225396&cacheVersion=1&api=v2&width=570&height=380",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20260629-165702.png?version=1&modificationDate=1782752225396&cacheVersion=1&api=v2&width=570&height=380",
+      "path": "assets/images/036d262ca6f2d7_image-20260629-165702.png",
+      "bytes": 26623,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175005.png?version=1&modificationDate=1739382608420&cacheVersion=1&api=v2&width=868&height=301",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175005.png?version=1&modificationDate=1739382608420&cacheVersion=1&api=v2&width=868&height=301",
+      "path": "assets/images/e3dddc1184b3d8_image-20250212-175005.png",
+      "bytes": 50891,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175005.png?version=1&modificationDate=1739382608420&cacheVersion=1&api=v2&width=1736&height=602",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175005.png?version=1&modificationDate=1739382608420&cacheVersion=1&api=v2&width=1736&height=602",
+      "path": "assets/images/fc99773ce1c673_image-20250212-175005.png",
+      "bytes": 50891,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175019.png?version=1&modificationDate=1739382622728&cacheVersion=1&api=v2&width=868&height=305",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175019.png?version=1&modificationDate=1739382622728&cacheVersion=1&api=v2&width=868&height=305",
+      "path": "assets/images/af092ad509d259_image-20250212-175019.png",
+      "bytes": 51437,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175019.png?version=1&modificationDate=1739382622728&cacheVersion=1&api=v2&width=1736&height=610",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175019.png?version=1&modificationDate=1739382622728&cacheVersion=1&api=v2&width=1736&height=610",
+      "path": "assets/images/3304c59c891cd1_image-20250212-175019.png",
+      "bytes": 51437,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175030.png?version=1&modificationDate=1739382633564&cacheVersion=1&api=v2&width=868&height=285",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175030.png?version=1&modificationDate=1739382633564&cacheVersion=1&api=v2&width=868&height=285",
+      "path": "assets/images/ba170323d783c0_image-20250212-175030.png",
+      "bytes": 53692,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175030.png?version=1&modificationDate=1739382633564&cacheVersion=1&api=v2&width=1736&height=570",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20250212-175030.png?version=1&modificationDate=1739382633564&cacheVersion=1&api=v2&width=1736&height=570",
+      "path": "assets/images/2d530845d9ee67_image-20250212-175030.png",
+      "bytes": 53692,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20241003-162851.png?version=2&modificationDate=1729068711653&cacheVersion=1&api=v2&width=510&height=431",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20241003-162851.png?version=2&modificationDate=1729068711653&cacheVersion=1&api=v2&width=510&height=431",
+      "path": "assets/images/dd1a9048c2a4c0_image-20241003-162851.png",
+      "bytes": 18779,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20241003-162949.png?version=1&modificationDate=1729068722202&cacheVersion=1&api=v2&width=764&height=368",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20241003-162949.png?version=1&modificationDate=1729068722202&cacheVersion=1&api=v2&width=764&height=368",
+      "path": "assets/images/5ab60aeefbca85_image-20241003-162949.png",
+      "bytes": 33269,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20241003-162949.png?version=1&modificationDate=1729068722202&cacheVersion=1&api=v2&width=934&height=450",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4764499999/image-20241003-162949.png?version=1&modificationDate=1729068722202&cacheVersion=1&api=v2&width=934&height=450",
+      "path": "assets/images/8da57497c05cfd_image-20241003-162949.png",
+      "bytes": 33269,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://kb.solo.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",
+      "path": "assets/images/f3f8c518582aba_inline.png",
+      "bytes": 3648,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved_inline",
+      "source": "embedded_base64_recovered"
+    },
+    {
+      "url": "https://kb.solo.cloud/img/drop@3x.02060d25.png",
+      "final_url": "https://kb.solo.cloud/img/drop@3x.02060d25.png",
+      "path": "assets/images/eed92b17e16814_drop_3x.02060d25.png",
+      "bytes": 5317,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/quickstart_icon.png",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/quickstart_icon.png",
+      "path": "assets/images/ae6d2d5b1ec481_quickstart_icon.png",
+      "bytes": 3501,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/manual_icon1.png",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/manual_icon1.png",
+      "path": "assets/images/bc595f2557fb41_manual_icon1.png",
+      "bytes": 1948,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/bestpractices_icon.png",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/bestpractices_icon.png",
+      "path": "assets/images/17f8b9b30dc76d_bestpractices_icon.png",
+      "bytes": 3513,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/webinar_Igs1LQr.png",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/webinar_Igs1LQr.png",
+      "path": "assets/images/b20df86bcc12ab_webinar_Igs1LQr.png",
+      "bytes": 2243,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
+      "url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/scripts_icon.png",
+      "final_url": "https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/scripts_icon.png",
+      "path": "assets/images/21cc3d9ec7d4df_scripts_icon.png",
+      "bytes": 1358,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved",
+      "content_disposition": ""
+    },
+    {
       "url": "https://kb.solo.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",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/2.5+Logs?updated_at=1766511954077"
+      "path": "assets/images/bbd37a2f76f800_inline.png",
+      "bytes": 2579,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved_inline",
+      "source": "embedded_base64_recovered"
     },
     {
       "url": "https://kb.solo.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",
-      "status": "failed",
-      "error": "Unclassified response; content-type='text/html', disposition=''",
-      "referer": "https://kb.solo.cloud/2.5+Logs?updated_at=1766511954077"
+      "path": "assets/images/845691ff8c5c63_inline.png",
+      "bytes": 3200,
+      "content_type": "image/png",
+      "category": "images",
+      "status": "saved_inline",
+      "source": "embedded_base64_recovered"
     }
   ]
 }

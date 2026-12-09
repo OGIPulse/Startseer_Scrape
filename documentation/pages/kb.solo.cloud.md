@@ -1,0 +1,117 @@
+# ROGII | Help Resources
+
+Source: https://kb.solo.cloud/
+
+❌
+
+StarSteer
+
+[Quick Start Guide](/StarSteer+Quick+Start+Guide)[Manual](/StarSteer+Manual)[Best Geosteering Practices](/Best+Geosteering+Practices)[Webinars](/Webinar+Recordings)[Python Database](/Python+Script+Database)
+
+Solo Cloud
+
+[SAAS StarSteer](/SAAS+StarSteer)[Data Manager](/Data+Manager+Manual)[StarLite](/StarLite)[Python SDK](/Python+SDK)[Cloud management](/Accessing+the+Admin+Panel+in+Starsteer+Documentation)
+
+DrillSpot
+
+[DrillSpot](/DrillSpot)
+
+Solo Box
+
+[Set up on the rig](/1.0+Initial+Setup+on+the+Rig)[Solo Box management panel](/2.0+Solo+Box+Management)[WITSML Store](/3.0+WITSML+Store)
+
+Solo Feed
+
+[Solo Feed](/Solo+Feed)
+
+[Go to ROGII website](https://rogii.com)
+
+![](data:image/png;base64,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)
+
+Join Email List[Submit ticket](https://starsteer.atlassian.net/servicedesk/customer/portal/1)
+
+Kaci Midoun
+
+❌
+
+KM
+
+Kaci Midoun
+
+midounkaci@gmail.com
+
+Knowledge Base
+
++ Add another accountLog out
+
+ROGII Help Resources
+
+StarSteer
+
+Solo Cloud
+
+DrillSpot
+
+Solo Box
+
+Solo Feed
+
+[![](https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/quickstart_icon.png)
+
+Quick Start Guide](/StarSteer+Quick+Start+Guide)
+
+[![](https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/manual_icon1.png)
+
+Manual](/StarSteer+Manual)
+
+[![](https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/bestpractices_icon.png)
+
+Best Geosteering Practices](/Best+Geosteering+Practices)
+
+[![](https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/webinar_Igs1LQr.png)
+
+Webinars](/Webinar+Recordings)
+
+[![](https://rogii-portal-prod.s3.amazonaws.com/media/images/kb/pages/scripts_icon.png)
+
+Python Database](/Python+Script+Database)
+
+[![](data:image/png;base64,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)
+
+Download Latest Version](https://kb.solo.cloud/StarSteer)
+
+[Click below for webinar dates.
+
+ROGII University
+
+Register now!](https://www.rogii.com/rogii-university)[Webinar
+
+Every 3rd Thursday](https://www.rogii.com/rogii-university)
+
+Last webinars & workshops
+
+May 16, Online
+
+[StarSteer Geoscience](https://rogii.us17.list-manage.com/track/click?u=95d85e6b8b598d45c47e612c3&id=7dd9baf3c5&e=5d0896aa37)
+
+March 5, On-line
+
+[Intermediate Geosteering: From Landing the Curve to End of Well](https://rogii.us17.list-manage.com/track/click?u=95d85e6b8b598d45c47e612c3&id=03e8f55a72&e=5d0896aa37)
+
+February 13, Online
+
+[Introduction to Geosteering](https://rogii.us17.list-manage.com/track/click?u=95d85e6b8b598d45c47e612c3&id=e74d4e4970&e=5d0896aa37)
+
+June 22, Online Webinar
+
+[Geoscience Workflows in StarSteer 2023.1](https://events.teams.microsoft.com/event/8c6eb66c-c43b-4c7c-8d0f-6f1f4b788f99@d3e45b6c-97d3-475b-b4b3-2f9f935eaaae)
+
+January 19, Online Webinar
+
+[What's New in StarSteer 2022.3](https://rogii.webex.com/webappng/sites/rogii/meeting/register/ecb087acb1fe4f818650cef313e701e8?ticket=4832534b000000050b57089868b9e373b99ddc9cbe7d61bd957c04b482cbd5d77f7b96803feaf3ac&timestamp=1672764693872&RGID=r13b1e2026af8c85116423c79570e0f8a)
+
+November 17, Online Webinar
+
+[Python SDK: Integrating Python with Solo Cloud](https://rogii.webex.com/weblink/register/r1e57fd0a2a9f11937871048dae4aff30)
+
+[View all](https://www.rogii.com/rogii-university)
