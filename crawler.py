@@ -105,7 +105,11 @@ def classify_asset(url: str, content_type: str = "", disposition: str = "",
     """Return a safe non-video asset category using URL, MIME and response headers."""
     if is_video_resource(url, content_type):
         return "video_skipped"
-    ext = Path(urlparse(url).path).suffix.lower()
+    decoded_path = urlparse(url).path
+    for _ in range(3):
+        decoded_path = unquote(decoded_path)
+    decoded_path = decoded_path.split("?", 1)[0]
+    ext = Path(decoded_path).suffix.lower()
     mime = (content_type or "").split(";", 1)[0].strip().lower()
     if mime in {"text/html", "application/xhtml+xml"}:
         return None
