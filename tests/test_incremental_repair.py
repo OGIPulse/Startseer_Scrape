@@ -15,6 +15,14 @@ class IncrementalArchiveRepairTests(unittest.TestCase):
         )
         self.assertEqual(category, "images")
 
+    def test_image_urls_are_not_video_resources(self):
+        url = (
+            "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1/"
+            "Screenshot.png%3Fversion=1%26width=400?version=1"
+        )
+        self.assertFalse(crawler.is_video_resource(url, "application/octet-stream"))
+        self.assertEqual(crawler.classify_asset(url, "application/octet-stream"), "images")
+
     def test_double_encoded_image_extension_is_recognized(self):
         category = crawler.classify_asset(
             "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/1/"
