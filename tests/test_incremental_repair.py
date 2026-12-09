@@ -13,7 +13,7 @@ class IncrementalArchiveRepairTests(unittest.TestCase):
             "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/example.png",
             "application/octet-stream",
         )
-        self.assertEqual(category, "attachments")
+        self.assertEqual(category, "images")
 
     def test_html_page_is_not_classified_as_downloadable_media(self):
         category = crawler.classify_asset(
