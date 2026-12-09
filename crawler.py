@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlparse, urldefrag, unquote
 from datetime import datetime, timezone
 from bs4 import BeautifulSoup
 from markdownify import markdownify as to_markdown
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 from archive_entities import extract_video_entities, deduplicate_video_entities
 
 START_URL = os.getenv("KB_START_URL", "https://kb.solo.cloud/StarSteer")
@@ -50,6 +50,28 @@ def safe_name(url: str) -> str:
 def allowed(url: str) -> bool:
     p = urlparse(url)
     return p.scheme == "https" and (p.hostname or "").lower() in ALLOWED_HOSTS
+
+async def goto_with_fallback(page, url: str, timeout: int = 90000):
+    """Retry a slow KB navigation at the response-commit stage before failing."""
+    try:
+        return await page.goto(url, wait_until="domcontentloaded", timeout=timeout)
+    except PlaywrightTimeoutError as first_error:
+        print(
+            f"[PAGE-NAV-FALLBACK] domcontentloaded timed out for {safe_log_url(url)}; "
+            f"retrying navigation at commit stage ({first_error}).",
+            flush=True,
+        )
+        response = await page.goto(url, wait_until="commit", timeout=timeout)
+        try:
+            await page.wait_for_load_state("domcontentloaded", timeout=min(timeout, 15000))
+        except PlaywrightTimeoutError:
+            print(
+                f"[PAGE-NAV-FALLBACK] DOMContentLoaded still pending for {safe_log_url(url)}; "
+                "continuing with the committed response snapshot.",
+                flush=True,
+            )
+        return response
+
 
 def safe_log_url(url: str) -> str:
     """Remove query strings and fragments before writing URLs to logs/diagnostics."""
@@ -1122,7 +1144,7 @@ async def main():
             url=urldefrag(queue.popleft())[0]
             if url in seen or not allowed(url): continue
             try:
-                response=await page.goto(url, wait_until="domcontentloaded", timeout=90000)
+                response=await goto_with_fallback(page, url, timeout=90000)
                 status = response.status if response else None
                 response_url = response.url if response else page.url
                 print(f"[PAGE] requested={url} status={status} response_url={response_url} final_url={page.url}", flush=True)
