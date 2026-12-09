@@ -1,134 +1,65 @@
 url,error
-https://kb.solo.cloud/Resistivity,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.+Well+Planning+in+StarSteer,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/1.+Approaches+to+Landing+a+Well+in+StarSteer,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.+Communicating+Target+Changes,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/4.+Multi-log+Geosteering,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/1.+Updating+Regional+Grids+using+Artificial+Control+Points,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.+Completions+Data+Integration,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.+Python+Based+Post-drill+Completions+Import,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Keep+Well+Plan+TVDSS+when+changing+KB,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/wiki/spaces/SS/folder/5037195869,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Gas-Analysis,Article body too short to trust (0 characters).
-https://kb.solo.cloud/1.+Windows+and+Ribbon,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/10.+Geosteering+Simulator+StarSim,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.+StarSteer+General+Overview,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/4.+Typewell+Referencing,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/5.+Introduction+to+Geosteering,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.+Project+Setup,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.1+Wells,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.10+Polygons,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/1.3.2+Window+Tab,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.13+Reference+Project+Tool,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.18+Grids,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/5.6+Mapping,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/5.9+Well+Planning,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/5.7+Correlation+Panel,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/5.9+Well+Planning?updated_at=1766074411909,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Accessing+the+Admin+Panel+in+Starsteer+Documentation,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/DDR+Streaming,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/5.6+Mapping?updated_at=1747426671452,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.4+Typewell,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Data+Sources.,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/DrillSpot+Data+Import,Article body too short to trust (73 characters).
-https://kb.solo.cloud/Manually,Article body too short to trust (0 characters).
-https://kb.solo.cloud/Directional+Widget,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Archive+old+articles,Article body too short to trust (74 characters).
-https://kb.solo.cloud/DrillSpot+Manual,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Monitoring+Zone,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Calculation+Engines+Algorithms,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Analytics+Zone,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Geosteering+Window,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.0+Solo+Box+Management,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.0+WITSML+Store,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/StarSteer+Installation+Activation+Code+and+FlexNet+from+Zip,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Minimum+System+requirements,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.8+Faults,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.13+Target+Line,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.3+Typewell,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.4+Logs,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.6+Topset,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.7+Interpretations,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.8+Image,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.11+Grid,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.12+Streaming+WITSML,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.14+Importing+Generic+Interpretations,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.15+Bulk+Import+from+3rd+Party+Software,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.16+Bulk+Import+Well+Headers,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.9+Image+logs,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.1+Lateral,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.2+Well+Plan,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/4.4+Horizons,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/4.5+Faults,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/4.6+Logs,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/8.1+Activation+Code,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/8.3+Gemalto+License+Usage,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/StarSteer+Licensing+Troubleshooting,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/6.2.1+Strip+Log,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/6.5+Global+Object+Template,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/5.+Deviation+from+Well+Plan,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/SMT+Kingdom,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/GeoScout,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Quarterly+Solo+Features+Roundup,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Solo+Feed+What+s+new,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Data+Manager+What+s+new,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/What+s+new+2024,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Activity+Log,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/DTM+Gun+Barrel+Plot,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Gun+Barrel,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Cross+Plot,Article body too short to trust (65 characters).
-https://kb.solo.cloud/Users+Licenses,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Projects.,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/Using+Activity+Log,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/PetroNinja+Integration,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/GaaS+for+Starlite+-+A+second+opinion+in+your+pocket,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/***Percentage+of+Well+Above+Cutoff,No article body or discoverable child links; raw HTML and scope audit saved.
-"https://kb.solo.cloud/StarSim,+Geosteering+Simulator:+January+16,+2020",No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/6.2+Reporting+and+print+to+PDF,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.21+3D+Models,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/WITSML+Link+Configuration,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Cloud+Platforms,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Survey+Servers,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Output,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/spaces/RTM/pages/5573804033,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/spaces/RTM/pages/5087690765,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/pages/resumedraft.action?draftId=3761864871,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/pages/resumedraft.action?draftId=3762126930,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Logging+into+StarLite+Mobile,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Installing+Tlog,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/3.17+Seismic+SEGY+File+Import,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/True+Horizontal+Length+THL+Scale,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Widgets,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Metrics+Widget,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Survey+Errors+Calculations+and+Visualization+of+Ellipses+of+Uncertainty,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Importing+Data+into+TLog,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Configuring+Templates+and+Tracks+in+TLog,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Printing+TLog+Logs,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/StarSteer+2023.1+New+Release+Features++++May+18%2C+2023?updated_at=1685713239880,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/StarSteer+Release+Notes,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Legacy+StarSteer+Release+Notes,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Installation+4.0.0,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Solo+Connect,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/1578729605,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/1020952593,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/1403092993,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/1790869660,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/2217181409,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/2096889963,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/2312667493,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/721453123,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/1787625550,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Admin+Panel+Setup,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/GeoAssist,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/1382613059,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Streaming+Status+Page,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/6012764435,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/spaces/SS/folder/6425772052,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/spaces/SS/folder/6425477152,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/spaces/SS/folder/6501629968,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/wiki/spaces/SS/folder/6502940681,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/people/60b63eec860b9f006aba33f9?ref=confluence,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/people/5d5abe6b5a68ef0ca62540e7?ref=confluence,No article body or discoverable child links; raw HTML and scope audit saved.
-https://kb.solo.cloud/Accessing+the+Admin+Panel+in+Starsteer+Documentation,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/2.0+Solo+Box+Management,'NoneType' object has no attribute 'get'
-https://kb.solo.cloud/3.0+WITSML+Store,'NoneType' object has no attribute 'get'
+https://kb.solo.cloud/wiki/spaces/SS/folder/5037195869,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Gas-Analysis,source_unavailable: article body too short (0 characters); raw HTML snapshot preserved.
+https://kb.solo.cloud/DDR+Streaming,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/DrillSpot+Data+Import,source_unavailable: article body too short (73 characters); raw HTML snapshot preserved.
+https://kb.solo.cloud/Manually,source_unavailable: article body too short (0 characters); raw HTML snapshot preserved.
+https://kb.solo.cloud/Archive+old+articles,source_unavailable: article body too short (74 characters); raw HTML snapshot preserved.
+https://kb.solo.cloud/What+s+new+2024,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Cross+Plot,source_unavailable: article body too short (65 characters); raw HTML snapshot preserved.
+https://kb.solo.cloud/Using+Activity+Log,source_unavailable: article body too short (74 characters); raw HTML snapshot preserved.
+https://kb.solo.cloud/PetroNinja+Integration,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/GaaS+for+Starlite+-+A+second+opinion+in+your+pocket,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/***Percentage+of+Well+Above+Cutoff,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+"https://kb.solo.cloud/StarSim,+Geosteering+Simulator:+January+16,+2020",source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/2.21+3D+Models,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/WITSML+Link+Configuration,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Cloud+Platforms,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Survey+Servers,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Output,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/spaces/RTM/pages/5573804033,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/spaces/RTM/pages/5087690765,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/pages/resumedraft.action?draftId=3761864871,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/pages/resumedraft.action?draftId=3762126930,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Logging+into+StarLite+Mobile,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Installing+Tlog,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/True+Horizontal+Length+THL+Scale,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Widgets,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Metrics+Widget,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Survey+Errors+Calculations+and+Visualization+of+Ellipses+of+Uncertainty,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Importing+Data+into+TLog,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Configuring+Templates+and+Tracks+in+TLog,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Printing+TLog+Logs,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/StarSteer+2023.1+New+Release+Features++++May+18%2C+2023?updated_at=1685713239880,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/StarSteer+Release+Notes,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Legacy+StarSteer+Release+Notes,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Installation+4.0.0,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Solo+Connect,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/1578729605,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/1020952593,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/1403092993,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/1790869660,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/2217181409,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/2096889963,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/2312667493,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/721453123,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/1787625550,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Admin+Panel+Setup,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/GeoAssist,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/1382613059,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Streaming+Status+Page,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/6012764435,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/spaces/SS/folder/6425772052,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/spaces/SS/folder/6425477152,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/spaces/SS/folder/6501629968,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/spaces/SS/folder/6502940681,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/people/60b63eec860b9f006aba33f9?ref=confluence,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/people/5d5abe6b5a68ef0ca62540e7?ref=confluence,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/StarSteer+Logs+Streaming,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Trace+Mapping,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Trajectory+Streaming,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/wiki/pages/resumedraft.action?draftId=3761832122,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Wells+Days+vs+Depth,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Days+vs+Depth,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Data+Transferring,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.
+https://kb.solo.cloud/Solo+Feed+Output+SaaS,source_unavailable: HTTP response received but no article body or child links were exposed; raw HTML snapshot preserved.

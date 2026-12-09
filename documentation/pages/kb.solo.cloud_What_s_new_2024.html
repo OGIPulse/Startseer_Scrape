@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico"><title>ROGII Help Resources</title><style>@import url('https://fonts.googleapis.com/css?family=IBM+Plex+Sans');</style><script>// IE 11 polyfill for Object.assign() method
+      if (typeof Object.assign != 'function' && !!window.MSInputMethodContext && !!document.documentMode) {
+        Object.assign = function (target) {
+          'use strict';
+          if (target == null) {
+            throw new TypeError('Cannot convert undefined or null to object');
+          }
+
+          target = Object(target);
+          for (var index = 1; index < arguments.length; index++) {
+            var source = arguments[index];
+            if (source != null) {
+              for (var key in source) {
+                if (Object.prototype.hasOwnProperty.call(source, key)) {
+                  target[key] = source[key];
+                }
+              }
+            }
+          }
+          return target;
+        };
+      }
+
+      // IE 11 polyfill for NodeList.forEach() method
+      if ('NodeList' in window && !NodeList.prototype.forEach && !!window.MSInputMethodContext && !!document.documentMode) {
+        NodeList.prototype.forEach = function (callback, thisArg) {
+          thisArg = thisArg || window;
+
+          for (var i = 0; i < this.length; i++) {
+            callback.call(thisArg, this[i], i, this);
+          }
+        };
+      }</script><link href="/css/chunk-120815a8.ad696afa.css" rel="prefetch"><link href="/css/chunk-253f8536.74346e40.css" rel="prefetch"><link href="/css/chunk-25b07466.6ff85582.css" rel="prefetch"><link href="/css/chunk-273932e0.bd0f0140.css" rel="prefetch"><link href="/css/chunk-3069beb2.d4688492.css" rel="prefetch"><link href="/css/chunk-74e6c9d0.0605efde.css" rel="prefetch"><link href="/css/chunk-b51840f8.4b471744.css" rel="prefetch"><link href="/css/chunk-e4612e2c.cc68eede.css" rel="prefetch"><link href="/js/chunk-120815a8.058c841f.js" rel="prefetch"><link href="/js/chunk-253f8536.496e0587.js" rel="prefetch"><link href="/js/chunk-25b07466.7e46bb59.js" rel="prefetch"><link href="/js/chunk-273932e0.b9b3beed.js" rel="prefetch"><link href="/js/chunk-3069beb2.75b48056.js" rel="prefetch"><link href="/js/chunk-74e6c9d0.19e01919.js" rel="prefetch"><link href="/js/chunk-b51840f8.bfb967b3.js" rel="prefetch"><link href="/js/chunk-e4612e2c.f7e39317.js" rel="prefetch"><link href="/css/app.10bc3f76.css" rel="preload" as="style"><link href="/js/app.810cc2c2.js" rel="preload" as="script"><link href="/js/chunk-vendors.41591953.js" rel="preload" as="script"><link href="/css/app.10bc3f76.css" rel="stylesheet"><link rel="stylesheet" type="text/css" href="/css/chunk-e4612e2c.cc68eede.css"><script charset="utf-8" src="/js/chunk-e4612e2c.f7e39317.js"></script><link rel="stylesheet" type="text/css" href="/css/chunk-253f8536.74346e40.css"><script charset="utf-8" src="/js/chunk-253f8536.496e0587.js"></script><link rel="stylesheet" type="text/css" href="/css/chunk-b51840f8.4b471744.css"><script charset="utf-8" src="/js/chunk-b51840f8.bfb967b3.js"></script><style type="text/css">
+.Cookie {
+  position: fixed;
+  overflow: hidden;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  z-index: 9999;
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: baseline;
+      -ms-flex-align: baseline;
+          align-items: baseline;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.Cookie > * {
+    margin: 0.9375rem 0;
+    -ms-flex-item-align: center;
+        align-self: center;
+}
+@media screen and (min-width: 48rem) {
+.Cookie {
+      -webkit-box-orient: horizontal;
+      -webkit-box-direction: normal;
+          -ms-flex-flow: row;
+              flex-flow: row;
+}
+.Cookie > * {
+        margin: 0;
+}
+}
+.Cookie--top {
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.Cookie--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.Cookie__buttons {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.Cookie__buttons > * {
+    margin: 0.3125rem 0;
+}
+@media screen and (min-width: 48rem) {
+.Cookie__buttons {
+      -webkit-box-orient: horizontal;
+      -webkit-box-direction: normal;
+          -ms-flex-direction: row;
+              flex-direction: row;
+}
+.Cookie__buttons > * {
+        margin: 0 0.9375rem;
+}
+}
+.Cookie__button {
+  cursor: pointer;
+  -ms-flex-item-align: center;
+      align-self: center;
+}
+.Cookie--base {
+  background: #F1F1F1;
+  color: #232323;
+  padding: 1.250em;
+}
+.Cookie--base .Cookie__button {
+    background: #97D058;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 0;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--base .Cookie__button:hover {
+      background: #7ebf36;
+}
+.Cookie--base--rounded {
+  background: #F1F1F1;
+  color: #232323;
+  padding: 1.250em;
+}
+.Cookie--base--rounded .Cookie__button {
+    background: #97D058;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 20px;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--base--rounded .Cookie__button:hover {
+      background: #7ebf36;
+}
+.Cookie--blood-orange {
+  background: #424851;
+  color: #fff;
+  padding: 1.250em;
+}
+.Cookie--blood-orange .Cookie__button {
+    background: #E76A68;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 0;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--blood-orange .Cookie__button:hover {
+      background: #e03f3c;
+}
+.Cookie--blood-orange--rounded {
+  background: #424851;
+  color: #fff;
+  padding: 1.250em;
+}
+.Cookie--blood-orange--rounded .Cookie__button {
+    background: #E76A68;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 20px;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--blood-orange--rounded .Cookie__button:hover {
+      background: #e03f3c;
+}
+.Cookie--dark-lime {
+  background: #424851;
+  color: #fff;
+  padding: 1.250em;
+}
+.Cookie--dark-lime .Cookie__button {
+    background: #97D058;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 0;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--dark-lime .Cookie__button:hover {
+      background: #7ebf36;
+}
+.Cookie--dark-lime--rounded {
+  background: #424851;
+  color: #fff;
+  padding: 1.250em;
+}
+.Cookie--dark-lime--rounded .Cookie__button {
+    background: #97D058;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 20px;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--dark-lime--rounded .Cookie__button:hover {
+      background: #7ebf36;
+}
+.Cookie--royal {
+  background: #FBC227;
+  color: #232323;
+  padding: 1.250em;
+}
+.Cookie--royal .Cookie__button {
+    background: #726CEA;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 0;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--royal .Cookie__button:hover {
+      background: #473fe4;
+}
+.Cookie--royal--rounded {
+  background: #FBC227;
+  color: #232323;
+  padding: 1.250em;
+}
+.Cookie--royal--rounded .Cookie__button {
+    background: #726CEA;
+    padding: 0.625em 3.125em;
+    color: #fff;
+    border-radius: 20px;
+    border: 0;
+    font-size: 1em;
+}
+.Cookie--royal--rounded .Cookie__button:hover {
+      background: #473fe4;
+}
+.slideFromTop-enter, .slideFromTop-leave-to {
+  -webkit-transform: translate(0px, -12.5em);
+          transform: translate(0px, -12.5em);
+}
+.slideFromTop-enter-to, .slideFromTop-leave {
+  -webkit-transform: translate(0px, 0px);
+          transform: translate(0px, 0px);
+}
+.slideFromBottom-enter, .slideFromBottom-leave-to {
+  -webkit-transform: translate(0px, 12.5em);
+          transform: translate(0px, 12.5em);
+}
+.slideFromBottom-enter-to, .slideFromBottom-leave {
+  -webkit-transform: translate(0px, 0px);
+          transform: translate(0px, 0px);
+}
+.slideFromBottom-enter-active,
+.slideFromBottom-leave-active,
+.slideFromTop-enter-active,
+.slideFromTop-leave-active {
+  -webkit-transition: -webkit-transform .4s ease-in;
+  transition: -webkit-transform .4s ease-in;
+  transition: transform .4s ease-in;
+  transition: transform .4s ease-in, -webkit-transform .4s ease-in;
+}
+.fade-enter-active, .fade-leave-active {
+  -webkit-transition: opacity .5s;
+  transition: opacity .5s;
+}
+.fade-enter, .fade-leave-to {
+  opacity: 0;
+}
+</style></head><body style="min-width: 1280px; overflow-x: hidden;"><noscript><strong>We're sorry but ROGII Help Resources doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id="app"><!----><div class="kbPage pageHeight"><main><div class="pageTreeContainer"><div class="pageTreeHeader"><div class="menu"><div class="menuIcons"><div class="menuIcon"></div><div class="menuIcon"></div><div class="menuIcon"></div></div><a href="/" class="menuTitle router-link-active">ROGII Help Resources</a></div><div class="treeTitle">Sections</div></div><!----></div><div class="pageBodyContainer"><div class="pageHeaderContainer"><div class="pageHeader"><div class="firstRow"><div class="breadcrumbs"></div><div class="links"><a href="" class="controlLink">Join Email List</a><a href="https://starsteer.atlassian.net/servicedesk/customer/portal/1" target="_blank" class="controlLink">Submit ticket</a><div class="userSpace"><div class="userIcon"></div><div class="userName"></div></div></div></div><div class="secondRow"><div class="pageTitle"></div><div class="search"><input type="text" class="searchBox" placeholder="Search for answers"><!----></div></div></div></div><div class="pageContentContainer"><!----></div><div class="spinner"><div class="v-spinner" style="position: relative; font-size: 0px;"><div class="v-fade v-fade1" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: 20px; left: 0px; animation-delay: 0.12s;"></div><div class="v-fade v-fade2" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: 13.6364px; left: 13.6364px; animation-delay: 0.24s; transform: rotate(-45deg);"></div><div class="v-fade v-fade3" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: 0px; left: 20px; animation-delay: 0.36s; transform: rotate(90deg);"></div><div class="v-fade v-fade4" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: -13.6364px; left: 13.6364px; animation-delay: 0.48s; transform: rotate(45deg);"></div><div class="v-fade v-fade5" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: -20px; left: 0px; animation-delay: 0.6s;"></div><div class="v-fade v-fade6" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: -13.6364px; left: -13.6364px; animation-delay: 0.72s; transform: rotate(-45deg);"></div><div class="v-fade v-fade7" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: 0px; left: -20px; animation-delay: 0.84s; transform: rotate(90deg);"></div><div class="v-fade v-fade8" style="background-color: rgb(0, 202, 255); height: 15px; width: 5px; margin: 2px; border-radius: 20px; top: 13.6364px; left: -13.6364px; animation-delay: 0.96s; transform: rotate(45deg);"></div></div></div></div></main><div data-v-45398adf="" class="kbMenu" style="display: none;"><div data-v-45398adf="" class="close">❌</div><div data-v-45398adf="" class="kbMenuContainer"><div data-v-45398adf="" class="kbMenuIcons"><div data-v-45398adf="" class="kbMenuIcon"></div><div data-v-45398adf="" class="kbMenuIcon"></div><div data-v-45398adf="" class="kbMenuIcon"></div></div><div data-v-45398adf="" class="kbMenuTitle"><a data-v-45398adf="" href="/" class="kbLink router-link-active">ROGII Help Resources</a></div></div><div data-v-45398adf="" class="products"></div><a data-v-45398adf="" href="https://rogii.com" target="_blank" class="homeLink">Go to ROGII website</a></div><div data-v-51839f24="" class="kbUserAccount" style="display: none;"><div data-v-51839f24="" class="close">❌</div><div data-v-51839f24="" class="accountLinks"><a data-v-51839f24="" href="/login" class="accountLink">Log in</a></div></div><footer><div class="centralBlock"><div class="leftArea"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEEAAAARCAYAAACCecGyAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAARsSURBVHgB5ZdbbFVFFIb/OadyqxdKKyiFWhUxAaxKvSZoJNGYmGi8BA3GGI20AlpfMGq8pF7iE8YYIDGCGF4kJpqID16iIYGiBrwnPigqiiJCKUgDWMC2Z/z/PWv37O52n3NqeAH+5OuZPXtmz8yatdZMHTLkH2y4Ad4/AOfrUHBr3aodb+AEVVW6wrc3jkFn/2oa4G441fBPHjNZODmM4B9tqkZn90Z4NA9qVcBE7+Gc45vhdTo5NVWntn+ToyivSWS2ldXny2jU8jqLXEJyZB/5lvybajOejLNyF+lFWPdEqzuYG9T80P519IDmIUM5DrK4YTyy9SrZmeIvcph8Tx62iaZ1C/mG7CIfGJttsk8jGHc43Ui+tn4fkvet336yjJyRaPuSzWc7igu/KDHPxQMT8wunLuHeXY8sFfpnozLtM7oRxRJmkeVkRapdO3mPXGrPu8nvpI9MIC+QzxC8JKlnyUcoes4ehAX2IOx4G+mwsStSZAS/cEo9DfBMyZYed6AyXUjONeaQrVbfQq608m0Ii5FksLvIBdZHu7TW3smA2tl4QWrXbmV5yzxynvU7nywle8k9QGboDlEuMcGiC41GcMRTEi2da/Gt55yN8jpoyBO0k7FxFYeXWfkp+9XuXUPeJods4j+Se8kX1kYLbbLyI/aruL+WvEP+sTp50mNkMkIIVixLjG5B9JMnV9mQ4+zzP5DPSa+rgivMZ+lljEzJRCWjj0XRlTtshLT6yYsI4SIvUA5Qwow96WMEYw2nXoxQOX9fYyPtXx89zSVXk2obWvn+cqsPetLPmzGqzDcnGHU26aVWr13+lJyJonvvLvGd3xLlyTabvD1nGeB+hFBaiRGoCqP9jKhUQy7OaCXPUA7fi1rUHFAi21Limz8hLFgTrk7UP49whI2197GZszQ1UdYpoHDpQ/DeaRl9tIXzrX3FysH11UalSSidT+sGekxDaZ2GkFGSBlCsPmfl+NiUbiYzM77TkigrIOU13yX6TccxUg7edUWlnjIt4/TTG2XzUoqz/NxEr+tSbZbbr1LwmyR5N1G46ES41Z7Xk00Isb7M6uRl7yJclGIpi9XifyiHo1Wb6Zw+ujZkOZGuIH9GpR7k+zvKfPMPhHN7A3nC6m4iDyXavI7ivUFB+BXC5Wobwo632TvlhdZEv7fIa1ZWGCu8OhFyhGZ5u72r+HiUcm7N9m7kcq9E+Vj3te5UCz2vs886v8Kt3FXOZ5JahXCxkXT5mZV4p4VqgXvsWcevznydIIp9LVj3jF8TfXqt3yKExUu6BepuMsr6yWvuxAgUZQG/qKGGRviEi2yO0o7OCkW0lqs7XLDrFmzdMcdtiAZKS24Z3zM6MHgnlHLjc17+9kuqr1z7CtKAEB66Y2xEOBJLSf10x5ARxiCEnsbuSrWTgfQ/hv4X2WR1+hcgPga2DaRC3zq9Du7w45z+EpommSKPoFBYg593tmUY4LjXkPPAL6ifgrxrolfUopA/gv7u9W71gXK7clzrPzuFHNwM+RKAAAAAAElFTkSuQmCC" srcset="data:image/png;base64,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 2x, data:image/png;base64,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 3x" class="rogiiSmallLogo"><div><a href="https://rogii.com/privacy-policy" target="_blank">Privacy policy</a></div><div><a href="https://rogii.com/terms-of-use" target="_blank">Terms of Use</a></div><div>Copyright © 2025 ROGII Inc. All rights reserved.</div></div></div></footer><div class="modalMask" style="display: none;"><form class="requestEmailListForm"><div class="requestHeader">Join Email List</div><div class="requestContent"><div class="requestField"><label>Your full name</label><input name="name" aria-required="true" aria-invalid="false"><!----></div><div class="requestField"><label>Organization’s name</label><input name="org_name" aria-required="true" aria-invalid="false"><!----></div><div class="requestField"><label>Your work email address</label><input name="email" aria-required="true" aria-invalid="false"><!----></div></div><div class="requestFooter"><button type="submit" disabled="disabled" class="requestSend" value="Send request">Send request</button></div></form></div></div><div class="Cookie Cookie--bottom Cookie--web-portal"><div class="Cookie__content">This website uses cookies to ensure you get the best user experience.</div> <div class="Cookie__buttons"><!----> <!----> <button class="Cookie__button">Got it!</button></div></div></div><script src="/js/chunk-vendors.41591953.js"></script><script src="/js/app.810cc2c2.js"></script></body></html>

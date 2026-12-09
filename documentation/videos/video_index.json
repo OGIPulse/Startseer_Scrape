@@ -2645,6 +2645,62 @@
       "captions": [],
       "binary_downloaded": false,
       "binary_policy": "not_downloaded_video_metadata_only"
+    },
+    {
+      "entity_type": "video",
+      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
+      "page_title": "ROGII | Help Resources",
+      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Components.mp4",
+      "embed_url": "",
+      "title": "ROGII | Help Resources",
+      "description": "",
+      "poster_url": "",
+      "source_type": "html5_video",
+      "captions": [],
+      "binary_downloaded": false,
+      "binary_policy": "not_downloaded_video_metadata_only"
+    },
+    {
+      "entity_type": "video",
+      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
+      "page_title": "ROGII | Help Resources",
+      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/New%20UX%20Traces.mp4",
+      "embed_url": "",
+      "title": "ROGII | Help Resources",
+      "description": "",
+      "poster_url": "",
+      "source_type": "html5_video",
+      "captions": [],
+      "binary_downloaded": false,
+      "binary_policy": "not_downloaded_video_metadata_only"
+    },
+    {
+      "entity_type": "video",
+      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
+      "page_title": "ROGII | Help Resources",
+      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Project%20Status%20Display.mp4",
+      "embed_url": "",
+      "title": "ROGII | Help Resources",
+      "description": "",
+      "poster_url": "",
+      "source_type": "html5_video",
+      "captions": [],
+      "binary_downloaded": false,
+      "binary_policy": "not_downloaded_video_metadata_only"
+    },
+    {
+      "entity_type": "video",
+      "page_url": "https://kb.solo.cloud/Solo+Feed+What+s+new?updated_at=1782855833859",
+      "page_title": "ROGII | Help Resources",
+      "video_url": "https://rogii-portal-prod.s3.amazonaws.com/static/kb/attachments/en/4758634642/Sources%20Management.mp4",
+      "embed_url": "",
+      "title": "ROGII | Help Resources",
+      "description": "",
+      "poster_url": "",
+      "source_type": "html5_video",
+      "captions": [],
+      "binary_downloaded": false,
+      "binary_policy": "not_downloaded_video_metadata_only"
     }
   ]
 }

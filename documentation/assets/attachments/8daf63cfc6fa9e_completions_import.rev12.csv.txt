@@ -1,0 +1,177 @@
+# ***Description***
+# Creates completions bricked logs and stages topset from csv spreadsheet
+
+# ***Input data***
+
+# Save XLS/XLSX file as CSV file, then paste its path (you can use either '\\' or '/')
+FileName = 'C:\\path\\to\\file.csv'
+
+# Define columns from Excel spreadsheet with the top and bottom values of the stages
+TopColumn = "B"
+BottomColumn = "C"
+
+# Define columns from Excel with log information for data import. 
+# Map a log name as a key "LogName" and a column number with data. 
+# For example:
+# Data = {"Clean Fluid":"AI",
+#	"PmpDwn":"AJ",
+#	"Total":"AK"}
+Data = {"LogName1":"#1 Column name from Excel",
+	"LogName2":"#2 Column name from Excel",
+	"LogName3":"#3 Column name from Excel",
+	"LogName4":"#4 Column name from Excel"}
+
+# If you want to visualize stage numbers as a topset, make StagesVizualization 'True' 
+# and define the column in Excel spreadsheet as StagesColumn
+StagesVisualization = False
+StagesColumn = "A"
+OutputTopsetName = "Stages Topset"
+# add a prefix, e.g. "Stage ", if the column with Stages contains only numbers
+Prefix = "Stage "
+
+# Define first row with data from Excel spreadsheet for data import
+FirstRow = 25
+
+# Define Well name
+WellName = ActiveLateralName
+
+# Do not change default input
+# Delta MD for quad log generation
+DeltaMD = 0.01
+# Default log name if no data for logs
+DefaultLogName = 'TmpLog'
+# Default value for default log
+DefaultValue = 1.0
+Delimiter = ','
+
+# ***Output data***
+
+# Logs are generated from variable Data or log named DefaultLogName if Data empty
+
+# ***Script***
+
+import math
+import string
+import csv
+import re
+
+# Calculate integer column position from letter index
+def get_col(cellpos):
+  col = 0
+  for s in cellpos.upper():
+    if s in string.ascii_uppercase:
+      col = (col)*26+string.ascii_uppercase.index(s)+1 
+    else:
+      print(f'Warning: Column index "{cellpos}" is wrong in letter "{s}". Result column position is {col-1}')
+      break
+  if col-1>16384:
+    print(f'Warning:  Column index "{cellpos}" value {col-1} is too big. Maximum limit is 16384.')
+  return col-1
+
+# Get sheet valid data range
+def get_range(sheet, rows, colname):
+  ret = {}
+  col = get_col(colname)
+  if col>=0:
+    for i in range(rows[0],rows[1]):
+      try:
+        value = sheet[i][col]
+        if value.rfind(".") < value.rfind(","):
+          value = value.replace('.','').replace(',','.')
+        else:
+          value = value.replace(',','')
+        value = re.sub("[^\d\.]", "", value)
+        ret[i] = float(value)
+      except Exception as ex:
+        pass
+  return ret
+
+# Make bricked log fragment and break if need
+def log_add_data(log, _top, _bottom, value):
+  top = min(_top,_bottom)
+  bottom = max(_top,_bottom)
+  if log.indexByMD[top] != -1:
+    top = top+DeltaMD*2
+  log.addRow(top-DeltaMD, 0)
+  log.addRow(top, value)
+  if log.indexByMD[bottom] != -1:
+    bottom = bottom-DeltaMD*3 
+  else:
+    log.addRow(bottom+2*DeltaMD, math.nan)
+  log.addRow(bottom, value)
+  log.addRow(bottom+DeltaMD, 0)
+
+# Read CSV file
+reader = csv.reader(open(FileName, 'r'), dialect=csv.excel, delimiter=Delimiter)
+sh = {k:v for k,v in enumerate(reader)}
+
+# Make Rows valid
+if 'FirstRow' not in globals():
+  FirstRow = 0,len(sh)
+elif isinstance(FirstRow, int):
+  FirstRow = FirstRow-1,len(sh)
+
+print(f'Rows={FirstRow}')
+
+# Make sets of data
+top = get_range(sh,FirstRow,TopColumn)
+bottom = get_range(sh,FirstRow,BottomColumn)
+data = {k:get_range(sh,FirstRow,v) for k,v in Data.items()}
+topstage = get_range(sh,FirstRow,StagesColumn)
+
+stages = {}
+
+for k in bottom.keys():
+  if k in top and k in bottom:
+    stages[k] = {"top":top[k], "bottom":bottom[k], "topstage":topstage.get(k,None)}
+
+# Check data
+stage_error = False
+
+for k,v in stages.items():
+  _top = v["top"]
+  _bottom = v["bottom"]
+  for kk,vv in stages.items():
+    if kk!=k:
+      if vv["top"]<_top<vv["bottom"] or vv["top"]<_bottom<vv["bottom"]:
+        print(f'Error: Adjacent stages are intersected - row {k} at {_top}...{_bottom}. Please change the boundaries of Top and Bottom of the Stages in original spreadsheet')
+        stage_error = True
+
+if not stage_error:
+  # Create logs
+  logs = {k:Log() for k in Data.keys()}
+  if not logs:
+    logs[DefaultLogName] = Log()
+  log_keys = list(logs.keys())
+
+  if StagesVisualization:
+    InputTopset = Wells[WellName].addTopSet(OutputTopsetName)
+
+  for k,v in bottom.items():
+    if k in top:
+      _top = top[k]
+      _bottom = v
+      s = f'{k+1}: {_top} ... {_bottom}'
+      for kk,vv in data.items():
+        if k in vv:
+          delta = (_bottom-_top)/len(logs)
+          shift = log_keys.index(kk)*delta
+          log_add_data(logs[kk], _top+shift, _top+shift+delta, vv[k])
+          s = s + f" {kk}={vv[k]:.2f}"
+
+      if DefaultLogName in logs:
+        log_add_data(logs[DefaultLogName], _top, _bottom, DefaultValue)
+        s = s + f" {DefaultLogName}={DefaultValue}"
+
+      if StagesVisualization and k in topstage:
+        TopName = Prefix + str(int(topstage[k]))
+        TopMD = (_top+_bottom)/2
+        InputTopset.addRow(TopName, TopMD)
+        s = s + f" '{TopName}'={TopMD}"
+
+      print(s)
+
+  for k,v in logs.items():
+    Wells[WellName].Logs[k] = v
+
+  print('Import completed')
