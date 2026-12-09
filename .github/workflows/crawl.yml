@@ -47,6 +47,9 @@ jobs:
             documentation/crawl_state.json
             documentation/media_manifest.json
             documentation/videos
+            documentation/index.json
+            documentation/crawl_report.md
+            documentation/failed_pages.csv
           key: starsteer-archive-${{ github.run_id }}
           restore-keys: |
             starsteer-archive-
@@ -92,6 +95,9 @@ jobs:
             documentation/crawl_state.json
             documentation/media_manifest.json
             documentation/videos
+            documentation/index.json
+            documentation/crawl_report.md
+            documentation/failed_pages.csv
           key: starsteer-archive-${{ github.run_id }}
 
       - name: Commit documentation into the repository
