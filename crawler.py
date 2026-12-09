@@ -1359,7 +1359,11 @@ async def main():
     (OUTPUT/"crawl_report.md").write_text("# StarSteer KB crawl report\n\n"+ "\n".join(f"- **{k}:** {v}" for k,v in report.items()),encoding="utf-8")
     with (OUTPUT/"failed_pages.csv").open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=["url","error"]); w.writeheader(); w.writerows(failures)
-    if pages==0: raise RuntimeError("No pages were saved. Review authentication and crawl diagnostics.")
+    saved_html_pages = sum(1 for path in (OUTPUT/"pages").glob("*.html") if path.is_file())
+    if pages == 0 and saved_html_pages == 0:
+        raise RuntimeError("No pages were saved in this run and no saved HTML pages exist in the restored archive. Review authentication and crawl diagnostics.")
+    if pages == 0:
+        print(f"[RESUME-OK] No new pages were needed; restored archive contains {saved_html_pages} saved HTML pages.", flush=True)
     print(json.dumps(report,indent=2))
 
 if __name__=="__main__": asyncio.run(main())
