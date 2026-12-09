@@ -11,8 +11,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/88041f509224d0_How_to_XYZ_import_Sept_27_2022.mp4",
+      "bytes": 9558605,
+      "sha256": "9d7e1f2f389774f29fbd87a4e4fe2d5281f9eabd76351e18843a097841fe77d7",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -25,8 +29,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/d4801a1c49420a_Well_Header_Import_posted_May_31_2022.mp4",
+      "bytes": 4576917,
+      "sha256": "2ca07dea84bf7cbb417b3dec829d2ac00501bd9b1d497f057f4bb48f51af1eb1",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -39,8 +47,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/aa4dc867b7716b_Well_Correlation_Mode.mp4",
+      "bytes": 7979433,
+      "sha256": "bd19d92af9984d5ef1144ebb55fb31756fca1155c63749ed810c46d8152b7ead",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -53,8 +65,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/f5b5131ec9f2f5_Making_logs_look_the_same_ver_2_May_6_2022.mp4",
+      "bytes": 2346587,
+      "sha256": "eb9f0901e5deb942dfe24631f86e77c79157f5f1e1e517f8954fe3ab30821fca",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -67,8 +83,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/876554827b625e_Datums_-_Correlation_Panel__June_2_2022.mp4",
+      "bytes": 4695044,
+      "sha256": "b45bdc7e73a4bae114bb2464e22393d8335d3074432543e6aa5cd4b8300b4485",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -81,8 +101,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/fbf3addbf59ac5_Thickness_change_in_the_vertical_POSTED_SSUG_June_28_2022.mp4",
+      "bytes": 15718781,
+      "sha256": "4422b59f5679bfd440427b790c53dddd56d52130ce9b41b29fb0c80c9a62c6f1",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -95,8 +119,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/c160afae6244f6_Thickness_Change_Tool_June_14_2022.mp4",
+      "bytes": 15059276,
+      "sha256": "8d75191567ffd6805b944e8a5483335920c77256babdefc5aded7ff7e6695d30",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -109,8 +137,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/1a2c77b444a7f8_Dynamic_Horizons_and_Target_Line_posted_June_8.mp4",
+      "bytes": 10022197,
+      "sha256": "e4d4ef770fa7e19393eff7b8cdbac3dd987f40c33bbfb4c6b0f4d74b89fe015c",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -123,8 +155,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/1f020cbe6581a2_How_to_Update_Grids_2.0_SSUG_July_13__2022.mp4",
+      "bytes": 17868969,
+      "sha256": "e7e51b5efb30eeeffa15e52f5580cdce80ea479d59e5f8839df076c1902198a8",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -137,8 +173,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/93ee0088a0b92d_Undocking_-_Check_June_9_2022.mp4",
+      "bytes": 13806013,
+      "sha256": "caaf8897009abc6e012f551fafc9a8828b7732dbe3a2cf8567e71e7e5b6a5eac",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -151,8 +191,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/be53020ab61df8_Gun_Barrel_Plot_Posted_to_SSUG_July_5_2022.mp4",
+      "bytes": 11678436,
+      "sha256": "4669ffcc3c2e3f3fe2c0bd3af58efe425725f61068a539762d0585a15fd9f083",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -165,8 +209,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/01a462c7c63ed0_Geo_Prog_demo_Linkedin.mp4",
+      "bytes": 3533820,
+      "sha256": "2266d61c64145a23a27690ab4962647ae2bdbfd17499ba9abd142bce3741295f",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -179,8 +227,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/acb53286d65e39_Completions_Python_Script_ver_2.mp4",
+      "bytes": 10448558,
+      "sha256": "4c236c860910aa37dde2ce300b647469807501dfa5141bfa1896fa46d8f12a82",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -193,8 +245,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/6115f0fc71e172_Gun_Barrel_Demo_Posted_Nov_7_2022.mp4",
+      "bytes": 7026999,
+      "sha256": "a1ac18475850334bab6ff1be34cf8e4585d2095561294a2f477f479b569c3c04",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -207,8 +263,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/f78819a6f7098b_How_to_recover_a_deleted_object.mp4",
+      "bytes": 9517021,
+      "sha256": "2a7be6070d6dc8997b86b3bb95b254337cdb28f368a705cc1c81e40db96f2e92",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -221,8 +281,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/d580678f5feb99_StarLite_Access_projects__-SSUG_Sept_13_2022.mp4",
+      "bytes": 11905909,
+      "sha256": "9da9c7bb7985e1ed60a1ebfb4afb7430370a06d0807282ae0899fa9bec080e77",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -235,8 +299,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/87f4d8266e94e8_GaaS_for_StarLite_Posted_SSUG_Oct_14_2022.mp4",
+      "bytes": 8015859,
+      "sha256": "7d8c8d6ba096a1799fe9a385a626f8d789f1db83b9366bbb551981019dc6356d",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -249,8 +317,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/b9610e0312dce5_Intro_to_Admin_Panel.mp4",
+      "bytes": 6966955,
+      "sha256": "8c3307002a3e93449629ec53a5cd14c5f6d18c6796bf9eeba79556c08b567325",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -263,8 +335,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/6ee8a06c6d0348_How_to_Reset_SOLO_Password_Aug_24_2022.mp4",
+      "bytes": 1337558,
+      "sha256": "25ace253c7e3110e6e572cd396af9efd38014e0d2aeb75b80046ea9f72cd187f",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -333,8 +409,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/6ff3cb32b5e9bc_Untitled_Project.mp4",
+      "bytes": 34024684,
+      "sha256": "c6fd2e0c6314ccf17e397f1ce0553856095002bf83752477286232f82a93347a",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -347,8 +427,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/6ff3cb32b5e9bc_Untitled_Project.mp4",
+      "bytes": 34024684,
+      "sha256": "c6fd2e0c6314ccf17e397f1ce0553856095002bf83752477286232f82a93347a",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -361,8 +445,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/e2d63605c77b56_Well_planning_demonstration_video.mp4",
+      "bytes": 8821496,
+      "sha256": "3dd1556987cff54d1e95e94b846fa13b4c20516725b4c1e56325ccc8a5ab7176",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -376,7 +464,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 17699589
     },
     {
       "entity_type": "video",
@@ -390,7 +479,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 32054764
     },
     {
       "entity_type": "video",
@@ -404,7 +494,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 33662116
     },
     {
       "entity_type": "video",
@@ -418,7 +509,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 21807204
     },
     {
       "entity_type": "video",
@@ -432,7 +524,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 25112591
     },
     {
       "entity_type": "video",
@@ -445,8 +538,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/34e1ccc4f8b490_Editing_Correlation_Line_SSUG_Mar_1_2023.mp4",
+      "bytes": 7751593,
+      "sha256": "b98a4204d153625f0c9f0062c752939e8cd64fab1d15fee01de953d4477a8d02",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -460,7 +557,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 10093797
     },
     {
       "entity_type": "video",
@@ -474,7 +572,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 7878679
     },
     {
       "entity_type": "video",
@@ -488,7 +587,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 10448558
     },
     {
       "entity_type": "video",
@@ -502,7 +602,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 24597113
     },
     {
       "entity_type": "video",
@@ -614,7 +715,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 64956199
     },
     {
       "entity_type": "video",
@@ -642,7 +744,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 69582148
     },
     {
       "entity_type": "video",
@@ -656,7 +759,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 89785945
     },
     {
       "entity_type": "video",
@@ -670,7 +774,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 98726288
     },
     {
       "entity_type": "video",
@@ -684,7 +789,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 79794873
     },
     {
       "entity_type": "video",
@@ -698,7 +804,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 66012145
     },
     {
       "entity_type": "video",
@@ -712,7 +819,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 94763141
     },
     {
       "entity_type": "video",
@@ -726,7 +834,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 86477593
     },
     {
       "entity_type": "video",
@@ -740,7 +849,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 566507445
     },
     {
       "entity_type": "video",
@@ -754,7 +864,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 537807179
     },
     {
       "entity_type": "video",
@@ -768,7 +879,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 100469900
     },
     {
       "entity_type": "video",
@@ -782,7 +894,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 100123147
     },
     {
       "entity_type": "video",
@@ -796,7 +909,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 112649125
     },
     {
       "entity_type": "video",
@@ -810,7 +924,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 83791368
     },
     {
       "entity_type": "video",
@@ -824,7 +939,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 144130610
     },
     {
       "entity_type": "video",
@@ -838,7 +954,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 58615542
     },
     {
       "entity_type": "video",
@@ -852,7 +969,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 43541124
     },
     {
       "entity_type": "video",
@@ -866,7 +984,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 106638576
     },
     {
       "entity_type": "video",
@@ -880,7 +999,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 97359701
     },
     {
       "entity_type": "video",
@@ -894,7 +1014,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 118010886
     },
     {
       "entity_type": "video",
@@ -908,7 +1029,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 104060383
     },
     {
       "entity_type": "video",
@@ -922,7 +1044,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 107826254
     },
     {
       "entity_type": "video",
@@ -936,7 +1059,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 70788972
     },
     {
       "entity_type": "video",
@@ -950,7 +1074,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 94698617
     },
     {
       "entity_type": "video",
@@ -964,7 +1089,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 80246462
     },
     {
       "entity_type": "video",
@@ -978,7 +1104,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 99119436
     },
     {
       "entity_type": "video",
@@ -992,7 +1119,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 101905079
     },
     {
       "entity_type": "video",
@@ -1006,7 +1134,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 80962006
     },
     {
       "entity_type": "video",
@@ -1020,7 +1149,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 47872522
     },
     {
       "entity_type": "video",
@@ -1034,7 +1164,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 80447688
     },
     {
       "entity_type": "video",
@@ -1048,7 +1179,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 83561426
     },
     {
       "entity_type": "video",
@@ -1062,7 +1194,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 70598030
     },
     {
       "entity_type": "video",
@@ -1076,7 +1209,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 139480746
     },
     {
       "entity_type": "video",
@@ -1090,7 +1224,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 88406361
     },
     {
       "entity_type": "video",
@@ -1104,7 +1239,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 70748107
     },
     {
       "entity_type": "video",
@@ -1118,7 +1254,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 92505964
     },
     {
       "entity_type": "video",
@@ -1132,7 +1269,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 13704678
     },
     {
       "entity_type": "video",
@@ -1146,7 +1284,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 66390556
     },
     {
       "entity_type": "video",
@@ -1160,7 +1299,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 54473058
     },
     {
       "entity_type": "video",
@@ -1174,7 +1314,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 57354342
     },
     {
       "entity_type": "video",
@@ -1188,7 +1329,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 51684265
     },
     {
       "entity_type": "video",
@@ -1202,7 +1344,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 51570070
     },
     {
       "entity_type": "video",
@@ -1216,7 +1359,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 41369407
     },
     {
       "entity_type": "video",
@@ -1230,7 +1374,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 31536551
     },
     {
       "entity_type": "video",
@@ -1244,7 +1389,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 64282777
     },
     {
       "entity_type": "video",
@@ -1258,7 +1404,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 59656147
     },
     {
       "entity_type": "video",
@@ -1272,7 +1419,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 104746175
     },
     {
       "entity_type": "video",
@@ -1286,7 +1434,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 46129505
     },
     {
       "entity_type": "video",
@@ -1300,7 +1449,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 48459511
     },
     {
       "entity_type": "video",
@@ -1314,7 +1464,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 51702997
     },
     {
       "entity_type": "video",
@@ -1328,7 +1479,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 62254340
     },
     {
       "entity_type": "video",
@@ -1342,7 +1494,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 66552947
     },
     {
       "entity_type": "video",
@@ -1356,7 +1509,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 59194842
     },
     {
       "entity_type": "video",
@@ -1370,7 +1524,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 44923791
     },
     {
       "entity_type": "video",
@@ -1384,7 +1539,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 67051428
     },
     {
       "entity_type": "video",
@@ -1398,7 +1554,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 87442052
     },
     {
       "entity_type": "video",
@@ -1412,7 +1569,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 65670697
     },
     {
       "entity_type": "video",
@@ -1426,7 +1584,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 95717799
     },
     {
       "entity_type": "video",
@@ -1440,7 +1599,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 37833602
     },
     {
       "entity_type": "video",
@@ -1454,7 +1614,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 25697452
     },
     {
       "entity_type": "video",
@@ -1468,7 +1629,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 46939332
     },
     {
       "entity_type": "video",
@@ -1481,8 +1643,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/3f490e912b6808_2026-04-12_13-41-29.mp4",
+      "bytes": 2822403,
+      "sha256": "8b364b866569367053fc81baaefe97614bd71be5d9b322224a1c3cbd0ebb760e",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -1496,7 +1662,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 6330253
     },
     {
       "entity_type": "video",
@@ -1510,7 +1677,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 10066686
     },
     {
       "entity_type": "video",
@@ -1524,7 +1692,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 32054764
     },
     {
       "entity_type": "video",
@@ -1538,7 +1707,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 4464093
     },
     {
       "entity_type": "video",
@@ -1551,8 +1721,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/67716ebf93abf0_Assisted_Tops_Correlation_-_For_Giff_1.5X_Speed.mp4",
+      "bytes": 2242625,
+      "sha256": "84807a09854b8008a7776a23dc38e4dd3a6cfb6c41e11dfed6ced025f15bfb40",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -1594,7 +1768,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 4464093
     },
     {
       "entity_type": "video",
@@ -1608,7 +1783,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 10684468
     },
     {
       "entity_type": "video",
@@ -1622,7 +1798,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2308524
     },
     {
       "entity_type": "video",
@@ -1636,7 +1813,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 15822790
     },
     {
       "entity_type": "video",
@@ -1650,7 +1828,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 32054764
     },
     {
       "entity_type": "video",
@@ -1663,8 +1842,12 @@
       "poster_url": "",
       "source_type": "html5_video",
       "captions": [],
-      "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_downloaded": true,
+      "binary_policy": "downloaded_within_repository_limits",
+      "local_path": "videos/media/3063fcdc14d26e_Geosteering.mp4",
+      "bytes": 247692,
+      "sha256": "49000565245ac938a92d05c5548dd027e14c350c1769a1abed9f12ccaab2195a",
+      "content_type": "video/mp4"
     },
     {
       "entity_type": "video",
@@ -1678,7 +1861,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 216356
     },
     {
       "entity_type": "video",
@@ -1692,7 +1876,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1510009
     },
     {
       "entity_type": "video",
@@ -1706,7 +1891,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1749391
     },
     {
       "entity_type": "video",
@@ -1720,7 +1906,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 30066405
     },
     {
       "entity_type": "video",
@@ -1748,7 +1935,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1515395
     },
     {
       "entity_type": "video",
@@ -1762,7 +1950,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 97121181
     },
     {
       "entity_type": "video",
@@ -1776,7 +1965,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 18098181
     },
     {
       "entity_type": "video",
@@ -1790,7 +1980,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 79197814
     },
     {
       "entity_type": "video",
@@ -1804,7 +1995,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 23243661
     },
     {
       "entity_type": "video",
@@ -1818,7 +2010,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 18469567
     },
     {
       "entity_type": "video",
@@ -1832,7 +2025,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2792585
     },
     {
       "entity_type": "video",
@@ -1846,7 +2040,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 247692
     },
     {
       "entity_type": "video",
@@ -1860,7 +2055,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 216356
     },
     {
       "entity_type": "video",
@@ -1874,7 +2070,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1510009
     },
     {
       "entity_type": "video",
@@ -1888,7 +2085,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 4703640
     },
     {
       "entity_type": "video",
@@ -1902,7 +2100,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 4186060
     },
     {
       "entity_type": "video",
@@ -1916,7 +2115,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 7751593
     },
     {
       "entity_type": "video",
@@ -1930,7 +2130,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 9558605
     },
     {
       "entity_type": "video",
@@ -1944,7 +2145,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 4576917
     },
     {
       "entity_type": "video",
@@ -1958,7 +2160,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 7979433
     },
     {
       "entity_type": "video",
@@ -1972,7 +2175,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2346587
     },
     {
       "entity_type": "video",
@@ -1986,7 +2190,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 4695044
     },
     {
       "entity_type": "video",
@@ -2000,7 +2205,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 15718781
     },
     {
       "entity_type": "video",
@@ -2014,7 +2220,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 15059276
     },
     {
       "entity_type": "video",
@@ -2028,7 +2235,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 10022197
     },
     {
       "entity_type": "video",
@@ -2042,7 +2250,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 11678436
     },
     {
       "entity_type": "video",
@@ -2056,7 +2265,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 7026999
     },
     {
       "entity_type": "video",
@@ -2070,7 +2280,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 17868969
     },
     {
       "entity_type": "video",
@@ -2084,7 +2295,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 13806013
     },
     {
       "entity_type": "video",
@@ -2098,7 +2310,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 6182935
     },
     {
       "entity_type": "video",
@@ -2112,7 +2325,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 9517021
     },
     {
       "entity_type": "video",
@@ -2126,7 +2340,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 11905909
     },
     {
       "entity_type": "video",
@@ -2140,7 +2355,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 3533820
     },
     {
       "entity_type": "video",
@@ -2154,7 +2370,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 6826089
     },
     {
       "entity_type": "video",
@@ -2168,7 +2385,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 6966955
     },
     {
       "entity_type": "video",
@@ -2182,7 +2400,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1337558
     },
     {
       "entity_type": "video",
@@ -2252,7 +2471,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 12186960
     },
     {
       "entity_type": "video",
@@ -2266,7 +2486,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 3849830
     },
     {
       "entity_type": "video",
@@ -2280,7 +2501,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 12818138
     },
     {
       "entity_type": "video",
@@ -2294,7 +2516,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2367528
     },
     {
       "entity_type": "video",
@@ -2308,7 +2531,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 5133489
     },
     {
       "entity_type": "video",
@@ -2322,7 +2546,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 746669
     },
     {
       "entity_type": "video",
@@ -2336,7 +2561,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1580396
     },
     {
       "entity_type": "video",
@@ -2350,7 +2576,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 22393557
     },
     {
       "entity_type": "video",
@@ -2364,7 +2591,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 11622271
     },
     {
       "entity_type": "video",
@@ -2378,7 +2606,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 820224
     },
     {
       "entity_type": "video",
@@ -2392,7 +2621,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2971398
     },
     {
       "entity_type": "video",
@@ -2406,7 +2636,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1799174
     },
     {
       "entity_type": "video",
@@ -2420,7 +2651,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 16789044
     },
     {
       "entity_type": "video",
@@ -2434,7 +2666,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 66260928
     },
     {
       "entity_type": "video",
@@ -2448,7 +2681,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 47394096
     },
     {
       "entity_type": "video",
@@ -2462,7 +2696,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 5640024
     },
     {
       "entity_type": "video",
@@ -2476,7 +2711,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2286077
     },
     {
       "entity_type": "video",
@@ -2490,7 +2726,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2544687
     },
     {
       "entity_type": "video",
@@ -2504,7 +2741,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 18199685
     },
     {
       "entity_type": "video",
@@ -2518,7 +2756,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 21742798
     },
     {
       "entity_type": "video",
@@ -2532,7 +2771,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 20485924
     },
     {
       "entity_type": "video",
@@ -2546,7 +2786,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2616888
     },
     {
       "entity_type": "video",
@@ -2560,7 +2801,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 16361385
     },
     {
       "entity_type": "video",
@@ -2574,7 +2816,8 @@
       "source_type": "video_hyperlink",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 487707
     },
     {
       "entity_type": "video",
@@ -2602,7 +2845,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 533065
     },
     {
       "entity_type": "video",
@@ -2616,7 +2860,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 533065
     },
     {
       "entity_type": "video",
@@ -2644,7 +2889,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 46939332
     },
     {
       "entity_type": "video",
@@ -2658,7 +2904,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 2367528
     },
     {
       "entity_type": "video",
@@ -2672,7 +2919,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 5133489
     },
     {
       "entity_type": "video",
@@ -2686,7 +2934,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 746669
     },
     {
       "entity_type": "video",
@@ -2700,7 +2949,8 @@
       "source_type": "html5_video",
       "captions": [],
       "binary_downloaded": false,
-      "binary_policy": "not_downloaded_video_metadata_only"
+      "binary_policy": "metadata_only_size_limit",
+      "declared_bytes": 1580396
     }
   ]
 }
