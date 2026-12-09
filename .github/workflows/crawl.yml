@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          lfs: true
       - name: Initialize output and diagnostics
         run: |
           mkdir -p documentation/pages documentation/assets documentation/diagnostics
@@ -44,6 +46,7 @@ jobs:
             documentation/pages/*.md
             documentation/crawl_state.json
             documentation/media_manifest.json
+            documentation/videos
           key: starsteer-archive-${{ github.run_id }}
           restore-keys: |
             starsteer-archive-
@@ -59,8 +62,7 @@ jobs:
             -o -iname '*.f4v' -o -iname '*.wmv' -o -iname '*.asf' -o -iname '*.vob' \
             -o -iname '*.m2ts' -o -iname '*.mts' -o -iname '*.m2v' -o -iname '*.rm' \
             -o -iname '*.rmvb' -o -iname '*.mxf' \) -print -delete
-          # Never carry forward an old manifest that could list removed video files.
-          rm -f documentation/media_manifest.json
+          # The crawler filters legacy video records while retaining all prior non-video inventory.
 
       - name: Run authenticated crawl
         env:
@@ -100,6 +102,7 @@ jobs:
             documentation/pages/*.md
             documentation/crawl_state.json
             documentation/media_manifest.json
+            documentation/videos
           key: starsteer-archive-${{ github.run_id }}
 
       - name: Commit documentation into the repository
@@ -108,12 +111,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f documentation/diagnostics/workflow_started.txt
-          # Untrack any binaries committed by earlier crawler versions, but keep
-          # the restored files on disk for the complete Actions artifact.
-          git rm -r --cached --ignore-unmatch documentation/assets documentation/diagnostics || true
-          git rm --cached --ignore-unmatch documentation/media_manifest.json documentation/crawl_state.json documentation/failed_pages.csv || true
-          find documentation/pages -maxdepth 1 -type f -name '*.html' -print0 | xargs -0 -r git rm --cached --ignore-unmatch
-          git add -A documentation/
+          # Keep the complete archive in this private repository. Files larger
+          # than 50 MiB use Git LFS so ordinary Git objects stay manageable.
+          git lfs install
+          while IFS= read -r -d '' file; do
+            git lfs track --filename "$file"
+          done < <(find documentation/assets -type f -size +50M -print0)
+          git add -A documentation/ .gitattributes
           if git diff --cached --quiet; then
             echo "No documentation changes to commit."
           else

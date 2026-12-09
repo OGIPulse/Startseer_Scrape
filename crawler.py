@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from bs4 import BeautifulSoup
 from markdownify import markdownify as to_markdown
 from playwright.async_api import async_playwright
+from archive_entities import extract_video_entities
 
 START_URL = os.getenv("KB_START_URL", "https://kb.solo.cloud/StarSteer")
 ALLOWED_HOSTS = {x.strip().lower() for x in os.getenv("KB_ALLOWED_HOSTS", "kb.solo.cloud").split(",") if x.strip()}
@@ -62,6 +63,13 @@ ASSET_RECORDS = []
 SAVED_ASSET_URLS = set()
 NETWORK_ASSETS = {}
 NETWORK_TASKS = set()
+VIDEO_ENTITIES = []
+
+def persist_video_index():
+    path = OUTPUT / "videos" / "video_index.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"videos": VIDEO_ENTITIES}, indent=2, ensure_ascii=False), encoding="utf-8")
+
 VIDEO_EXTENSIONS = {
     ".mp4", ".m4v", ".mov", ".avi", ".mkv", ".webm", ".ogv",
     ".mpeg", ".mpg", ".m3u8", ".m3u", ".mpd", ".ts", ".3gp", ".3g2", ".flv", ".f4v", ".wmv", ".asf", ".vob", ".m2ts", ".mts", ".m2v", ".rm", ".rmvb", ".mxf"
@@ -839,7 +847,13 @@ async def authenticate(page):
 
 async def main():
     crawl_started_at = datetime.now(timezone.utc).isoformat()
-    # Preserve the media inventory across resumed Actions runs.
+    # Preserve media and video-entity inventories across resumed Actions runs.
+    video_index_path = OUTPUT / "videos" / "video_index.json"
+    if video_index_path.exists():
+        try:
+            VIDEO_ENTITIES.extend(json.loads(video_index_path.read_text(encoding="utf-8")).get("videos", []))
+        except Exception as exc:
+            print(f"[VIDEO-INDEX-WARNING] Could not restore prior video index: {exc}", flush=True)
     manifest_path = OUTPUT / "media_manifest.json"
     if manifest_path.exists():
         try:
@@ -956,6 +970,14 @@ async def main():
                     continue
                 html=await page.content()
                 soup=BeautifulSoup(html,"html.parser")
+                page_title_for_video = soup.title.get_text(" ", strip=True) if soup.title else final_url
+                known_video_keys = {(item.get("page_url"), item.get("video_url")) for item in VIDEO_ENTITIES}
+                for video_entity in extract_video_entities(soup, final_url, page_title_for_video):
+                    key = (video_entity.get("page_url"), video_entity.get("video_url"))
+                    if key not in known_video_keys:
+                        VIDEO_ENTITIES.append(video_entity)
+                        known_video_keys.add(key)
+                persist_video_index()
                 stem=safe_name(final_url)
                 diag_stem = f"{stem}_{hashlib.sha1(final_url.encode('utf-8')).hexdigest()[:8]}"
                 content_root, content_anchors, scope_audit = documentation_anchors(soup)
@@ -1039,6 +1061,12 @@ async def main():
 
                 # Gather DOM assets. Video source URLs are deliberately excluded; video posters remain images.
                 resource_urls = {}
+                # Captions/subtitles are text documentation assets, not video binaries.
+                for video_entity in VIDEO_ENTITIES:
+                    if video_entity.get("page_url") == final_url:
+                        for caption_url in video_entity.get("captions", []):
+                            if caption_url.startswith("https://"):
+                                resource_urls[caption_url] = {"referer": final_url, "download_attr": True}
                 for tag in soup.find_all(["img", "source", "video", "audio", "iframe", "object", "embed"]):
                     is_video_tag = tag.name == "video" or (tag.name == "source" and tag.find_parent("video"))
                     for attr in ("src", "poster", "data", "data-src", "data-original", "data-lazy-src"):
@@ -1129,6 +1157,7 @@ async def main():
                     page_failures.append(url)
                 print(f"[ERROR] {url}: {e}",flush=True)
         persist_asset_manifest()
+        persist_video_index()
         await asset_session.close()
         await browser.close()
     if queue or page_failures:
