@@ -1,19 +1,20 @@
 # StarSteer KB crawl report
 
-- **started_at:** 2026-12-09T09:33:57.053682+00:00
-- **finished_at:** 2026-12-09T10:41:53.690250+00:00
-- **start_url:** https://kb.solo.cloud/StarSteer
-- **seed_urls:** ['https://kb.solo.cloud/StarSteer', 'https://kb.solo.cloud/Additional+Modules', 'https://kb.solo.cloud/Best+Geosteering+Practices', 'https://kb.solo.cloud/Limitations', 'https://kb.solo.cloud/Python+Script+Database', 'https://kb.solo.cloud/StarSteer+Manual', 'https://kb.solo.cloud/StarSteer+Quick+Start+Guide', 'https://kb.solo.cloud/Webinar+Recordings']
-- **allowed_hosts:** ['kb.solo.cloud']
-- **pages_saved:** 680
-- **pages_seen_total:** 681
-- **seed_urls_total:** 8
-- **seed_urls_visited:** 8
-- **assets_saved:** 4416
-- **assets_bytes:** 4146046961
-- **videos_skipped:** 163
-- **assets_failed:** 33
-- **assets_skipped_html:** 23
-- **failed_items:** 72
-- **remaining_queue:** 0
-- **pages_to_retry:** 1
+- **Last authenticated crawl:** 2026-12-09T09:33:57.053682+00:00 → 2026-12-09T10:41:53.690250+00:00
+- **Pages saved:** 680
+- **Pages seen:** 681
+- **Root sections visited:** 8/8
+- **Assets saved:** 4416
+- **Asset bytes saved:** 4146046961
+- **Videos indexed after deduplication:** 183
+- **Duplicate video records merged:** 10
+- **Generic video titles backfilled:** 173
+- **Legacy HTML responses reclassified:** 26
+- **Remaining genuine asset failures:** 7
+- **Remaining page retry queue:** 1
+
+## Preservation
+This metadata-only correction preserves the existing page archive and every downloaded media file. No asset payloads were deleted or rewritten. Existing video local paths and SHA-256 hashes are retained.
+
+## Completion status
+Not yet 100% complete: the retry queue still contains one page (DrillSpot Object Tree). The authenticated retry must finish and be reconciled before completion can be certified. Remaining non-HTML asset failures are retained in the media manifest for review.
