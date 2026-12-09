@@ -170,3 +170,48 @@ def extract_video_entities(soup, page_url: str, page_title: str = "") -> list[di
                 only["captions"].append(caption)
 
     return list(entities.values())
+
+
+_GENERIC_VIDEO_TITLES = {"", "video", "watch the video", "watch video", "rogii | help resources"}
+
+def _video_filename_title(url: str) -> str:
+    from urllib.parse import unquote
+    from pathlib import PurePosixPath
+    name = re.sub(r"[_-]+", " ", unquote(PurePosixPath(urlparse(url).path).stem)).strip()
+    if not name:
+        return ""
+    acronyms = {"xyz":"XYZ","api":"API","pdf":"PDF","las":"LAS","segy":"SEGY","rop":"ROP","tvd":"TVD","md":"MD","ssug":"SSUG","witsml":"WITSML"}
+    return " ".join(acronyms.get(word.lower(), word[:1].upper()+word[1:]) for word in name.split())
+
+def deduplicate_video_entities(items):
+    """Merge records by media URL; retain source pages, captions and downloaded-file metadata."""
+    merged = {}
+    for raw in items:
+        item = dict(raw)
+        url = (item.get("video_url") or item.get("embed_url") or "").strip()
+        if not url:
+            continue
+        key = urldefrag(url)[0]
+        page = item.get("page_url", "")
+        item["source_pages"] = list(dict.fromkeys((item.get("source_pages") or []) + ([page] if page else [])))
+        title = (item.get("title") or "").strip()
+        if title.lower() in _GENERIC_VIDEO_TITLES or title.lower() == (item.get("page_title") or "").strip().lower():
+            item["title"] = _video_filename_title(url) or title
+        if key not in merged:
+            merged[key] = item
+            continue
+        current = merged[key]
+        current["source_pages"] = list(dict.fromkeys((current.get("source_pages") or []) + item["source_pages"]))
+        for field in ("description","poster_url","embed_url","content_type","sha256","local_path","bytes"):
+            if not current.get(field) and item.get(field):
+                current[field] = item[field]
+        if (not current.get("title") or current["title"].lower() in _GENERIC_VIDEO_TITLES) and item.get("title"):
+            current["title"] = item["title"]
+        current["captions"] = list(dict.fromkeys((current.get("captions") or []) + (item.get("captions") or [])))
+        if item.get("binary_downloaded"):
+            for field in ("binary_downloaded","binary_policy","local_path","bytes","sha256","content_type"):
+                if item.get(field) is not None:
+                    current[field] = item[field]
+        if current.get("source_type") in ("","embedded_or_linked") and item.get("source_type"):
+            current["source_type"] = item["source_type"]
+    return list(merged.values())
