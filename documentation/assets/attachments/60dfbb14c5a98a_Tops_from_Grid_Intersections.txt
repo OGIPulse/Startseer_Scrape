@@ -1,0 +1,90 @@
+# ***Description***
+# This script creates a new Topset in the Active Lateral of Intersection points to a list of User Defined Grids. 
+# The topset contains all relevant data (MD, TVD, TVDSS) for a Well Prog in the Spreadsheet.
+
+# ***Input data***
+InputWellName = ActiveLateralName
+#USER DEFINE List of Grids to be used for Prognosis
+InputGridNames = ["MKR_D_Structure","MKR_C_Structure","MKR_B_Structure","MKR_A_Structure"]  
+
+# ***Output data***
+OutputTopsetName = InputWellName + "_Prog"
+
+# Accuracy of output Tops MD detection
+accuracy = 0.0001
+
+# Maximum number of approximation attempts
+maxIterations = 50
+
+import math
+
+# ***Script***
+InputGrids = []
+for name in InputGridNames:
+  InputGrids.append(Grids[name])
+
+InputWell = Wells[InputWellName]
+OutputTopset = InputWell.addTopSet(OutputTopsetName)
+
+for grid in InputGrids:
+
+  InputGrid = grid
+  OutputTopsName = grid.name
+
+  j = InputGrid.sizeY - 1
+  i = InputGrid.sizeX - 1
+  x1 = InputGrid[0, 0].X
+  x2 = InputGrid[i, 1].X
+  x3 = InputGrid[i, j].X
+  x4 = InputGrid[1, j].X
+  y1 = InputGrid[1, 1].Y
+  y2 = InputGrid[i, 1].Y
+  y3 = InputGrid[i, j].Y
+  y4 = InputGrid[1, j].Y
+
+  BaseInGrid = []
+  intersection = False
+
+  def inPolygon(x, y, xp, yp):
+    c = 0
+    for i in range(len(xp)):
+      if (((yp[i] <= y and y < yp[i - 1]) or (yp[i - 1] <= y and y < yp[i])) and (
+          x > (xp[i - 1] - xp[i]) * (y - yp[i]) / (yp[i - 1] - yp[i]) + xp[i])):
+        c = 1 - c
+    return c == 1
+
+
+  for w in range(len(InputWell)):
+    basePoint = InputWell[w]
+    x = basePoint.X
+    y = basePoint.Y
+    appertain = inPolygon(x, y, (x1, x2, x3, x4), (y1, y2, y3, y4))
+    if appertain and (w != 0):
+      baseMD = basePoint.MD
+      baseLastPoint = InputWell[w - 1]
+      zBase = basePoint.Z
+      zLast = baseLastPoint.Z
+      zgrBase = InputGrid.getZByXY(basePoint.X, basePoint.Y)
+      zgrLast = InputGrid.getZByXY(baseLastPoint.X, baseLastPoint.Y)
+      if (zBase - zgrBase) * (zLast - zgrLast) <= 0:
+        intersection = True
+        lastMD = baseLastPoint.MD
+        for t in range(maxIterations):
+          fakeMD = (lastMD + baseMD) / 2
+          point = InputWell.valueByMD[fakeMD]
+          gridZ = InputGrid.getZByXY(point.X, point.Y)
+          trajZ = point.Z
+          if abs(gridZ - trajZ) < accuracy:
+            print ("Projected MD Intersection of " + grid.name + " = ", fakeMD)
+            OutputTopset.addRow(OutputTopsName, point.MD)
+            break
+          elif (zLast - zgrLast) * (trajZ - gridZ) <= 0:
+            baseMD = fakeMD
+            zBase = trajZ
+            zgrBase = gridZ
+          elif (zBase - zgrBase) * (trajZ - gridZ) <= 0:
+            lastMD = fakeMD
+            zLast = trajZ
+            zgrLast = gridZ
+  if not intersection:
+    print ("The Well ", InputWellName, "doesn't cross the grid ", grid.name)

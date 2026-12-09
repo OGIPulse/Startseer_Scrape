@@ -1,0 +1,30 @@
+# ***Input data***
+InputWellName = ActiveLateralName
+LogC1Name = "PC1G"
+LogC2Name = "PC2G"
+LogC3Name = "PC3G"
+LogC4Name = "PC4G"
+LogC5Name = "PC5G"
+
+#***Output data***
+OutputLogName = "Wetness Ratio"
+
+#***Script***
+C1 = Wells[InputWellName].Logs[LogC1Name]
+C2 = Wells[InputWellName].Logs[LogC2Name]
+C3 = Wells[InputWellName].Logs[LogC3Name]
+C4 = Wells[InputWellName].Logs[LogC4Name]
+C5 = Wells[InputWellName].Logs[LogC5Name]
+
+def main():
+    WtRto = (C2 + C3 + C4 + C5)/(C1 + C2 + C3 + C4 + C5)
+    try:
+        if OutputLogName in Wells[InputWellName].Logs:
+            Logs.edit(InputWellName, OutputLogName, WtRto)
+        else:
+            Logs.create(InputWellName, OutputLogName, WtRto)
+    except Exception as e:
+        print(e)
+
+
+main()

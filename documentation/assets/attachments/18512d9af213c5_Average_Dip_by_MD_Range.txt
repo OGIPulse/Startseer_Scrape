@@ -1,0 +1,78 @@
+# Average Dip by MD Range V 1.0 01/01/2020 Author AP
+# https://rogii.com/kb/***Average+Dip+by+MD+Range
+
+# ***Requirements***
+# Minimum StarSteer Requirements StarSteer: 2019.4.38
+# Minimum Python Library Requirements: 2019.4.1 https://software.rogii.com/Python/PythonLibrariesforStarSteer2020.2.zip
+
+# ***Description***
+# This script exports the average apparent bedding dip of a given Interpretation (along the active VS) every 1000 units of MD
+
+# ***Input Data Requirements***
+# Geosteered well
+
+
+import math
+
+precision = 3
+from functools import partial
+fmt = partial(round, ndigits=precision)
+
+# ***User Definitions***
+outputFolder =  "C:/Work/"  	# USER DEFINE output folder for .csv file
+avgRange = 1000		# USER DEFINE range across which avg dip is calculated
+
+# ***Inputs***
+InputWellName = ActiveLateralName
+InputWell = Wells[InputWellName]
+InputInterp = InputWell.Interpretations[ActiveInterpretationName]
+
+startMD = int(InputInterp.Segments[0].MD) + 1					# OPTIONAL USER DEFINE start position of analysis
+endMD = int(InputWell[len(InputWell)-1].MD)					# OPTIONAL USER DEFINE end position of analysis
+
+separator = ","
+
+# ***Outputs***
+fileName = InputWellName + "_Average Dips.csv"
+
+outputFile = open(outputFolder + fileName, 'w')
+
+# ***Script***
+getsub = lambda a,x1,x2: dict((k,v) for k,v in a.items() if x1<=k<=x2)
+avg = lambda a: sum(a)/len(a)
+
+segMDs = {}
+index = 0
+for segment in InputInterp.Segments:
+	segMDs[index] = segment.MD
+	index = index + 1
+
+segIndex = {}
+for md in range(startMD, endMD + 1):
+	possIndex = []
+	for i in segMDs.keys():
+		if (segMDs[i] <= md):
+			possIndex.append(i)
+			
+	segIndex[md] = max(possIndex)
+
+dipData = dict((md, InputInterp.Segments[segIndex[md]].dip) for md in range(startMD, endMD + 1))
+
+# Create output file and Column Headers
+outputFile.write("MD Start" + separator + "MD End" + separator + "Average Bedding Dip" + "\n")
+
+point1 = startMD
+point2 = startMD + avgRange
+
+# Write averages to file
+while point1 < endMD:
+
+	point2 = min(endMD, point1 + avgRange)
+	averageValue = avg(getsub(dipData,point1,point2).values())
+
+	outputFile.write(f'{fmt(point1)}{separator}{fmt(point2)}{separator}{fmt(averageValue)}\n')
+	
+	point1 = point1 + avgRange
+	point2 = point1 + avgRange
+
+outputFile.close()

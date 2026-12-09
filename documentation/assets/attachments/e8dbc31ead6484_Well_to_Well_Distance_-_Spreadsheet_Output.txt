@@ -1,0 +1,70 @@
+#Well to Well Distance Calculation
+
+#Description
+#This script will analyze the distance between two wells and find the closest point between them. The first well defined will be iterated through by SURVEY - the script will find the MD point in the 2nd well which is closest to each Survey in the first (within a tolerance defined by the sample rate)
+
+#Once the script has calculated the distances of each pair (based on the surveys of the first well) it will print out the closest point at the bottom of the output.
+
+#Version 1.0 - January 21, 2021
+
+#Inputs
+InputWell1Name = "BT2"	#Define first well
+InputWell2Name = "TB8"	#Define second well
+
+filePath = "C:/Users/andre/Desktop/Test/"	#Define output path (use "/" or "//", not "\")
+
+SampleRate = 3	#OPTIONAL - recommend 10 for projects in imperial units, 3 for metric
+
+# ***Script***
+import math
+
+well1 = Wells[InputWell1Name]
+well2 = Wells[InputWell2Name]
+
+startMD = int(well2[0].MD)
+endMD = int(well2[len(well2) - 1].MD)
+
+fileName = well1.name + "_to_" + well2.name + "_Distance.csv"
+f = open(filePath+fileName, 'w')
+sep = ","
+
+f.write(well1.name + " MD" + sep + well2.name + " MD" + sep + "Distance")
+
+for k in range(len(well1)):
+    if well1[k].Incl > 30:
+        start = k
+        break
+
+distArray = []
+minDistance = 1000000
+for i in range(start, len(well1)):
+    minimum = 99999999
+    pos = 0
+    for j in range(startMD, endMD, SampleRate):
+        pointWell2 = well2.valueByMD[j]
+        a = pointWell2.X - well1[i].X
+        b = pointWell2.Y - well1[i].Y
+        c = pointWell2.Z - well1[i].Z
+        az_well = pointWell2.Az
+        length = math.sqrt(a ** 2 + b ** 2 + c ** 2)
+        if minimum > length:
+            minimum = length
+            pos = j
+
+    if minimum < minDistance:
+        minDistance = minimum
+        distArray.append([well1[i].MD, pos, minimum])
+           
+    f.write('\n')
+    f.write(str(well1[i].MD) + sep + str(pos) + sep + str(minimum))
+
+f.write('\n\n')
+f.write("Closest point")
+f.write('\n')
+f.write(well1.name + " MD" + sep + well2.name + " MD" + sep + "Distance")
+f.write('\n') 
+f.write(str(distArray[-1][0]) + sep + str(distArray[-1][1]) + sep + str(distArray[-1][2]))
+
+f.close()
+
+print("Done. Please navigate to: ", filePath, "for the output.")

@@ -1,0 +1,81 @@
+# ***Description***
+# Left/Right Calculation: Calculation of well's left-right deviation from well plan.
+# Up/Down Calculation: Calculation of well's up-dowm deviation from its well plan.
+import math
+
+precision = 3
+
+from functools import partial
+fmt = partial(round, ndigits = precision)
+# ***Input data***
+# Actual well
+InputWellName1 = ActiveLateralName
+# Well 2
+InputWellName2 = "Well 3"
+# sample rate 10 feet or 3 meters recommended
+SampleRate = 10
+
+# ***Output data***
+OutputLogName1 = "L-R"
+OutputLogName2 = "U-D"
+OutputLogName4 = "ZERO_UD"
+OutputLogName5 = "ZERO_LR"
+
+# ***Script***
+import math
+
+well1 = Wells[InputWellName1]
+well2 = Wells[InputWellName2]
+
+xyLog = Log()
+tvdLog = Log()
+azLog = Log()
+zeroudLog = Log()
+zerolrLog = Log()
+
+startMD = int(well2[0].MD)
+endMD = int(well2[len(well2) - 1].MD)
+
+for k in range(len(well1)):
+  if well1[k].Incl > 30:
+    start = k
+    break
+
+for i in range(start, len(well1)):
+  minimum = 99999999
+  for j in range(startMD, endMD, SampleRate):
+    pointWell2 = well2.valueByMD[j]
+    a = pointWell2.X - well1[i].X
+    b = pointWell2.Y - well1[i].Y
+    c = pointWell2.Z - well1[i].Z
+    az_well = pointWell2.Az
+    length = math.sqrt(a ** 2 + b ** 2 + c ** 2)
+    if minimum > length:
+      minimum = length
+      azimuth_to_plan = math.degrees(math.atan2(a, b))
+      azimuth = azimuth_to_plan - az_well
+      if azimuth < -180:
+        azimuth = azimuth + 360
+      if azimuth > 180:
+        azimuth = azimuth - 360
+      xyLength = math.sqrt(a ** 2 + b ** 2) * azimuth / abs(azimuth)
+      tvdLength = (pointWell2.Z - well2.KB) - (well1[i].Z - well1.KB)
+  xyLog.addRow(well1[i].MD, xyLength)
+  tvdLog.addRow(well1[i].MD, tvdLength)
+  azLog.addRow(well1[i].MD, azimuth)
+  zeroudLog.addRow(well1[i].MD, 0)
+  zerolrLog.addRow(well1[i].MD, 0)
+
+Logs.edit(InputWellName1, OutputLogName1, xyLog)
+Logs.edit(InputWellName1, OutputLogName2, tvdLog)
+Logs.edit(InputWellName1, OutputLogName4, zeroudLog)
+Logs.edit(InputWellName1, OutputLogName5, zerolrLog)
+
+sum = 0
+count = 0
+for i in range(len(xyLog)):
+	val = abs(xyLog.value[i])
+	sum = sum + val
+	count = count + 1
+
+print("Average distance between Wells: " + str(fmt(sum/count)))

@@ -1,0 +1,78 @@
+# ***Description*** 
+# This Script will take 3 Logs and the Active Well
+# It will then cross-plot the 2 Logs against each other and color them according to 3rd log
+
+from pathlib import *
+sys.path.append("C:/ProgramData/StarSteer/PythonLibraries")
+sys.path.append(str(Path.home())+"/AppData/Local/StarSteer/PythonLibraries")
+
+import math
+import random as r
+import plotly
+import plotly.graph_objs as go
+
+# ***Input data***
+# Define Logs to be Plotted
+xLogName = "RPM"
+yLogName = "WOB"
+colorLogName = "ROP"
+TVTmin = 0
+TVTmax = 100000
+XJiterring = 0
+YJiterring = 0
+ROP_color_cutoff = 300
+
+# ***Output data***
+OutputFilename = str(Path.home())+"/AppData/Local/StarSteer/tmpplot.html"
+
+# ***Script***
+InputWell = Wells[ActiveLateralName]
+InputInterp = InputWell.Interpretations[ActiveInterpretationName]
+
+xLog = Wells[ActiveLateralName].Logs[xLogName]
+yLog = Wells[ActiveLateralName].Logs[yLogName]
+colorLog = Wells[ActiveLateralName].Logs[colorLogName]
+
+xLog.resample(yLog)
+colorLog.resample(yLog)
+
+ArrayX=[]
+ArrayY=[]
+ArrayColor=[]
+data = []
+
+for j in range(1, len(xLog)-1):
+    if xLog.md[j]<InputWell[len(InputWell)-1].MD and InputInterp.getTVTByMD(xLog.md[j]) > TVTmin and InputInterp.getTVTByMD(xLog.md[j]) < TVTmax:
+      ArrayX.append(xLog.value[j]+r.uniform(-1,1)*XJiterring)
+      ArrayY.append(yLog.value[j]+r.uniform(-1,1)*YJiterring)
+      if colorLog.value[j]>ROP_color_cutoff: colorLog.value[j]=ROP_color_cutoff
+      ArrayColor.append(colorLog.value[j])
+
+
+# Plot Data
+
+trace = go.Scatter(
+  x=ArrayX,
+  y=ArrayY,
+  mode='markers',
+  marker=dict(
+    size=9,
+    color=ArrayColor,
+    colorscale='RdBu',
+    showscale=True
+  )
+)
+
+data.append(trace)
+
+layout = go.Layout(
+  font=dict(
+     size=18,
+  ),
+yaxis=dict(zeroline=False, title = yLogName),
+xaxis=dict(zeroline=False, title = xLogName)
+)
+
+fig = dict(data=data, layout=layout)
+config={'showLink': True, 'linkText': "Edit Plot",'scrollZoom': True}
+plotly.offline.plot(fig, filename=OutputFilename, config=config)

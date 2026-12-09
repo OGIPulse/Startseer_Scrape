@@ -1,0 +1,22 @@
+#Description --- This script creates a new Polygon which draws a line between the defined wells - to be used in tandem with the correlation panel to illustrate which wells are currently being correlated. It is highly recommended that you add the Well Names in the input in the same order that they are displayed in the correlation panel!
+
+#Input
+InputWellNames = ["Typewell 3","Lateral","Typewell 1","Typewell 2"]
+
+#Output
+crossSecName = "X-Section 1"
+
+#Script
+wells = []
+for name in InputWellNames:
+	wells.append(Wells[name])
+
+Polygons.create(crossSecName)
+
+poly = Polygons[crossSecName]
+
+for well in wells:
+	x = well.Xsrf
+	y = well.Ysrf
+
+	poly.addRow(x, y, 0)	

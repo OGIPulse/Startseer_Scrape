@@ -1,0 +1,25 @@
+#***Description***
+#This script will output the rough percentage of your wellbore that was drilled within a certain zone based on a hard MWD Log Cutoff. Essentially it will loop through the MWD Log and keep a running count of the values below a certain cutoff, then divide that count by the length of the array, resulting in a percentage. This method assumes a constant step rate, and outputs the resulting percentage in a new single row Log. Be sure to define both the cutoff value and the starting point for the condition to be checked (i.e. the Heel MD).	-written by Andrei Popescu 
+
+#input
+InputLogName1 = "GR"			#Parameter you want blocked
+CutoffValue = 60				#Define Cutoff Value (Default is 60 cps for GR Logs)
+startMD = 11700.00				#Define starting point for Analysis
+OutputLogName = "Percentage below Cutoff"	#Output Topset	
+InputWellName =  ActiveLateralName
+OutputWellName =  ActiveLateralName
+InputLog1 = Wells[InputWellName].Logs[InputLogName1]
+
+#script - loops through the input log and keeps a running count of values BELOW the defined cutoff, then divides the count by the length of the Log to get a percentage. Condition can be altered by changing the "IF Statement" in Line 16
+count = 0
+startIndex = InputLog1.indexByMD[startMD]
+
+for i in range(startIndex,len(InputLog1)-1):
+	if(InputLog1.value[i] < CutoffValue):
+		count = count + 1
+
+tempLog = Log()
+tempLog.addRow(0, count/(len(InputLog1)-startIndex))
+
+#output
+Logs.create(OutputWellName, OutputLogName, tempLog)

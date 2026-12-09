@@ -1,0 +1,62 @@
+#Description --- This script will take the Active Well and Interpretation and take the average of any given Log value within each Zone from that interpretation. If the wellbore does not cross through a particular Zone at any time during the Interpretation the script will output "N/A". The output will be in a .csv file to a location specified by the user and will list the bounding horizons of each zone, followed by the average value calculated.
+import math
+
+precision = 3
+from functools import partial
+fmt = partial(round, ndigits=precision)
+
+#Input
+outputFolder = "C:/Users/Andrei/Desktop/Log_Avg_by_Formation Test/"  		#User Define output folder for .csv file - use "/" instead of "\"	
+InputLogName = "ROP"						#User Define Log of interest
+
+InputWellName = ActiveLateralName
+InputInterpretationName = ActiveInterpretationName
+InputWell = Wells[InputWellName]
+InputInterp = Wells[InputWellName].Interpretations[InputInterpretationName]
+InputLog = InputWell.Logs[InputLogName]
+
+sampleRate = 0.2							#User Define sample rate of the input Log
+stepCount = int(1/sampleRate)
+startMD = int(InputInterp.Segments[0].MD) + 1
+
+separator = ","
+
+#Create blank file
+fileName = InputWellName + "_Avg" + InputLogName + "byZone" + ".csv"
+
+outputFile = open(outputFolder + fileName, 'w')
+
+#Write header
+outputFile.write("Zone Name" + separator + "Average " + InputLogName + separator)
+
+#Define zones
+HorizonArray = []
+for horizon in InputInterp.Horizons:
+	HorizonArray.append(horizon.name)
+
+#Script
+for i in range(0,len(HorizonArray)-1):
+	outputFile.write("\n")
+	outputFile.write(str(HorizonArray[i]) + " ---> " + str(HorizonArray[i+1]) + separator)
+
+	topHorizon = InputInterp.Horizons[i]
+	baseHorizon = InputInterp.Horizons[i+1]
+
+	sumValue = 0
+	count = 0
+
+	for md in range(int(startMD), int(InputLog.md[len(InputLog)-1])+1):
+		logIndex = InputLog.indexByMD[md]
+
+		if (topHorizon.getZByMD(md) > InputWell.valueByMD[md].Z > baseHorizon.getZByMD(md)):
+			for j in range (0, (stepCount)):
+				if not (math.isnan(InputLog.value[(logIndex-j)])):
+					sumValue = fmt(sumValue + fmt(InputLog.value[(logIndex-j)]))
+					count = count + 1
+
+	if (count == 0):
+		outputFile.write("N/A")	
+	else:
+		outputFile.write(str(fmt(sumValue/count)))
+
+outputFile.close()				 

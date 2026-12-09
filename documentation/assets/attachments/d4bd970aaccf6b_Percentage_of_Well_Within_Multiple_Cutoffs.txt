@@ -1,0 +1,44 @@
+#***Description***
+#This script will output the rough percentage of your wellbore that was drilled within a certain zone based on a hard MWD Log Cutoff.
+# Essentially it will loop through the MWD Log and keep a running count of the values above a certain cutoff, then divide that count by
+# the length of the array, resulting in a percentage. This method assumes a constant step rate, and outputs the resulting percentage in
+# the console window. Be sure to define both the cutoff value and the starting point for the condition to be checked (i.e. the Heel MD).
+# -written by Andrei Popescu
+
+from pathlib import Path
+addPath(str(Path.home())+"/AppData/Local/StarSteer/PythonLibraries37")
+
+import numpy
+
+#Inputs
+InputLogName1 = "GR"			#USER DEFINE - First Log to define analysis
+InputLogName2 = "ROP"			#USER DEFINE - Second Log to define analysis
+CutoffValue1 = 75				#USER DEFINE - First Cutoff Value (Default is 75 cps for GR Logs)
+CutoffValue2 = 50				#USER DEFINE - First Cutoff Value
+startMD = 11700.00				#USER DEFINE - Starting point for Analysis (e.g. Heel) - MUST BE WITHIN RANGE OF LOG VALUES
+
+#script - loops through the input log and keeps a running count of values ABOVE the defined cutoff, then divides the count by the length
+# of the Log to get a percentage. Condition can be altered by changing the "IF Statement" in Line 18
+InputWellName =  ActiveLateralName
+OutputWellName =  ActiveLateralName
+InputLog1 = Wells[InputWellName].Logs[InputLogName1]
+InputLog2 = Wells[InputWellName].Logs[InputLogName2]
+
+mdRange = [int(min(InputLog1.md[0], InputLog2.md[0]))+1,
+           int(min(InputLog1.md[-1], InputLog2.md[-1]))]
+
+dummy = Log()
+for i in range(mdRange[0], mdRange[1]):
+	dummy.addRow(i, 0)
+
+InputLog1.resample(dummy)
+InputLog2.resample(dummy)
+
+count = 0
+startIndex = InputLog1.indexByMD[startMD]
+for i in range(startIndex, min(len(InputLog1), len(InputLog2))):
+	if(InputLog1.value[i] > CutoffValue1 and InputLog2.value[i] > CutoffValue2):
+		count = count + 1
+
+pctAbove = (count/(len(InputLog1)-startIndex)) * 100
+print("Percentage of well that meets the specified Cutoff criteria: " + str(pctAbove) + "%")

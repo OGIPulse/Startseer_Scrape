@@ -1,0 +1,95 @@
+# Average Log Value Per Completion Stage V 1.0 01/01/2020 Author AP
+# https://rogii.com/kb/Average+log+value+per+completion+stage
+
+# ***Requirements***
+# Minimum StarSteer Requirements StarSteer: 2019.4.10
+# Minimum Python Library Requirements: PythonLibrariesforStarSteer2019.4.1 -- https://software.rogii.com/Python/PythonLibrariesforStarSteer.zip
+
+# ***Description***
+# The script calculates the average value of the one or all the logs available for the lateral for every completion stage (defined as tops).
+
+# ***Input data requirements:***
+# Data Input Requirements listed below
+
+# ***Input data***
+InputWellName = ActiveLateralName
+separator = '\t'
+significant_figures = 7
+
+# Leave blank "" to export for all logs
+InputLogName = "GR"
+
+# Completion stages midpoints (topset)
+InputTopsetName = "Completion Stages"
+
+# Completion stage size. Size of the completion stage, 100 by default
+StageSize = 100
+
+# ***Output data***
+outputFolder = "C:/work/"
+
+# ***Script***
+import math
+
+InputTopset = Wells[InputWellName].TopSets[InputTopsetName]
+TopsCount = len(InputTopset)
+fileName = "AvgProperties" + "_" + InputTopsetName + ".txt"
+
+allInputLogs = []
+if InputLogName == "":
+  for log in Wells[InputWellName].Logs:
+    allInputLogs.append(log.name) 
+else:
+  allInputLogs.append(InputLogName)
+
+if TopsCount !=0:
+  from functools import partial
+  fmt = partial(round, ndigits = significant_figures)
+  with open(outputFolder + fileName, 'w') as f:
+    f.write("Top")
+    for s in range (len(allInputLogs)):
+      InputLogName = allInputLogs[s]
+      f.write(separator + InputLogName)
+    f.write("\n")
+    for top in InputTopset:
+      f.write(top.name)
+      s = 0
+      for s in range (len(allInputLogs)):
+        InputLogName = allInputLogs[s]
+        InputLog = Wells[InputWellName].Logs[InputLogName]
+        if len(InputLog)!=0:
+          FirstMD = InputLog.md[0]
+          LastMD = InputLog.md[len(InputLog)-1]
+          if FirstMD <= top.MD <= LastMD:
+            stage_point_md = top.MD
+            if (stage_point_md - StageSize/2) >= FirstMD:
+              start_stage_md = stage_point_md - StageSize/2
+            else:
+              start_stage_md = FirstMD
+            if (stage_point_md + StageSize/2)<= LastMD:
+               end_stage_md = stage_point_md + StageSize/2
+            else:
+               end_stage_md = LastMD
+            for i in range(len(InputLog)):
+              if InputLog.md[i] >= start_stage_md:
+                md_1 = InputLog.md[i]
+                break
+            for j in range(len(InputLog)):
+              if InputLog.md[j] > end_stage_md:
+                md_last = InputLog.md[j-1]
+                break
+            start_index = InputLog.indexByMD[md_1]
+            last_index = InputLog.indexByMD[md_last]
+            count = (last_index - start_index) + 1
+            sum = 0
+            for k in range(start_index, last_index+1):
+              sum = sum + InputLog.value[k]
+            average = sum/count
+          else:
+            average = math.nan
+        else:
+          average = math.nan
+        f.write(separator + str(fmt(average)))
+      f.write("\n")
+else:
+  print("Topset is empty")

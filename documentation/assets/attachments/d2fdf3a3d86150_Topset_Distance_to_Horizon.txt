@@ -1,0 +1,33 @@
+#Description --- This script takes a Topset as input and calculates the TVT distance from each Top to a User specified Horizon. The results are output in a .CSV File to a location of the User's choosing. Negative output values reflect Tops below the Horizon of interest, while positive values are Tops above the Horison of interest.
+
+#Input
+InputTopsetName = "***"					#User Define Input Topset
+myHorizonName = "***"					#User Define Horizon of interest
+filePath = "C:/Work/"					#User Define save location of output file
+
+#Output
+outputFile = InputTopsetName + "_TVT to_" + myHorizonName + ".csv"
+
+#Script
+InputWellName = ActiveLateralName
+InputInterpName = ActiveInterpretationName
+separator = ","
+
+InputWell = Wells[InputWellName]
+InputInterp = InputWell.Interpretations[InputInterpName]
+InputTopset = InputWell.TopSets[InputTopsetName]
+myHorizon = InputInterp.Horizons[myHorizonName]
+
+#Write Header
+outputFile = open(filePath + outputFile, 'w')
+outputFile.write("Top Name" + separator + "Vertical Distance" + separator + "Absolute Distance")
+
+for top in InputTopset:
+	outputFile.write("\n")
+	
+	md = top.MD
+	tvtDist = top.Z - myHorizon.getZByMD(md)
+
+	outputFile.write(top.name + separator + str(tvtDist) + separator + str(abs(tvtDist)))
+
+outputFile.close()

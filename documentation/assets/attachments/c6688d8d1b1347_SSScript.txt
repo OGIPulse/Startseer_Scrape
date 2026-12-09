@@ -1,0 +1,274 @@
+# ***Description***
+# Geosteering Simulator is designed to represent real-time environment providing users with hands-on and understanding of the decision making process.
+# Load your model, adjust your target line to plan your path forward, run the script to simulate the incoming dataset. Geosteer the new data, and reapeat.
+# Requires Plotly library, follow the link for installation instructions: https://software.rogii.com/Python/PythonVisualizationInstallation37.zip
+# Please visit our knowledge base at www.rogii.com/kb and navigate to SarSteer Help Manual > Python Script Database > StarSim for full details
+# Requirements: Existing GeosimModel & TargetModel (You may use the scripts to create your own models)
+
+from pathlib import *
+sys.path.append(str(Path.home())+"/AppData/Local/StarSteer/PythonLibraries37")
+
+import bisect, math, random
+import numpy as np
+import time
+
+# ***Input data***
+# Define path to Simulator Model Folder. Ensure to type "/" symbol in the path instead of "\". You may also use either of the two following lines. 
+# The first will navigate directly to the Desktop and the model location folder must be defined.
+modelFolder = str( Path.home() )+"/Desktop/Sim2019Dec/"
+# Simulator model and answer model must be in .csv. It must be located in folder specified modelFolder
+# Simulator Answer Model will be used to compare results to provide final % in zone
+# Define your property model as follows: simulatormodel = "YourModel.csv". 
+simulatormodel = ["SampleWell_Gamma_GeoSim_Model.csv", ]
+# Define your target model as follows: answermodel = "YourAnswerModel.csv"
+answermodel = "SampleWell_GeoSimTarget.csv"
+# Define Well Name and Target Line. It should be same as in data tree.
+# You may also replace the lateral name with ActiveLateralName to use your active well
+wells = [[ActiveLateralName, "Target Line1"]]
+# Define log and image log. It should be same name as in data tree. 
+logs = [["GR", modelFolder + simulatormodel[0]], ]
+imageLogs = [["GR image", modelFolder + simulatormodel[0]], ]
+
+targetModelPath =  modelFolder + answermodel
+
+# Noise added to log (Gauss distribution)
+sigma = 15
+# Correlation
+kk=0.8
+# Log and Image log sample rate
+step = 1
+# Extend trajectory by
+mdRange = 100
+# Project units (Foot = True, Metric = False)
+isFoot = True
+# Distance from bit to MWD sensor
+dolotoShift = 30 if isFoot else 10
+# Well Diameter used in Image Log modelling. It is recommended to keep as default
+WellDiameter = 0.8 if isFoot else 0.27
+# Mixed units flag. False for pure Meters or Feet, True for XY-meters,Z-feet 
+isMixedUnits = False
+# minimal approximate collinear distance to target line
+minApproximateOrtol = 0.0001
+# minimal approximate distance to target line
+minApproximateDist = 0.1
+
+# ***Script***
+def readTableData(dataFile):
+  vsT = []
+  tvdT = []
+  data = []
+  with open(dataFile, 'r') as f:
+    vsLine = f.readline()
+    for v in vsLine.split(','):
+      try:
+        vsT.append(float(v))
+      except:
+        pass
+    for line in f:
+      tokens = line.split(',')
+      tvdT.append(float(tokens[0]))
+      dataLine = []
+      dataLine = [0] * len(tokens)
+      for i in range(1, len(tokens)):
+        dataLine[i] = float(tokens[i])
+      data.append(dataLine)
+  return data, vsT, tvdT
+
+def getNewData(tvd, vs, data, vsT, tvdT):
+  vsIndex = bisect.bisect_right(vsT, vs)
+  tvdIndex = bisect.bisect_right(tvdT, tvd)
+  if vsIndex >= len(vsT) or tvdIndex == len(tvdT) or vsIndex == 0 or tvdIndex==0:
+    return math.nan
+  deltaVs = vs - vsT[vsIndex - 1]
+  stepVs = vsT[vsIndex] - vsT[vsIndex - 1]
+  deltaTvd = tvd - tvdT[tvdIndex - 1]
+  stepTvd = tvdT[tvdIndex] - tvdT[tvdIndex - 1]
+  d0 = data[tvdIndex - 1][vsIndex]
+  d1 = data[tvdIndex][vsIndex]
+  d3 = data[tvdIndex][vsIndex+1]
+  d2 = data[tvdIndex - 1][vsIndex+1]
+  d11 = (d2 - d0) * deltaVs / stepVs + d0
+  d22 = (d3 - d1) * deltaVs / stepVs + d1
+  resValue = (d22 - d11) * deltaTvd / stepTvd + d11;
+  return resValue
+
+def getNoise(prev):
+  return kk*prev + (1-kk)*random.gauss(0, sigma)
+
+def extendLog(well, log, data, vsT, tvdT, shiftType):
+# Calculate log data and extend log
+  logSize = len(log)
+  maxLogMD = 0
+  if logSize == 0:
+    maxLogMD = int(well[1].MD)
+  else:
+    maxLogMD = int(log.md[len(log) - 1])
+
+  maxTrajectoryMD = int(well[len(well) - 1].MD)
+  kb = 0 if math.isnan(well.KB) else well.KB
+  noise = sigma
+  for md in range(maxLogMD, maxTrajectoryMD, step):
+    point = well.valueByMD[md - dolotoShift]
+    shift = 0
+    if (shiftType == "up"):
+      shift = - WellDiameter / 2 * math.sin(math.radians(point.Incl))
+    if (shiftType == "down"):
+      shift = WellDiameter / 2 * math.sin(math.radians(point.Incl))
+    noise = getNoise(noise)
+    value = getNewData(kb - point.Z + shift, point.VS, data, vsT, tvdT)
+    log.addRow(md - dolotoShift, value + noise)
+    
+def extendImageLog(well, il, data, vsT, tvdT):
+  try:
+    # up
+    l1 = il.channel(0)
+    # right
+    l2 = il.channel(1)
+    # down
+    l3 = il.channel(2)
+    extendLog(well, l1, data, vsT, tvdT, "up")
+    extendLog(well, l2, data, vsT, tvdT, "")
+    extendLog(well, l3, data, vsT, tvdT, "down")
+    ImageLogs.edit(well.name, il.name, l1, l2, l3, l2)
+  except Exception as ex:
+    print('Error of Image Logs: ', ex, f'Please, check {il.name} for correct format and data\n')
+
+def getMdStart(well, data, vsT, tvdT):
+  mdStart = 0
+  kb = 0 if math.isnan(well.KB) else well.KB
+  for pt in well:
+    test = getNewData(kb - pt.Z, pt.VS, data, vsT, tvdT) 
+    if math.isnan(test) or test < 0 or test > 1: continue 
+    else: 
+      mdStart = pt.MD
+      break
+  return mdStart
+
+def checkTarget(w):
+  data, vsT, tvdT = readTableData(targetModelPath)
+  kb = 0 if math.isnan(w.KB) else w.KB  
+  mdStart = int(getMdStart(w, data, vsT, tvdT) + 1)
+  mdEnd = int(w[len(w) - 1].MD)
+  inTarget = 0
+  for md in range(mdStart, mdEnd):
+    pt = w.valueByMD[md]
+    test = getNewData(kb - pt.Z, pt.VS, data, vsT, tvdT)
+    if test >= 0 and test <= 1: inTarget = inTarget + 1
+  res = round(1000 * inTarget / (mdEnd - mdStart)) / 10
+  print(f"Congrats!\nYou geosteered this well {res}% in target zone.")
+
+def calc_dls(p1, p2):
+  cosIncl = math.cos(math.radians(p1.Incl)) * math.cos(math.radians(p2.Incl))
+  sinIncl = math.sin(math.radians(p1.Incl)) * math.sin(math.radians(p2.Incl))
+  cosAz = math.cos(math.radians(p2.Az - p1.Az))
+  result = min(1, cosIncl + sinIncl * cosAz)
+  diffMD = (100 if isFoot else 30) / (p2.MD - p1.MD)
+  return math.degrees(math.acos(result)) * diffMD
+  
+def isVSLimitReached( well, vsLimit ):
+  # Trajectory has been extend to vsLimit-1, so check for difference > 2
+  if math.fabs(vsLimit) - math.fabs(math.ceil(well[len( well )-1].VS)) > 2:
+    print(f'VS={math.ceil(well[len( well )-1].VS):.2f} vsLimit={vsLimit}\t VS Limit is not reached. Please continue')
+    return False, 0
+  return True, well[len(well)-1].MD
+
+def calcAverageDLS( well, limitMD ):
+  # From crossroad of topTarget to vsLimit 
+  data, vsT, tvdT = readTableData( targetModelPath )
+  mdStart = int( getMdStart( well, data, vsT, tvdT ) + 1 )
+  dls = 0
+  count = 0
+  stepMDforDLS = 100 if isFoot else 30
+  for md in range( mdStart+stepMDforDLS, int(limitMD), stepMDforDLS ):
+    p1, p2 = well.valueByMD[md - stepMDforDLS], well.valueByMD[md]
+    dls += abs( calc_dls(p1, p2) )
+    count += 1
+  print( f'Average DLS is: {dls/count:.3f}°/{"100 ft" if isFoot else "30 m"}' )
+
+def extend(w, tlname, mdStep, vsLimit, mixed):
+
+  print(f'extend mdStep={mdStep} vsLimit={vsLimit}')
+
+  tl = w.TargetLines[tlname]
+  mix = {True:0.3048, False:1}.get(mixed, 1)
+  mdLimit = w[len(w)-1].MD + mdStep
+  startP = w[len(w)-1]
+
+  def calcLen(a):
+    return math.sqrt(sum((i**2 for i in a)))
+
+  def calcCollinearAndDist():
+    p = w[len(w)-1]
+    a = tl.targetX-tl.originX,tl.targetY-tl.originY,(tl.targetZ-tl.originZ)*mix
+    b = p.X-tl.originX,p.Y-tl.originY,(p.Z-tl.originZ)*mix
+    ddd = a[1]*b[2]-a[2]*b[1],a[0]*b[2]-a[2]*b[0],a[0]*b[1]-a[1]*b[0]
+    ortol = calcLen(ddd)
+    return ortol,ortol/calcLen(a)
+
+  ortol,dist = calcCollinearAndDist()
+  extended = True
+
+  if ortol > minApproximateOrtol and dist > minApproximateDist:
+    numpt = len(w)
+    w.extendToTargetLine(tlname, mdStep, vsLimit)
+    mdStep = mdLimit - w[len(w)-1].MD
+    extended = numpt != len(w)
+
+  if mdStep > 0 and extended:
+
+    originVS = tl.originVS * mix
+    targetVS = tl.targetVS * mix
+    delta = tl.targetX-tl.originX,tl.targetY-tl.originY,(tl.targetZ-tl.originZ)*mix
+    l = calcLen(delta)
+    incl = 180-math.degrees(math.acos(delta[2]/l))
+    deltaVSbyMD = (targetVS-originVS)/l
+
+    p = w[len(w)-1]
+    lastVS = p.VS
+    nextVS = lastVS + deltaVSbyMD * mdStep
+
+    if math.fabs(nextVS) > math.fabs(vsLimit):
+      mdStep = (vsLimit-lastVS)/deltaVSbyMD
+    if mdStep > 0.001:
+      w.addRow(p.MD + mdStep, incl, p.Az)
+  
+
+def simulate(well, targetName, logs, imageLogs): 
+  # Check for vsLimit is reached
+  isReached, _ = isVSLimitReached(well, vsLimit)
+  if not isReached:
+    # Extend trajectory
+    extend(well, targetName, mdRange, vsLimit, isMixedUnits)
+    #well.extendToTargetLine(targetName, mdRange, vsLimit)
+    for log in logs:
+      try:
+        modelLog = Wells[well.name].Logs[log[0]]
+      except Exception as ex:
+        Logs.create(well.name, log[0])
+        modelLog = Wells[well.name].Logs[log[0]]
+        print(f'The log {log[0]} is missing. The log {log[0]} in well {well.name} has been created')
+      data, vsT, tvdT = readTableData(log[1])
+      extendLog(well, modelLog, data, vsT, tvdT, "")
+    for il in imageLogs:
+      try:
+        modelLog = Wells[well.name].ImageLogs[il[0]]
+      except Exception as ex:
+        Logs.create(well.name, "tmpLog")
+        tmpLog = well.Logs["tmpLog"]
+        ImageLogs.create(well.name, il[0], tmpLog, tmpLog, tmpLog, tmpLog)
+        Logs.delete(well.name, "tmpLog")
+        modelLog = Wells[well.name].ImageLogs[il[0]]
+        print(f'The imageLog {il[0]} is missing. The imageLog {il[0]} in well {well.name} has been created')
+      if log[1] != il[1]:
+        data, vsT, tvdT = readTableData(il[1])
+      extendImageLog(well, modelLog, data, vsT, tvdT)
+  isReached, limitMD = isVSLimitReached(well, vsLimit)
+  if isReached:
+    checkTarget(well)
+    calcAverageDLS(well, limitMD)    
+
+_, vsT, _ = readTableData( targetModelPath )
+vsLimit = vsT[0] if abs(vsT[0]) > abs(vsT[-1]) else vsT[-1]
+for well in wells:
+  w = Wells[well[0]]
+  simulate(Wells[well[0]], well[1], logs, imageLogs)
